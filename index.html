@@ -679,6 +679,196 @@
       color: var(--ink-soft);
     }
 
+    /* Floating Christmas Music Dock */
+    .music-dock {
+      position: fixed;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      right: max(20px, env(safe-area-inset-right));
+      z-index: 15;
+      background: rgba(12, 20, 27, 0.86);
+      border: 1px solid rgba(214, 178, 110, 0.34);
+      border-radius: 999px;
+      padding: 5px 7px 5px 6px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.44);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: min(92vw, 280px);
+    }
+
+    .music-dock-toggle {
+      appearance: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(214, 178, 110, 0.45);
+      background: rgba(214, 178, 110, 0.16);
+      color: #f5dc99;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 0 rgba(214, 178, 110, 0.28);
+      animation: musicRingPulse 2.8s ease-in-out infinite;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.18s ease;
+    }
+
+    .music-dock-toggle:hover {
+      background: rgba(214, 178, 110, 0.26);
+      transform: scale(1.04);
+    }
+
+    .music-dock-toggle .icon-svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .music-dock.playing .music-dock-toggle {
+      background: var(--crimson);
+      border-color: rgba(246, 214, 140, 0.55);
+      color: var(--ivory);
+      animation: none;
+    }
+
+    .music-dock .eq-bars {
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .music-dock.playing .music-icon-play {
+      display: none;
+    }
+
+    .music-dock.playing .eq-bars {
+      display: flex;
+    }
+
+    .eq-bars span {
+      display: block;
+      width: 2px;
+      border-radius: 2px;
+      background: #fff3cf;
+      height: 4px;
+      animation: eqBounce 0.9s ease-in-out infinite;
+    }
+
+    .eq-bars span:nth-child(2) {
+      height: 10px;
+      animation-delay: 0.22s;
+    }
+
+    .eq-bars span:nth-child(3) {
+      height: 6px;
+      animation-delay: 0.44s;
+    }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 12px; }
+    }
+
+    @keyframes musicRingPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(214, 178, 110, 0.22); }
+      50% { box-shadow: 0 0 0 4px rgba(214, 178, 110, 0); }
+    }
+
+    .music-dock-title {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 500;
+      max-width: 156px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+      padding: 2px 2px;
+      text-align: left;
+    }
+
+    .music-dock-title:hover {
+      color: #f5dc99;
+    }
+
+    .music-dock-next {
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--ivory-muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .music-dock-next[hidden] {
+      display: none;
+    }
+
+    .music-dock-next:hover {
+      background: rgba(214, 178, 110, 0.14);
+      border-color: rgba(214, 178, 110, 0.45);
+      color: var(--brass);
+    }
+
+    .music-dock-next .icon-svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    .editor-audio-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: #0a1016;
+    }
+
+    .editor-audio-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .editor-audio-status {
+      font-size: 0.78rem;
+      color: var(--ivory-muted);
+      margin-bottom: 8px;
+      word-break: break-word;
+    }
+
+    .editor-audio-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    @media (max-width: 760px) {
+      .music-dock {
+        left: 50%;
+        right: auto;
+        bottom: max(14px, env(safe-area-inset-bottom));
+        transform: translateX(-50%);
+      }
+      .hint-pill,
+      .toast {
+        bottom: max(68px, calc(env(safe-area-inset-bottom) + 64px));
+      }
+    }
+
     @media (max-width: 540px) {
       .form-grid,
       .theme-pills {
@@ -716,6 +906,25 @@
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="music-dock" class="music-dock" role="region" aria-label="Trình phát nhạc Giáng sinh">
+    <button id="dock-music-toggle" class="music-dock-toggle" type="button" aria-label="Bật hoặc tạm dừng nhạc Giáng sinh" aria-pressed="false">
+      <svg class="icon-svg music-icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18V5l12-2v13" />
+        <circle cx="6" cy="18" r="3" />
+        <circle cx="18" cy="16" r="3" />
+      </svg>
+      <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+    <button id="dock-music-title" class="music-dock-title" type="button" title="Bật hoặc tạm dừng nhạc Giáng sinh">Nhạc Giáng sinh</button>
+    <button id="dock-music-next" class="music-dock-next" type="button" aria-label="Chuyển bài nhạc Giáng sinh tiếp theo" title="Đổi bài nhạc Giáng sinh">
+      <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="5 4 15 12 5 20 5 4" />
+        <line x1="19" y1="5" x2="19" y2="19" />
+      </svg>
+    </button>
+  </div>
+  <audio id="custom-audio" loop preload="auto"></audio>
 
   <!-- Cotton Stationery Love Letter Modal -->
   <div id="card-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="letter-to-title">
@@ -833,6 +1042,20 @@
             </div>
           </div>
           <input id="input-photo" type="file" accept="image/*" hidden />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Nhạc nền Giáng sinh</label>
+        <div class="editor-audio-row">
+          <div class="editor-audio-info">
+            <p id="editor-audio-status" class="editor-audio-status">Hộp nhạc 4 bài Giáng sinh mặc định</p>
+            <div class="editor-audio-btns">
+              <button id="btn-audio-choose" class="btn btn-compact" type="button">Chọn file nhạc (.mp3)</button>
+              <button id="btn-audio-reset" class="btn btn-compact" type="button">Hộp nhạc mặc định</button>
+            </div>
+          </div>
+          <input id="input-audio" type="file" accept="audio/*" hidden />
         </div>
       </div>
 
@@ -1022,6 +1245,15 @@
 
       const cardPlayMusic = document.getElementById('card-play-music');
       const cardMusicLabel = document.getElementById('card-music-label');
+      const musicDock = document.getElementById('music-dock');
+      const dockMusicToggle = document.getElementById('dock-music-toggle');
+      const dockMusicTitle = document.getElementById('dock-music-title');
+      const dockMusicNext = document.getElementById('dock-music-next');
+      const customAudioEl = document.getElementById('custom-audio');
+      const editorAudioStatus = document.getElementById('editor-audio-status');
+      const inputAudio = document.getElementById('input-audio');
+      const btnAudioChoose = document.getElementById('btn-audio-choose');
+      const btnAudioReset = document.getElementById('btn-audio-reset');
       const cardSaveKeepsake = document.getElementById('card-save-keepsake');
       const btnDownloadHtml = document.getElementById('btn-download-html');
       const btnCopyLink = document.getElementById('btn-copy-link');
@@ -1138,40 +1370,89 @@
       }
 
       // =========================================================================
-      // 2. Web Audio API Music Box (Silent Night + We Wish You a Merry Christmas)
+      // 2. Polyphonic Christmas Music Box (4 Classic Carols + Custom Audio)
       // =========================================================================
       const NOTE_FREQ = {
-        C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, Fs4: 369.99, G4: 392.00, A4: 440.00, B4: 493.88,
-        C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, Fs5: 739.99, G5: 783.99, R: 0
+        C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, G3: 196.00, A3: 220.00, Bb3: 233.08, B3: 246.94,
+        C4: 261.63, D4: 293.66, Eb4: 311.13, E4: 329.63, F4: 349.23, Fs4: 369.99, G4: 392.00, Gs4: 415.30, A4: 440.00, Bb4: 466.16, B4: 493.88,
+        C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, Fs5: 739.99, G5: 783.99, A5: 880.00, R: 0
       };
 
-      const MELODY = [
-        ['G4', 0.58], ['A4', 0.22], ['G4', 0.42], ['E4', 1.15],
-        ['G4', 0.58], ['A4', 0.22], ['G4', 0.42], ['E4', 1.15],
-        ['D5', 0.78], ['D5', 0.40], ['B4', 1.15],
-        ['C5', 0.78], ['C5', 0.40], ['G4', 1.15],
-        ['A4', 0.78], ['A4', 0.40], ['C5', 0.58], ['B4', 0.22], ['A4', 0.40],
-        ['G4', 0.58], ['A4', 0.22], ['G4', 0.42], ['E4', 1.15],
-        ['A4', 0.78], ['A4', 0.40], ['C5', 0.58], ['B4', 0.22], ['A4', 0.40],
-        ['G4', 0.58], ['A4', 0.22], ['G4', 0.42], ['E4', 1.15],
-        ['D5', 0.78], ['D5', 0.40], ['F5', 0.58], ['D5', 0.22], ['B4', 0.40],
-        ['C5', 1.10], ['E5', 1.10],
-        ['C5', 0.42], ['G4', 0.40], ['E4', 0.42], ['G4', 0.56], ['F4', 0.22], ['D4', 0.42],
-        ['C4', 1.45], ['R', 0.55],
-        ['D4', 0.44], ['G4', 0.44], ['G4', 0.22], ['A4', 0.22], ['G4', 0.22], ['Fs4', 0.22],
-        ['E4', 0.44], ['E4', 0.44], ['E4', 0.44],
-        ['A4', 0.44], ['A4', 0.22], ['B4', 0.22], ['A4', 0.22], ['G4', 0.22],
-        ['Fs4', 0.44], ['D4', 0.44], ['D4', 0.44],
-        ['B4', 0.44], ['B4', 0.22], ['C5', 0.22], ['B4', 0.22], ['A4', 0.22],
-        ['G4', 0.44], ['E4', 0.44], ['D4', 0.22], ['D4', 0.22],
-        ['E4', 0.44], ['A4', 0.44], ['Fs4', 0.44], ['G4', 1.05], ['R', 0.65]
+      const PLAYLIST = [
+        {
+          title: 'Silent Night',
+          beatSec: 0.42,
+          sleigh: false,
+          notes: [
+            ['G4', 1.5, ['C3', 'G3', 'E4']], ['A4', 0.5], ['G4', 1.0], ['E4', 3.0, ['C3', 'G3', 'C4']],
+            ['G4', 1.5, ['C3', 'G3', 'E4']], ['A4', 0.5], ['G4', 1.0], ['E4', 3.0, ['C3', 'G3', 'C4']],
+            ['D5', 2.0, ['G3', 'B3', 'F4']], ['D5', 1.0], ['B4', 3.0, ['G3', 'D4', 'F4']],
+            ['C5', 2.0, ['C3', 'G3', 'E4']], ['C5', 1.0], ['G4', 3.0, ['C3', 'G3', 'E4']],
+            ['A4', 2.0, ['F3', 'C4', 'F4']], ['A4', 1.0], ['C5', 1.5, ['F3', 'C4', 'A4']], ['B4', 0.5], ['A4', 1.0],
+            ['G4', 1.5, ['C3', 'G3', 'E4']], ['A4', 0.5], ['G4', 1.0], ['E4', 3.0, ['C3', 'G3', 'C4']],
+            ['A4', 2.0, ['F3', 'C4', 'F4']], ['A4', 1.0], ['C5', 1.5, ['F3', 'C4', 'A4']], ['B4', 0.5], ['A4', 1.0],
+            ['G4', 1.5, ['C3', 'G3', 'E4']], ['A4', 0.5], ['G4', 1.0], ['E4', 3.0, ['C3', 'G3', 'C4']],
+            ['D5', 2.0, ['G3', 'B3', 'F4']], ['D5', 1.0], ['F5', 1.5, ['G3', 'B3', 'D4']], ['D5', 0.5], ['B4', 1.0],
+            ['C5', 3.0, ['C3', 'G3', 'E4']], ['E5', 3.0, ['C3', 'G3', 'C4']],
+            ['C5', 1.0, ['C3', 'G3', 'E4']], ['G4', 1.0], ['E4', 1.0], ['G4', 1.5, ['G3', 'B3', 'F4']], ['F4', 0.5], ['D4', 1.0],
+            ['C4', 3.5, ['C3', 'G3', 'C4', 'E4']], ['R', 1.5]
+          ]
+        },
+        {
+          title: 'Jingle Bells',
+          beatSec: 0.30,
+          sleigh: true,
+          notes: [
+            ['E5', 1, ['C3', 'G3', 'E4']], ['E5', 1], ['E5', 2], ['E5', 1, ['C3', 'G3', 'E4']], ['E5', 1], ['E5', 2],
+            ['E5', 1, ['C3', 'G3', 'E4']], ['G5', 1], ['C5', 1.5], ['D5', 0.5], ['E5', 4, ['C3', 'G3', 'E4']],
+            ['F5', 1, ['F3', 'C4', 'A4']], ['F5', 1], ['F5', 1.5], ['F5', 0.5], ['F5', 1, ['C3', 'G3', 'E4']], ['E5', 1], ['E5', 1], ['E5', 0.5], ['E5', 0.5],
+            ['E5', 1, ['D3', 'A3', 'Fs4']], ['D5', 1], ['D5', 1], ['E5', 1], ['D5', 2, ['G3', 'B3', 'F4']], ['G5', 2],
+            ['E5', 1, ['C3', 'G3', 'E4']], ['E5', 1], ['E5', 2], ['E5', 1, ['C3', 'G3', 'E4']], ['E5', 1], ['E5', 2],
+            ['E5', 1, ['C3', 'G3', 'E4']], ['G5', 1], ['C5', 1.5], ['D5', 0.5], ['E5', 4, ['C3', 'G3', 'E4']],
+            ['F5', 1, ['F3', 'C4', 'A4']], ['F5', 1], ['F5', 1.5], ['F5', 0.5], ['F5', 1, ['C3', 'G3', 'E4']], ['E5', 1], ['E5', 1], ['E5', 0.5], ['E5', 0.5],
+            ['G5', 1, ['G3', 'B3', 'F4']], ['G5', 1], ['F5', 1], ['D5', 1], ['C5', 3.5, ['C3', 'G3', 'C4', 'E4']], ['R', 1.5]
+          ]
+        },
+        {
+          title: 'We Wish You a Merry Christmas',
+          beatSec: 0.34,
+          sleigh: true,
+          notes: [
+            ['D4', 1], ['G4', 1, ['G3', 'B3', 'D4']], ['G4', 0.5], ['A4', 0.5], ['G4', 0.5], ['Fs4', 0.5],
+            ['E4', 1, ['C3', 'G3', 'C4']], ['E4', 1], ['E4', 1], ['A4', 1, ['A3', 'C4', 'E4']], ['A4', 0.5], ['B4', 0.5], ['A4', 0.5], ['G4', 0.5],
+            ['Fs4', 1, ['D3', 'A3', 'C4']], ['D4', 1], ['D4', 1], ['B4', 1, ['G3', 'B3', 'D4']], ['B4', 0.5], ['C5', 0.5], ['B4', 0.5], ['A4', 0.5],
+            ['G4', 1, ['E3', 'B3', 'G4']], ['E4', 1], ['D4', 0.5], ['D4', 0.5], ['E4', 1, ['C3', 'G3', 'C4']], ['A4', 1, ['D3', 'A3', 'C4']], ['Fs4', 1], ['G4', 2, ['G3', 'B3', 'D4']], ['D4', 1],
+            ['G4', 1, ['G3', 'B3', 'D4']], ['G4', 1], ['G4', 1], ['Fs4', 2, ['D3', 'A3', 'Fs4']], ['Fs4', 1], ['G4', 1, ['G3', 'B3', 'D4']], ['Fs4', 1], ['E4', 1], ['D4', 2, ['D3', 'A3', 'C4']], ['A4', 1],
+            ['B4', 1, ['G3', 'B3', 'D4']], ['A4', 1], ['G4', 1], ['D5', 1, ['D3', 'A3', 'C4']], ['D4', 1], ['D4', 0.5], ['D4', 0.5], ['E4', 1, ['C3', 'G3', 'C4']], ['A4', 1, ['D3', 'A3', 'C4']], ['Fs4', 1], ['G4', 2.5, ['G3', 'B3', 'D4']], ['R', 1.5]
+          ]
+        },
+        {
+          title: 'O Christmas Tree',
+          beatSec: 0.40,
+          sleigh: false,
+          notes: [
+            ['C4', 1], ['F4', 0.75, ['F3', 'A3', 'C4']], ['F4', 0.25], ['F4', 1], ['G4', 1], ['A4', 0.75, ['F3', 'A3', 'C4']], ['A4', 0.25], ['A4', 1.5], ['A4', 0.5],
+            ['G4', 0.5, ['C3', 'G3', 'Bb3']], ['A4', 0.5], ['Bb4', 1], ['E4', 1], ['G4', 1, ['F3', 'A3', 'C4']], ['F4', 1], ['C4', 1],
+            ['F4', 0.75, ['F3', 'A3', 'C4']], ['F4', 0.25], ['F4', 1], ['G4', 1], ['A4', 0.75, ['F3', 'A3', 'C4']], ['A4', 0.25], ['A4', 1.5], ['A4', 0.5],
+            ['G4', 0.5, ['C3', 'G3', 'Bb3']], ['A4', 0.5], ['Bb4', 1], ['E4', 1], ['G4', 1, ['F3', 'A3', 'C4']], ['F4', 1], ['C5', 1],
+            ['C5', 0.5, ['C3', 'G3', 'Bb3']], ['A4', 0.5], ['D5', 1.5], ['C5', 0.5], ['C5', 0.5, ['Bb3', 'D4', 'F4']], ['Bb4', 0.5], ['Bb4', 1.5], ['Bb4', 0.5],
+            ['Bb4', 0.5, ['C3', 'G3', 'Bb3']], ['G4', 0.5], ['C5', 1.5], ['Bb4', 0.5], ['Bb4', 0.5, ['F3', 'A3', 'C4']], ['A4', 0.5], ['A4', 1], ['C4', 1],
+            ['F4', 0.75, ['F3', 'A3', 'C4']], ['F4', 0.25], ['F4', 1], ['G4', 1], ['A4', 0.75, ['F3', 'A3', 'C4']], ['A4', 0.25], ['A4', 1.5], ['A4', 0.5],
+            ['G4', 0.5, ['C3', 'G3', 'Bb3']], ['A4', 0.5], ['Bb4', 1], ['E4', 1], ['G4', 1, ['F3', 'A3', 'C4', 'F4']], ['F4', 2.5], ['R', 1.5]
+          ]
+        }
       ];
 
       let audioCtx = null;
       let masterGain = null;
       let musicPlaying = false;
+      let currentTrackIdx = 0;
       let noteIndex = 0;
       let nextNoteTimer = null;
+      let playbackSessionId = 0;
+      let userPausedMusic = false;
+      let customAudioUrl = '';
+      let customAudioName = '';
 
       function ensureAudio() {
         if (!audioCtx) {
@@ -1179,31 +1460,63 @@
           if (!Ctx) return false;
           audioCtx = new Ctx();
           masterGain = audioCtx.createGain();
-          masterGain.gain.value = 0.24;
+          masterGain.gain.value = 0.0001;
 
-          const delay = audioCtx.createDelay();
-          delay.delayTime.value = 0.26;
-          const feedback = audioCtx.createGain();
-          feedback.gain.value = 0.24;
-          delay.connect(feedback);
-          feedback.connect(delay);
+          const warmthFilter = audioCtx.createBiquadFilter();
+          warmthFilter.type = 'lowpass';
+          warmthFilter.frequency.value = 3800;
+          warmthFilter.Q.value = 0.5;
 
-          masterGain.connect(audioCtx.destination);
-          masterGain.connect(delay);
-          delay.connect(audioCtx.destination);
+          const delayL = audioCtx.createDelay();
+          delayL.delayTime.value = 0.24;
+          const fbL = audioCtx.createGain();
+          fbL.gain.value = 0.20;
+          const dampL = audioCtx.createBiquadFilter();
+          dampL.type = 'lowpass';
+          dampL.frequency.value = 2200;
+
+          const delayR = audioCtx.createDelay();
+          delayR.delayTime.value = 0.39;
+          const fbR = audioCtx.createGain();
+          fbR.gain.value = 0.20;
+          const dampR = audioCtx.createBiquadFilter();
+          dampR.type = 'lowpass';
+          dampR.frequency.value = 2200;
+
+          const wetGain = audioCtx.createGain();
+          wetGain.gain.value = 0.34;
+
+          masterGain.connect(warmthFilter);
+          warmthFilter.connect(audioCtx.destination);
+
+          warmthFilter.connect(delayL);
+          delayL.connect(dampL);
+          dampL.connect(fbL);
+          fbL.connect(delayL);
+          dampL.connect(wetGain);
+
+          warmthFilter.connect(delayR);
+          delayR.connect(dampR);
+          dampR.connect(fbR);
+          fbR.connect(delayR);
+          dampR.connect(wetGain);
+
+          wetGain.connect(audioCtx.destination);
         }
         if (audioCtx.state === 'suspended') {
-          audioCtx.resume();
+          audioCtx.resume().catch(() => {});
         }
         return true;
       }
 
-      function playMusicBoxNote(freq, duration) {
+      function playCelestaNote(freq, durSec) {
         if (!audioCtx || !masterGain || !freq) return;
         const now = audioCtx.currentTime;
+        const release = Math.max(durSec * 1.65, 0.9);
 
         const osc1 = audioCtx.createOscillator();
         const osc2 = audioCtx.createOscillator();
+        const osc3 = audioCtx.createOscillator();
         const env = audioCtx.createGain();
 
         osc1.type = 'sine';
@@ -1211,59 +1524,218 @@
 
         osc2.type = 'triangle';
         osc2.frequency.setValueAtTime(freq * 2, now);
+        const g2 = audioCtx.createGain();
+        g2.gain.setValueAtTime(0.16, now);
+        g2.gain.exponentialRampToValueAtTime(0.001, now + Math.min(durSec * 0.9, 0.42));
 
-        const osc2Gain = audioCtx.createGain();
-        osc2Gain.gain.setValueAtTime(0.14, now);
-        osc2Gain.gain.exponentialRampToValueAtTime(0.001, now + Math.min(duration * 0.8, 0.35));
+        osc3.type = 'sine';
+        osc3.frequency.setValueAtTime(freq * 3, now);
+        const g3 = audioCtx.createGain();
+        g3.gain.setValueAtTime(0.04, now);
+        g3.gain.exponentialRampToValueAtTime(0.0008, now + 0.12);
 
         env.gain.setValueAtTime(0.0001, now);
         env.gain.linearRampToValueAtTime(0.42, now + 0.018);
-        env.gain.exponentialRampToValueAtTime(0.0008, now + Math.max(duration * 1.5, 0.65));
+        env.gain.exponentialRampToValueAtTime(0.0008, now + release);
 
         osc1.connect(env);
-        osc2.connect(osc2Gain);
-        osc2Gain.connect(env);
+        osc2.connect(g2);
+        g2.connect(env);
+        osc3.connect(g3);
+        g3.connect(env);
         env.connect(masterGain);
 
+        const stopAt = now + release + 0.06;
         osc1.start(now);
         osc2.start(now);
-        const stopAt = now + Math.max(duration * 1.55, 0.7);
+        osc3.start(now);
         osc1.stop(stopAt);
         osc2.stop(stopAt);
+        osc3.stop(stopAt);
       }
 
-      function scheduleNextNote() {
-        if (!musicPlaying) return;
-        const [noteName, dur] = MELODY[noteIndex];
-        noteIndex = (noteIndex + 1) % MELODY.length;
+      function playHarpChord(chordNotes, durSec) {
+        if (!audioCtx || !masterGain || !chordNotes || !chordNotes.length) return;
+        const now = audioCtx.currentTime;
+        const release = Math.max(durSec * 1.4, 1.6);
+
+        for (let i = 0; i < chordNotes.length; i++) {
+          const freq = NOTE_FREQ[chordNotes[i]] || 0;
+          if (!freq) continue;
+          const start = now + i * 0.028;
+          const osc = audioCtx.createOscillator();
+          const env = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, start);
+          env.gain.setValueAtTime(0.0001, start);
+          env.gain.linearRampToValueAtTime(0.11, start + 0.025);
+          env.gain.exponentialRampToValueAtTime(0.0008, start + release);
+          osc.connect(env);
+          env.connect(masterGain);
+          osc.start(start);
+          osc.stop(start + release + 0.05);
+        }
+      }
+
+      function playSleighShimmer() {
+        if (!audioCtx || !masterGain) return;
+        const now = audioCtx.currentTime;
+        [5800, 7400].forEach((freq, idx) => {
+          const start = now + idx * 0.015;
+          const osc = audioCtx.createOscillator();
+          const env = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, start);
+          env.gain.setValueAtTime(0.0001, start);
+          env.gain.linearRampToValueAtTime(0.016, start + 0.008);
+          env.gain.exponentialRampToValueAtTime(0.0005, start + 0.09);
+          osc.connect(env);
+          env.connect(masterGain);
+          osc.start(start);
+          osc.stop(start + 0.12);
+        });
+      }
+
+      function stopScheduledNotes() {
+        if (nextNoteTimer) {
+          clearTimeout(nextNoteTimer);
+          nextNoteTimer = null;
+        }
+      }
+
+      function scheduleNextNote(sessionId) {
+        if (!musicPlaying || customAudioUrl || sessionId !== playbackSessionId) return;
+        const track = PLAYLIST[currentTrackIdx];
+        const entry = track.notes[noteIndex];
+        const [noteName, beats, chordNotes] = entry;
+        const durSec = beats * track.beatSec;
+
         const freq = NOTE_FREQ[noteName] || 0;
-        if (freq > 0) playMusicBoxNote(freq, dur);
-        nextNoteTimer = setTimeout(scheduleNextNote, dur * 1000);
+        if (freq > 0) playCelestaNote(freq, durSec);
+        if (chordNotes && chordNotes.length) {
+          playHarpChord(chordNotes, durSec);
+          if (track.sleigh) playSleighShimmer();
+        }
+
+        noteIndex += 1;
+        if (noteIndex >= track.notes.length) {
+          noteIndex = 0;
+          currentTrackIdx = (currentTrackIdx + 1) % PLAYLIST.length;
+          updateMusicButtons();
+        }
+
+        nextNoteTimer = setTimeout(() => scheduleNextNote(sessionId), durSec * 1000);
       }
 
       function updateMusicButtons() {
+        const currentLabel = customAudioUrl
+          ? (customAudioName || 'Nhạc Giáng sinh')
+          : PLAYLIST[currentTrackIdx].title;
+
         cardMusicLabel.textContent = musicPlaying ? 'Tạm dừng' : 'Nghe nhạc';
+        musicDock.classList.toggle('playing', musicPlaying);
+        dockMusicToggle.setAttribute('aria-pressed', musicPlaying ? 'true' : 'false');
+        dockMusicTitle.textContent = musicPlaying ? currentLabel : (customAudioName || 'Nhạc Giáng sinh');
+        dockMusicNext.hidden = Boolean(customAudioUrl);
+        if (editorAudioStatus) {
+          editorAudioStatus.textContent = customAudioUrl
+            ? ('Đang dùng: ' + (customAudioName || 'file nhạc tùy chỉnh'))
+            : 'Hộp nhạc 4 bài Giáng sinh mặc định';
+        }
       }
 
-      function toggleMusic(forcePlay) {
+      function toggleMusic(forcePlay, opts = {}) {
         const target = typeof forcePlay === 'boolean' ? forcePlay : !musicPlaying;
         if (target) {
-          if (!ensureAudio()) {
-            showToast('Trình duyệt không hỗ trợ phát nhạc tự động.');
-            return;
-          }
-          if (!musicPlaying) {
+          userPausedMusic = false;
+          if (customAudioUrl) {
             musicPlaying = true;
-            scheduleNextNote();
-            showToast('Đang phát bản nhạc Noel.');
+            customAudioEl.play().catch(() => {
+              if (!opts.silentToast) showToast('Nhấn lại nút nhạc để phát file âm thanh.');
+            });
+            if (!opts.silentToast) {
+              showToast('Đang phát: ' + (customAudioName || 'Nhạc Giáng sinh'), 2400);
+            }
+          } else {
+            if (!ensureAudio()) {
+              if (!opts.silentToast) showToast('Trình duyệt không hỗ trợ phát nhạc tự động.');
+              return;
+            }
+            const now = audioCtx.currentTime;
+            masterGain.gain.cancelScheduledValues(now);
+            masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+            masterGain.gain.linearRampToValueAtTime(0.30, now + 0.35);
+
+            if (!musicPlaying) {
+              musicPlaying = true;
+              playbackSessionId += 1;
+              stopScheduledNotes();
+              scheduleNextNote(playbackSessionId);
+              if (!opts.silentToast) {
+                showToast('Đang phát: ' + PLAYLIST[currentTrackIdx].title + ' (' + (currentTrackIdx + 1) + '/' + PLAYLIST.length + ')', 2600);
+              }
+            }
           }
         } else {
+          if (!opts.system) userPausedMusic = true;
           musicPlaying = false;
-          if (nextNoteTimer) {
-            clearTimeout(nextNoteTimer);
-            nextNoteTimer = null;
+          playbackSessionId += 1;
+          stopScheduledNotes();
+          if (customAudioUrl) {
+            customAudioEl.pause();
+          } else if (audioCtx && masterGain) {
+            const now = audioCtx.currentTime;
+            masterGain.gain.cancelScheduledValues(now);
+            masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+            masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
           }
         }
+        updateMusicButtons();
+      }
+
+      function nextTrack() {
+        if (customAudioUrl) return;
+        currentTrackIdx = (currentTrackIdx + 1) % PLAYLIST.length;
+        noteIndex = 0;
+        playbackSessionId += 1;
+        stopScheduledNotes();
+        if (!musicPlaying) {
+          toggleMusic(true, { silentToast: true });
+        } else {
+          scheduleNextNote(playbackSessionId);
+        }
+        updateMusicButtons();
+        showToast('Đang phát: ' + PLAYLIST[currentTrackIdx].title + ' (' + (currentTrackIdx + 1) + '/' + PLAYLIST.length + ')', 2600);
+      }
+
+      function loadCustomAudioFile(file) {
+        if (customAudioUrl) {
+          URL.revokeObjectURL(customAudioUrl);
+        }
+        stopScheduledNotes();
+        playbackSessionId += 1;
+        customAudioUrl = URL.createObjectURL(file);
+        customAudioName = file.name.replace(/\.[^.]+$/, '') || file.name;
+        customAudioEl.src = customAudioUrl;
+        customAudioEl.currentTime = 0;
+        musicPlaying = false;
+        toggleMusic(true, { silentToast: true });
+        showToast('Đã thêm nhạc: ' + customAudioName, 2800);
+      }
+
+      function clearCustomAudio() {
+        if (customAudioUrl) {
+          customAudioEl.pause();
+          customAudioEl.removeAttribute('src');
+          customAudioEl.load();
+          URL.revokeObjectURL(customAudioUrl);
+        }
+        customAudioUrl = '';
+        customAudioName = '';
+        musicPlaying = false;
+        playbackSessionId += 1;
+        stopScheduledNotes();
+        noteIndex = 0;
         updateMusicButtons();
       }
 
@@ -2287,6 +2759,9 @@
 
       canvas.addEventListener('pointerdown', (e) => {
         dismissHint();
+        if (!musicPlaying && !userPausedMusic) {
+          toggleMusic(true, { silentToast: true });
+        }
         const theme = THEMES[state.theme] || THEMES.classic;
         const hit = hitTestScene(e.clientX, e.clientY);
 
@@ -2374,6 +2849,25 @@
       });
 
       cardPlayMusic.addEventListener('click', () => toggleMusic());
+      dockMusicToggle.addEventListener('click', () => toggleMusic());
+      dockMusicTitle.addEventListener('click', () => toggleMusic());
+      dockMusicNext.addEventListener('click', () => nextTrack());
+
+      btnAudioChoose.addEventListener('click', () => {
+        inputAudio.click();
+      });
+
+      btnAudioReset.addEventListener('click', () => {
+        clearCustomAudio();
+        showToast('Đã quay về hộp nhạc 4 bài Giáng sinh mặc định.', 2600);
+      });
+
+      inputAudio.addEventListener('change', () => {
+        const file = inputAudio.files && inputAudio.files[0];
+        inputAudio.value = '';
+        if (!file) return;
+        loadCustomAudioFile(file);
+      });
 
       inputTo.addEventListener('input', () => {
         state.to = inputTo.value.trim() || 'Chi';
@@ -2561,6 +3055,18 @@
         }
         const clonedHint = clone.querySelector('#hint-pill');
         if (clonedHint) clonedHint.classList.remove('hidden');
+        const clonedDock = clone.querySelector('#music-dock');
+        if (clonedDock) clonedDock.classList.remove('playing');
+        const clonedDockToggle = clone.querySelector('#dock-music-toggle');
+        if (clonedDockToggle) clonedDockToggle.setAttribute('aria-pressed', 'false');
+        const clonedDockTitle = clone.querySelector('#dock-music-title');
+        if (clonedDockTitle) clonedDockTitle.textContent = 'Nhạc Giáng sinh';
+        const clonedDockNext = clone.querySelector('#dock-music-next');
+        if (clonedDockNext) clonedDockNext.hidden = false;
+        const clonedCardMusicLabel = clone.querySelector('#card-music-label');
+        if (clonedCardMusicLabel) clonedCardMusicLabel.textContent = 'Nghe nhạc';
+        const clonedCustomAudio = clone.querySelector('#custom-audio');
+        if (clonedCustomAudio) clonedCustomAudio.removeAttribute('src');
         clone.querySelectorAll('input, textarea').forEach((el) => el.removeAttribute('value'));
 
         const htmlString = '<!DOCTYPE html>\n' + clone.outerHTML;
