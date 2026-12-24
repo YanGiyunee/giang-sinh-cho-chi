@@ -109,6 +109,7 @@
       left: 50%;
       transform: translateX(-50%);
       z-index: 10;
+      width: max-content;
       max-width: min(92vw, 520px);
       padding: 7px 14px;
       border-radius: 10px;
@@ -137,6 +138,7 @@
       left: 50%;
       transform: translateX(-50%) translateY(8px);
       z-index: 40;
+      width: max-content;
       max-width: min(92vw, 460px);
       padding: 9px 16px;
       border-radius: 10px;
@@ -856,7 +858,72 @@
       gap: 6px;
     }
 
+    /* Discreet Quick Theme Switcher */
+    .theme-switcher {
+      position: fixed;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      left: max(20px, env(safe-area-inset-left));
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 5px;
+      border-radius: 999px;
+      background: rgba(12, 20, 27, 0.72);
+      border: 1px solid rgba(246, 241, 231, 0.14);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.36);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .theme-dot-btn {
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.18s ease;
+    }
+
+    .theme-dot-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .theme-dot-btn.active {
+      border-color: rgba(246, 241, 231, 0.56);
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .theme-dot-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.55), 0 0 6px rgba(0, 0, 0, 0.4);
+      transition: transform 0.2s ease;
+    }
+
+    .theme-dot-btn.active .theme-dot-swatch {
+      transform: scale(1.12);
+    }
+
     @media (max-width: 760px) {
+      .theme-switcher {
+        left: 50%;
+        right: auto;
+        bottom: auto;
+        top: max(76px, calc(env(safe-area-inset-top) + 58px));
+        transform: translateX(-50%);
+        padding: 2px 4px;
+        gap: 2px;
+      }
+      .theme-dot-btn {
+        width: 26px;
+        height: 26px;
+      }
       .music-dock {
         left: 50%;
         right: auto;
@@ -866,6 +933,51 @@
       .hint-pill,
       .toast {
         bottom: max(68px, calc(env(safe-area-inset-bottom) + 64px));
+        font-size: 0.73rem;
+        padding: 6px 12px;
+      }
+    }
+
+    @media (max-height: 520px) {
+      .top-header {
+        top: max(10px, env(safe-area-inset-top));
+      }
+      .top-title {
+        font-size: clamp(1.18rem, 2.6vw, 1.55rem);
+      }
+      .top-subtitle {
+        margin-top: 2px;
+        font-size: 0.76rem;
+      }
+      .theme-switcher {
+        top: max(12px, env(safe-area-inset-top));
+        left: max(14px, env(safe-area-inset-left));
+        right: auto;
+        bottom: auto;
+        transform: none;
+      }
+      .hint-pill,
+      .toast {
+        bottom: max(12px, env(safe-area-inset-bottom));
+        max-width: min(50vw, 420px);
+        font-size: 0.72rem;
+        padding: 5px 12px;
+      }
+      .music-dock {
+        bottom: max(12px, env(safe-area-inset-bottom));
+      }
+    }
+
+    @media (max-height: 520px) and (max-width: 760px) {
+      .theme-switcher {
+        top: max(12px, env(safe-area-inset-top));
+        left: max(12px, env(safe-area-inset-left));
+        transform: none;
+      }
+      .hint-pill,
+      .toast {
+        bottom: max(60px, calc(env(safe-area-inset-bottom) + 56px));
+        max-width: min(92vw, 460px);
       }
     }
 
@@ -887,6 +999,27 @@
         flex-wrap: wrap;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .music-dock-toggle {
+        animation: none;
+      }
+      .eq-bars span {
+        animation: none;
+        height: 7px;
+      }
+      .modal-backdrop,
+      .modal-card,
+      .lightbox-frame,
+      .hint-pill,
+      .toast,
+      .letter-photo-frame,
+      .btn,
+      .theme-dot-btn,
+      .theme-dot-swatch {
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -900,6 +1033,18 @@
       Từ <span id="header-from" class="accent-name">Giang</span><span id="header-days" class="days-inline"></span>
     </p>
   </header>
+
+  <div id="theme-switcher" class="theme-switcher" role="group" aria-label="Chọn màu ánh sáng">
+    <button class="theme-dot-btn active" type="button" data-theme="classic" aria-label="Đèn vàng ấm" aria-pressed="true" title="Đèn vàng ấm">
+      <span class="theme-dot-swatch" style="background: #d6b26e;"></span>
+    </button>
+    <button class="theme-dot-btn" type="button" data-theme="moonlight" aria-label="Đêm trăng bạc" aria-pressed="false" title="Đêm trăng bạc">
+      <span class="theme-dot-swatch" style="background: #bcd0e0;"></span>
+    </button>
+    <button class="theme-dot-btn" type="button" data-theme="crimson" aria-label="Rừng thông đỏ" aria-pressed="false" title="Rừng thông đỏ">
+      <span class="theme-dot-swatch" style="background: #b83a44;"></span>
+    </button>
+  </div>
 
   <div id="hint-pill" class="hint-pill">
     Chạm lên tán thông để treo thêm trái tim, chạm hộp quà ở giữa để đọc thư.
@@ -1104,24 +1249,84 @@
       const THEMES = {
         classic: {
           name: 'Đèn vàng ấm',
+          bgNight: '#081016',
+          sky: ['#162630', '#0d1820', '#060c11'],
+          horizonTint: 'rgba(214, 158, 86, 0.08)',
+          hillFar: '#0f1d26',
+          snowGround: ['#22303a', '#152028', '#081016'],
+          moon: '#f6eedb',
+          moonGlow: 'rgba(246, 232, 198, 0.24)',
+          earthshine: 'rgba(240, 224, 190, 0.08)',
+          pine: ['#19422e', '#103121', '#091e14'],
+          pineRim: 'rgba(238, 228, 206, 0.17)',
+          trunk: ['#331e12', '#583620', '#24140b'],
+          aura: 'rgba(214, 178, 110, 0.13)',
+          floorGlow: ['rgba(222, 182, 108, 0.22)', 'rgba(214, 178, 110, 0.06)'],
+          heroAura: ['246, 214, 140', '214, 178, 110'],
+          snowTint: 'rgba(246, 242, 234, ',
+          starTint: 'rgba(248, 241, 228, ',
+          aurora: null,
           lights: ['#ffe5a3', '#f7c96d', '#fff4d6', '#e8a849', '#f9dfa2'],
           baubles: ['#942931', '#c49a45', '#d9cbb3', '#7a2229', '#b88b3a'],
           garland: '#d6b26e',
-          starGlow: 'rgba(235, 198, 120, 0.42)'
+          starGlow: 'rgba(235, 198, 120, 0.44)',
+          starPalette: ['#fff9eb', '#dfc07a', '#9c7732'],
+          sparklePalette: ['#f6f1e7', '#d6b26e', '#e8c98a']
         },
         moonlight: {
           name: 'Đêm trăng bạc',
+          bgNight: '#060d15',
+          sky: ['#142538', '#0b1624', '#050a12'],
+          horizonTint: 'rgba(148, 192, 228, 0.09)',
+          hillFar: '#0c1a2a',
+          snowGround: ['#23384b', '#142332', '#070e17'],
+          moon: '#f2f7fc',
+          moonGlow: 'rgba(204, 226, 246, 0.28)',
+          earthshine: 'rgba(186, 214, 240, 0.09)',
+          pine: ['#15363d', '#0d262c', '#07171c'],
+          pineRim: 'rgba(218, 234, 246, 0.22)',
+          trunk: ['#271b16', '#443028', '#1b120e'],
+          aura: 'rgba(176, 208, 235, 0.13)',
+          floorGlow: ['rgba(178, 210, 236, 0.22)', 'rgba(145, 185, 218, 0.06)'],
+          heroAura: ['220, 235, 248', '165, 198, 226'],
+          snowTint: 'rgba(232, 243, 252, ',
+          starTint: 'rgba(236, 245, 255, ',
+          aurora: [
+            ['rgba(128, 206, 212, 0.085)', 'rgba(160, 198, 236, 0.04)'],
+            ['rgba(170, 214, 226, 0.065)', 'rgba(136, 174, 224, 0.03)']
+          ],
           lights: ['#e5eef5', '#c8d8e6', '#f7f3eb', '#9db8cc', '#dce6ee'],
           baubles: ['#8fa7ba', '#d6d1c7', '#4f697d', '#b8c7d4', '#6d8294'],
           garland: '#cbd7e0',
-          starGlow: 'rgba(205, 224, 238, 0.42)'
+          starGlow: 'rgba(205, 224, 238, 0.45)',
+          starPalette: ['#f8fcff', '#d4e3ef', '#8aa3b8'],
+          sparklePalette: ['#f2f7fc', '#bdd4e6', '#dbe6f0']
         },
         crimson: {
           name: 'Rừng thông đỏ',
+          bgNight: '#11080c',
+          sky: ['#29151d', '#160c11', '#090507'],
+          horizonTint: 'rgba(184, 72, 68, 0.09)',
+          hillFar: '#1b0e13',
+          snowGround: ['#2d1f25', '#1b1116', '#0c0709'],
+          moon: '#f6e9dc',
+          moonGlow: 'rgba(242, 196, 168, 0.24)',
+          earthshine: 'rgba(226, 172, 152, 0.08)',
+          pine: ['#1e3b2b', '#122a1e', '#0a1911'],
+          pineRim: 'rgba(240, 214, 198, 0.16)',
+          trunk: ['#301811', '#512a1d', '#21100a'],
+          aura: 'rgba(218, 128, 102, 0.13)',
+          floorGlow: ['rgba(214, 122, 102, 0.22)', 'rgba(184, 72, 78, 0.07)'],
+          heroAura: ['248, 206, 158', '208, 112, 96'],
+          snowTint: 'rgba(248, 238, 236, ',
+          starTint: 'rgba(250, 236, 224, ',
+          aurora: null,
           lights: ['#ffd996', '#e06666', '#fff1d0', '#d6b26e', '#c94c4c'],
           baubles: ['#942931', '#6b1d24', '#d6b26e', '#a83c44', '#e8dcc8'],
           garland: '#c9a66b',
-          starGlow: 'rgba(230, 175, 115, 0.42)'
+          starGlow: 'rgba(232, 168, 122, 0.45)',
+          starPalette: ['#fff5e4', '#e4b87c', '#9c6232'],
+          sparklePalette: ['#f8ead8', '#d6b26e', '#c95c64']
         }
       };
 
@@ -1259,6 +1464,7 @@
       const btnDownloadHtml = document.getElementById('btn-download-html');
       const btnCopyLink = document.getElementById('btn-copy-link');
       const themePills = document.querySelectorAll('#theme-pills .theme-pill');
+      const themeDotBtns = document.querySelectorAll('#theme-switcher .theme-dot-btn');
 
       let whisperIdx = 0;
       let toastTimer = null;
@@ -1365,8 +1571,16 @@
         if (document.activeElement !== inputSince) inputSince.value = state.since;
         if (document.activeElement !== inputMsg) inputMsg.value = state.msg;
 
+        const activeTheme = THEMES[state.theme] || THEMES.classic;
+        document.documentElement.style.setProperty('--bg-night', activeTheme.bgNight);
+
         themePills.forEach((pill) => {
           pill.classList.toggle('selected', pill.dataset.theme === state.theme);
+        });
+        themeDotBtns.forEach((btn) => {
+          const isActive = btn.dataset.theme === state.theme;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
         });
       }
 
@@ -2019,6 +2233,82 @@
         });
       }
 
+      const reducedMotionQuery = window.matchMedia
+        ? window.matchMedia('(prefers-reduced-motion: reduce)')
+        : null;
+      let prefersReducedMotion = Boolean(reducedMotionQuery && reducedMotionQuery.matches);
+
+      const staticCache = {
+        key: '',
+        backdrop: null,
+        tree: null,
+        treeX: 0,
+        treeY: 0,
+        treeW: 0,
+        treeH: 0,
+        moonCanvas: null,
+        moonX: 0,
+        moonY: 0,
+        moonDrawSize: 0,
+        hillHorizonY: 0
+      };
+
+      const glowSprites = {
+        key: '',
+        lights: [],
+        star: null,
+        heroAura: null
+      };
+
+      function invalidateStaticCache() {
+        staticCache.key = '';
+        glowSprites.key = '';
+      }
+
+      function createOffscreenCanvas(wPx, hPx) {
+        const off = document.createElement('canvas');
+        off.width = Math.max(1, Math.round(wPx));
+        off.height = Math.max(1, Math.round(hPx));
+        return off;
+      }
+
+      function createRadialSprite(size, stops) {
+        const off = createOffscreenCanvas(size, size);
+        const sc = off.getContext('2d');
+        const half = size * 0.5;
+        const grad = sc.createRadialGradient(half, half, 0, half, half, half);
+        for (let i = 0; i < stops.length; i++) {
+          grad.addColorStop(stops[i][0], stops[i][1]);
+        }
+        sc.fillStyle = grad;
+        sc.fillRect(0, 0, size, size);
+        return off;
+      }
+
+      function ensureGlowSprites(theme) {
+        const key = state.theme;
+        if (glowSprites.key === key && glowSprites.star && glowSprites.heroAura) return;
+        glowSprites.lights = theme.lights.map((col) =>
+          createRadialSprite(64, [
+            [0, col],
+            [0.2, col],
+            [1, 'rgba(0, 0, 0, 0)']
+          ])
+        );
+        glowSprites.star = createRadialSprite(128, [
+          [0, theme.starGlow],
+          [1, 'rgba(0, 0, 0, 0)']
+        ]);
+        const heroInner = theme.heroAura ? theme.heroAura[0] : '246, 214, 140';
+        const heroMid = theme.heroAura ? theme.heroAura[1] : '214, 178, 110';
+        glowSprites.heroAura = createRadialSprite(128, [
+          [0, `rgba(${heroInner}, 0.42)`],
+          [0.45, `rgba(${heroMid}, 0.16)`],
+          [1, 'rgba(0, 0, 0, 0)']
+        ]);
+        glowSprites.key = key;
+      }
+
       function resizeCanvas() {
         vw = window.innerWidth;
         vh = window.innerHeight;
@@ -2027,17 +2317,52 @@
         canvas.height = Math.round(vh * dpr);
         canvas.style.width = vw + 'px';
         canvas.style.height = vh + 'px';
+        invalidateStaticCache();
+        if (typeof requestSingleFrame === 'function') {
+          requestSingleFrame();
+        }
       }
 
-      function getTreeGeometry(w, h, topPad = 128, bottomPad = 68) {
-        const availH = Math.max(220, h - topPad - bottomPad);
-        const treeH = Math.min(availH * 0.74, Math.max(200, w * 0.90));
+      function getViewportPadding(w, h) {
+        const isCompactWidth = w <= 760;
+        const isShortLandscape = h <= 520;
+        if (isShortLandscape) {
+          return { topPad: 82, bottomPad: isCompactWidth ? 104 : 60 };
+        }
+        if (isCompactWidth) {
+          return { topPad: 122, bottomPad: 132 };
+        }
+        return { topPad: 118, bottomPad: 68 };
+      }
+
+      function getMoonGeometry(w, h) {
+        const moonR = Math.max(10, Math.min(26, Math.min(w, h) * 0.030));
+        const moonX = w <= 760 ? w * 0.86 : w * 0.84;
+        const moonY = h <= 520
+          ? Math.max(88, h * 0.24)
+          : Math.max(122, Math.min(h * 0.18, 175));
+        return { moonX, moonY, moonR };
+      }
+
+      function getTreeGeometry(w, h, topPad, bottomPad) {
+        const useAutoPad = topPad == null || bottomPad == null;
+        const pad = useAutoPad ? getViewportPadding(w, h) : null;
+        const tp = useAutoPad ? pad.topPad : topPad;
+        const bp = useAutoPad ? pad.bottomPad : bottomPad;
+        const availH = Math.max(150, h - tp - bp);
+        const starTipReserve = availH >= 520 ? 36 : 24;
+        const labelExtraReserve = availH >= 520 ? 34 : 25;
+        const maxTreeByH = Math.max(110, (availH - starTipReserve - labelExtraReserve) / 1.19);
+        const maxTreeByW = Math.max(140, w * 0.88);
+        const treeH = Math.min(maxTreeByH, maxTreeByW);
         const halfBase = Math.min(w * 0.34, treeH * 0.45);
         const centerX = w * 0.5;
-        const topY = topPad + Math.max(12, (availH - treeH * 1.15) * 0.44);
+        const actualStarTip = Math.max(16, Math.min(27, halfBase * 0.15)) * 1.32;
+        const contentSpan = actualStarTip + treeH + treeH * 0.19 + (availH >= 520 ? 28 : 22);
+        const topY = tp + actualStarTip + Math.max(0, (availH - contentSpan) * 0.44);
         const baseY = topY + treeH;
         const trunkH = treeH * 0.13;
-        const trunkW = Math.max(18, halfBase * 0.18);
+        const trunkW = Math.max(16, halfBase * 0.18);
         return { centerX, topY, baseY, treeH, halfBase, trunkH, trunkW };
       }
 
@@ -2087,56 +2412,77 @@
         c.closePath();
       }
 
-      function renderScene(c, w, h, timeSec, opts = {}) {
-        const theme = THEMES[state.theme] || THEMES.classic;
-        const geom = getTreeGeometry(w, h, opts.topPad ?? 128, opts.bottomPad ?? 68);
-        const { centerX, topY, baseY, treeH, halfBase, trunkH, trunkW } = geom;
+      function createCrescentMoonSprite(moonR, theme, pixelScale) {
+        const drawSize = Math.ceil(moonR * 6.4);
+        const off = createOffscreenCanvas(drawSize * pixelScale, drawSize * pixelScale);
+        const mc = off.getContext('2d');
+        mc.setTransform(pixelScale, 0, 0, pixelScale, 0, 0);
+        const cx = drawSize * 0.5;
+        const cy = drawSize * 0.5;
 
-        // 1. Deep pine-night sky
+        // Soft outer moon halo
+        const moonGlow = mc.createRadialGradient(cx, cy, moonR * 0.3, cx, cy, moonR * 3.1);
+        moonGlow.addColorStop(0, theme.moonGlow);
+        moonGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        mc.fillStyle = moonGlow;
+        mc.beginPath();
+        mc.arc(cx, cy, moonR * 3.1, 0, Math.PI * 2);
+        mc.fill();
+
+        // Subtle earthshine glow inside full lunar disc
+        const shine = mc.createRadialGradient(cx - moonR * 0.12, cy - moonR * 0.06, moonR * 0.1, cx, cy, moonR * 1.02);
+        shine.addColorStop(0, theme.earthshine);
+        shine.addColorStop(0.88, theme.earthshine);
+        shine.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        mc.fillStyle = shine;
+        mc.beginPath();
+        mc.arc(cx, cy, moonR * 1.02, 0, Math.PI * 2);
+        mc.fill();
+
+        // True transparent crescent cutout on mini-canvas (no background-color seam)
+        const discSize = Math.ceil(moonR * 2.4);
+        const disc = createOffscreenCanvas(discSize * pixelScale, discSize * pixelScale);
+        const dc = disc.getContext('2d');
+        dc.setTransform(pixelScale, 0, 0, pixelScale, 0, 0);
+        const dMid = discSize * 0.5;
+        dc.fillStyle = theme.moon;
+        dc.beginPath();
+        dc.arc(dMid, dMid, moonR, 0, Math.PI * 2);
+        dc.fill();
+        dc.globalCompositeOperation = 'destination-out';
+        dc.fillStyle = '#000';
+        dc.beginPath();
+        dc.arc(dMid - moonR * 0.36, dMid - moonR * 0.14, moonR * 0.86, 0, Math.PI * 2);
+        dc.fill();
+        dc.globalCompositeOperation = 'source-over';
+
+        mc.drawImage(disc, cx - dMid, cy - dMid, discSize, discSize);
+        return { canvas: off, drawSize };
+      }
+
+      function drawSkyAndGround(c, w, h, geom, theme) {
+        const { centerX, baseY, halfBase, trunkH } = geom;
+        const groundY = baseY + trunkH * 0.72;
+
+        // Deep themed night sky
         const skyGrad = c.createRadialGradient(centerX, baseY * 0.65, w * 0.05, centerX, h * 0.45, Math.max(w, h) * 0.9);
-        skyGrad.addColorStop(0, '#12222d');
-        skyGrad.addColorStop(0.55, '#0b161e');
-        skyGrad.addColorStop(1, '#060c11');
+        skyGrad.addColorStop(0, theme.sky[0]);
+        skyGrad.addColorStop(0.55, theme.sky[1]);
+        skyGrad.addColorStop(1, theme.sky[2]);
         c.fillStyle = skyGrad;
         c.fillRect(0, 0, w, h);
 
-        // 2. Quiet twinkling stars
-        for (let i = 0; i < stars.length; i++) {
-          const s = stars[i];
-          const twinkle = 0.3 + 0.7 * (0.5 + 0.5 * Math.sin(timeSec * s.speed + s.phase));
-          c.fillStyle = `rgba(246, 241, 231, ${twinkle.toFixed(3)})`;
-          c.beginPath();
-          c.arc(s.x * w, s.y * h, s.r * (opts.scale || 1), 0, Math.PI * 2);
-          c.fill();
-        }
+        // Soft atmospheric horizon tint
+        const horizonGrad = c.createLinearGradient(0, groundY - h * 0.36, 0, groundY + 24);
+        horizonGrad.addColorStop(0, 'rgba(0, 0, 0, 0)');
+        horizonGrad.addColorStop(0.62, theme.horizonTint);
+        horizonGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        c.fillStyle = horizonGrad;
+        c.fillRect(0, Math.max(0, groundY - h * 0.36), w, h * 0.42);
 
-        // 3. Quiet crescent moon
-        const moonX = w * 0.84;
-        const moonY = Math.max(86, h * 0.16);
-        const moonR = Math.min(w, h) * 0.032;
+        // Distant winter hills
         c.save();
-        const moonGlow = c.createRadialGradient(moonX, moonY, moonR * 0.3, moonX, moonY, moonR * 3.0);
-        moonGlow.addColorStop(0, 'rgba(246, 241, 231, 0.22)');
-        moonGlow.addColorStop(1, 'rgba(246, 241, 231, 0)');
-        c.fillStyle = moonGlow;
-        c.beginPath();
-        c.arc(moonX, moonY, moonR * 3.0, 0, Math.PI * 2);
-        c.fill();
-
-        c.fillStyle = '#f3ebd8';
-        c.beginPath();
-        c.arc(moonX, moonY, moonR, 0, Math.PI * 2);
-        c.fill();
-        c.fillStyle = '#0c171f';
-        c.beginPath();
-        c.arc(moonX - moonR * 0.36, moonY - moonR * 0.14, moonR * 0.86, 0, Math.PI * 2);
-        c.fill();
-        c.restore();
-
-        // 4. Distant winter hills & snow ground
-        const groundY = baseY + trunkH * 0.72;
-        c.save();
-        c.fillStyle = '#0e1b24';
+        c.fillStyle = theme.hillFar;
         c.beginPath();
         c.moveTo(0, h);
         c.lineTo(0, groundY - h * 0.04);
@@ -2146,10 +2492,11 @@
         c.closePath();
         c.fill();
 
+        // Snow ground
         const snowGroundGrad = c.createLinearGradient(0, groundY - 24, 0, h);
-        snowGroundGrad.addColorStop(0, '#1d2d39');
-        snowGroundGrad.addColorStop(0.3, '#13202a');
-        snowGroundGrad.addColorStop(1, '#081016');
+        snowGroundGrad.addColorStop(0, theme.snowGround[0]);
+        snowGroundGrad.addColorStop(0.3, theme.snowGround[1]);
+        snowGroundGrad.addColorStop(1, theme.snowGround[2]);
         c.fillStyle = snowGroundGrad;
         c.beginPath();
         c.moveTo(0, groundY + 12);
@@ -2160,46 +2507,43 @@
         c.closePath();
         c.fill();
 
+        // Theme-matched floor glow beneath tree
         const floorGlow = c.createRadialGradient(centerX, groundY + 18, 10, centerX, groundY + 18, halfBase * 1.35);
-        floorGlow.addColorStop(0, 'rgba(214, 178, 110, 0.18)');
-        floorGlow.addColorStop(0.6, 'rgba(214, 178, 110, 0.05)');
-        floorGlow.addColorStop(1, 'rgba(214, 178, 110, 0)');
+        floorGlow.addColorStop(0, theme.floorGlow[0]);
+        floorGlow.addColorStop(0.6, theme.floorGlow[1]);
+        floorGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
         c.fillStyle = floorGlow;
         c.beginPath();
         c.ellipse(centerX, groundY + 16, halfBase * 1.35, trunkH * 1.05, 0, 0, Math.PI * 2);
         c.fill();
         c.restore();
 
-        // 5. Background Snowfall
-        for (let i = 0; i < snowBack.length; i++) {
-          const f = snowBack[i];
-          const fx = ((f.x + Math.sin(timeSec * f.sway + f.phase) * 0.015 + windOffset * 0.4) % 1 + 1) % 1;
-          c.fillStyle = `rgba(242, 245, 247, ${f.alpha})`;
-          c.beginPath();
-          c.arc(fx * w, f.y * h, f.r * (opts.scale || 1), 0, Math.PI * 2);
-          c.fill();
-        }
+        return groundY;
+      }
 
-        // 6. Subtle candlelit pine aura
+      function drawPineTreeBase(c, geom, theme, withShadowBlur) {
+        const { centerX, topY, baseY, treeH, halfBase, trunkH, trunkW } = geom;
+
+        // Subtle candlelit / moonlit pine aura
         const treeAura = c.createRadialGradient(centerX, topY + treeH * 0.55, halfBase * 0.1, centerX, topY + treeH * 0.55, halfBase * 1.45);
-        treeAura.addColorStop(0, 'rgba(214, 178, 110, 0.11)');
+        treeAura.addColorStop(0, theme.aura);
         treeAura.addColorStop(1, 'rgba(0, 0, 0, 0)');
         c.fillStyle = treeAura;
         c.beginPath();
         c.arc(centerX, topY + treeH * 0.55, halfBase * 1.45, 0, Math.PI * 2);
         c.fill();
 
-        // 7. Wooden Trunk
+        // Wooden trunk
         const trunkGrad = c.createLinearGradient(centerX - trunkW * 0.5, baseY, centerX + trunkW * 0.5, baseY);
-        trunkGrad.addColorStop(0, '#2e1b10');
-        trunkGrad.addColorStop(0.45, '#52321d');
-        trunkGrad.addColorStop(1, '#24140b');
+        trunkGrad.addColorStop(0, theme.trunk[0]);
+        trunkGrad.addColorStop(0.45, theme.trunk[1]);
+        trunkGrad.addColorStop(1, theme.trunk[2]);
         c.fillStyle = trunkGrad;
         c.beginPath();
         c.roundRect(centerX - trunkW * 0.5, baseY - 8, trunkW, trunkH + 12, 5);
         c.fill();
 
-        // 8. Layered Nordic Pine Tiers
+        // Layered Nordic pine tiers
         const tiers = 8;
         for (let t = 0; t < tiers; t++) {
           const vTop = t === 0 ? 0 : (t / tiers) * 0.86;
@@ -2210,15 +2554,17 @@
           const wBot = treeHalfWidthAt(Math.min(1, vBot), halfBase);
 
           const tierGrad = c.createLinearGradient(centerX, yTop, centerX, yBot);
-          tierGrad.addColorStop(0, '#163e2b');
-          tierGrad.addColorStop(0.55, '#0f3021');
-          tierGrad.addColorStop(1, '#091f15');
+          tierGrad.addColorStop(0, theme.pine[0]);
+          tierGrad.addColorStop(0.55, theme.pine[1]);
+          tierGrad.addColorStop(1, theme.pine[2]);
 
           c.save();
           c.fillStyle = tierGrad;
-          c.shadowColor = 'rgba(0, 0, 0, 0.35)';
-          c.shadowBlur = 9;
-          c.shadowOffsetY = 4;
+          if (withShadowBlur) {
+            c.shadowColor = 'rgba(0, 0, 0, 0.36)';
+            c.shadowBlur = 9;
+            c.shadowOffsetY = 4;
+          }
 
           c.beginPath();
           c.moveTo(centerX - wTop, yTop);
@@ -2238,7 +2584,7 @@
           c.fill();
 
           c.shadowColor = 'transparent';
-          c.strokeStyle = 'rgba(232, 238, 240, 0.16)';
+          c.strokeStyle = theme.pineRim;
           c.lineWidth = 1.6;
           c.beginPath();
           for (let l = 0; l < lobes; l++) {
@@ -2253,7 +2599,7 @@
           c.restore();
         }
 
-        // 9. Draped Brass / Silver Garlands
+        // Draped brass / silver garlands
         c.save();
         const garlandV = [0.22, 0.38, 0.54, 0.70, 0.86];
         for (let g = 0; g < garlandV.length; g++) {
@@ -2274,25 +2620,194 @@
           c.stroke();
         }
         c.restore();
+      }
 
-        // 10. Warm Micro-Bulb Fairy Lights (restrained 2.4x halo)
+      function drawAuroraRibbons(c, w, h, groundY, timeSec, theme, staticExport) {
+        if (!theme.aurora || !theme.aurora.length) return;
+        const motionT = (staticExport || prefersReducedMotion) ? 0.6 : timeSec;
+        c.save();
+        for (let i = 0; i < theme.aurora.length; i++) {
+          const band = theme.aurora[i];
+          const baseH = h * (0.14 + i * 0.11);
+          const waveA = Math.sin(motionT * 0.18 + i * 1.9) * h * 0.025;
+          const waveB = Math.cos(motionT * 0.14 + i * 1.3) * h * 0.03;
+          const thick = h * (0.13 + i * 0.03);
+          const topLimit = Math.min(groundY - h * 0.12, baseH + thick);
+          if (topLimit <= 20) continue;
+
+          const grad = c.createLinearGradient(0, baseH - thick * 0.4, 0, baseH + thick * 1.2);
+          grad.addColorStop(0, 'rgba(0, 0, 0, 0)');
+          grad.addColorStop(0.35, band[0]);
+          grad.addColorStop(0.68, band[1]);
+          grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          c.fillStyle = grad;
+
+          c.beginPath();
+          c.moveTo(-w * 0.05, baseH + waveA);
+          c.bezierCurveTo(
+            w * 0.28, baseH - h * 0.07 + waveB,
+            w * 0.62, baseH + h * 0.08 - waveA,
+            w * 1.05, baseH - h * 0.04 + waveB * 0.6
+          );
+          c.lineTo(w * 1.05, baseH + thick - h * 0.02 + waveB * 0.6);
+          c.bezierCurveTo(
+            w * 0.62, baseH + thick + h * 0.05 - waveA,
+            w * 0.28, baseH + thick - h * 0.05 + waveB,
+            -w * 0.05, baseH + thick * 0.85 + waveA
+          );
+          c.closePath();
+          c.fill();
+        }
+        c.restore();
+      }
+
+      function ensureStaticCache(w, h, geom, theme) {
+        const key = `${w}x${h}x${dpr}x${state.theme}`;
+        if (staticCache.key === key && staticCache.backdrop && staticCache.tree && staticCache.moonCanvas) {
+          return;
+        }
+
+        // 1. Backdrop cache (sky + horizon tint + distant hills + snow ground + floor glow)
+        const bgCanvas = createOffscreenCanvas(w * dpr, h * dpr);
+        const bc = bgCanvas.getContext('2d');
+        bc.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const groundY = drawSkyAndGround(bc, w, h, geom, theme);
+
+        // 2. True crescent moon mini-canvas
+        const moon = getMoonGeometry(w, h);
+        const moonSprite = createCrescentMoonSprite(moon.moonR, theme, dpr);
+
+        // 3. Cropped tree cache (aura + trunk + 8 pine tiers with baked shadowBlur + garlands)
+        const padX = Math.ceil(geom.halfBase * 1.6);
+        const padTop = Math.ceil(geom.halfBase * 0.65);
+        const padBot = Math.ceil(geom.trunkH + 34);
+        const treeX = Math.floor(geom.centerX - padX);
+        const treeY = Math.floor(geom.topY - padTop);
+        const treeW = Math.ceil(padX * 2);
+        const treeH = Math.ceil(geom.treeH + padTop + padBot);
+        const treeCanvas = createOffscreenCanvas(treeW * dpr, treeH * dpr);
+        const tc = treeCanvas.getContext('2d');
+        tc.setTransform(dpr, 0, 0, dpr, -treeX * dpr, -treeY * dpr);
+        drawPineTreeBase(tc, geom, theme, true);
+
+        staticCache.key = key;
+        staticCache.backdrop = bgCanvas;
+        staticCache.tree = treeCanvas;
+        staticCache.treeX = treeX;
+        staticCache.treeY = treeY;
+        staticCache.treeW = treeW;
+        staticCache.treeH = treeH;
+        staticCache.moonCanvas = moonSprite.canvas;
+        staticCache.moonX = moon.moonX;
+        staticCache.moonY = moon.moonY;
+        staticCache.moonDrawSize = moonSprite.drawSize;
+        staticCache.hillHorizonY = groundY - h * 0.085;
+      }
+
+      function renderScene(c, w, h, timeSec, opts = {}) {
+        const theme = THEMES[state.theme] || THEMES.classic;
+        const isStaticExport = Boolean(opts.staticExport);
+        const geom = (opts.topPad != null || opts.bottomPad != null)
+          ? getTreeGeometry(w, h, opts.topPad, opts.bottomPad)
+          : getTreeGeometry(w, h);
+        const { centerX, topY, baseY, treeH, halfBase, trunkH } = geom;
+        const scale = opts.scale || 1;
+        const liveReduced = !isStaticExport && prefersReducedMotion;
+
+        let hillHorizonY = 0;
+
+        if (isStaticExport) {
+          // Direct crisp rendering for high-res PNG keepsake (never uses screen cache)
+          const groundY = drawSkyAndGround(c, w, h, geom, theme);
+          hillHorizonY = groundY - h * 0.085;
+          drawAuroraRibbons(c, w, h, groundY, timeSec, theme, true);
+        } else {
+          ensureStaticCache(w, h, geom, theme);
+          ensureGlowSprites(theme);
+          c.drawImage(staticCache.backdrop, 0, 0, w, h);
+          hillHorizonY = staticCache.hillHorizonY;
+          drawAuroraRibbons(c, w, h, hillHorizonY + h * 0.085, timeSec, theme, false);
+        }
+
+        // 2. Quiet twinkling stars (clipped naturally above hills)
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          const sy = s.y * h;
+          if (sy >= hillHorizonY) continue;
+          const twinkleWave = 0.5 + 0.5 * Math.sin(timeSec * (liveReduced ? s.speed * 0.35 : s.speed) + s.phase);
+          const twinkle = liveReduced ? (0.55 + 0.18 * twinkleWave) : (0.3 + 0.7 * twinkleWave);
+          c.fillStyle = `${theme.starTint}${twinkle.toFixed(3)})`;
+          c.beginPath();
+          c.arc(s.x * w, sy, s.r * scale, 0, Math.PI * 2);
+          c.fill();
+        }
+
+        // 3. True crescent moon (drawn over stars/aurora so disc never looks speckled)
+        if (isStaticExport) {
+          const moon = getMoonGeometry(w, h);
+          const moonSprite = createCrescentMoonSprite(moon.moonR, theme, Math.max(1, Math.min(2, scale)));
+          c.drawImage(
+            moonSprite.canvas,
+            moon.moonX - moonSprite.drawSize * 0.5,
+            moon.moonY - moonSprite.drawSize * 0.5,
+            moonSprite.drawSize,
+            moonSprite.drawSize
+          );
+        } else {
+          const mHalf = staticCache.moonDrawSize * 0.5;
+          c.drawImage(
+            staticCache.moonCanvas,
+            staticCache.moonX - mHalf,
+            staticCache.moonY - mHalf,
+            staticCache.moonDrawSize,
+            staticCache.moonDrawSize
+          );
+        }
+
+        // 5. Background Snowfall
+        for (let i = 0; i < snowBack.length; i++) {
+          const f = snowBack[i];
+          const swayVal = liveReduced ? 0 : Math.sin(timeSec * f.sway + f.phase) * 0.015;
+          const fx = ((f.x + swayVal + windOffset * 0.4) % 1 + 1) % 1;
+          c.fillStyle = `${theme.snowTint}${f.alpha})`;
+          c.beginPath();
+          c.arc(fx * w, f.y * h, f.r * scale, 0, Math.PI * 2);
+          c.fill();
+        }
+
+        // 6-9. Pine tree aura, trunk, 8 layered tiers & garlands
+        if (isStaticExport) {
+          drawPineTreeBase(c, geom, theme, true);
+        } else {
+          c.drawImage(staticCache.tree, staticCache.treeX, staticCache.treeY, staticCache.treeW, staticCache.treeH);
+        }
+
+        // 10. Warm Micro-Bulb Fairy Lights (sprite glow in live loop, gradient in staticExport)
         for (let i = 0; i < fairyLights.length; i++) {
           const fl = fairyLights[i];
           const lx = centerX + fl.u * treeHalfWidthAt(fl.v, halfBase) * 0.92;
           const ly = topY + fl.v * treeH;
-          const pulse = 0.5 + 0.5 * (0.5 + 0.5 * Math.sin(timeSec * fl.speed + fl.phase));
-          const col = theme.lights[fl.colorIdx % theme.lights.length];
-          const r = fl.size * (0.9 + 0.25 * pulse) * (opts.scale || 1);
+          const pulseWave = 0.5 + 0.5 * Math.sin(timeSec * (liveReduced ? fl.speed * 0.35 : fl.speed) + fl.phase);
+          const pulse = liveReduced ? (0.78 + 0.12 * pulseWave) : (0.5 + 0.5 * pulseWave);
+          const colorIdx = fl.colorIdx % theme.lights.length;
+          const col = theme.lights[colorIdx];
+          const r = fl.size * (0.9 + 0.25 * pulse) * scale;
 
           c.save();
-          c.globalAlpha = 0.28 * pulse;
-          const glow = c.createRadialGradient(lx, ly, 0, lx, ly, r * 2.4);
-          glow.addColorStop(0, col);
-          glow.addColorStop(1, 'transparent');
-          c.fillStyle = glow;
-          c.beginPath();
-          c.arc(lx, ly, r * 2.4, 0, Math.PI * 2);
-          c.fill();
+          if (isStaticExport) {
+            c.globalAlpha = 0.28 * pulse;
+            const glow = c.createRadialGradient(lx, ly, 0, lx, ly, r * 2.4);
+            glow.addColorStop(0, col);
+            glow.addColorStop(1, 'transparent');
+            c.fillStyle = glow;
+            c.beginPath();
+            c.arc(lx, ly, r * 2.4, 0, Math.PI * 2);
+            c.fill();
+          } else {
+            const haloR = r * 2.5;
+            c.globalAlpha = 0.30 * pulse;
+            c.drawImage(glowSprites.lights[colorIdx], lx - haloR, ly - haloR, haloR * 2, haloR * 2);
+          }
 
           c.globalAlpha = 0.78 + 0.22 * pulse;
           c.fillStyle = col;
@@ -2314,11 +2829,11 @@
           const b = ornaments[i];
           const age = timeSec - b.born;
           let popScale = 1;
-          if (age >= 0 && age < 0.42) {
+          if (!liveReduced && age >= 0 && age < 0.42) {
             const t = age / 0.42;
             popScale = 1 + Math.sin(t * Math.PI) * 0.28 * (1 - t);
           }
-          const sway = Math.sin(timeSec * 1.2 + b.swayPhase) * 1.0;
+          const sway = liveReduced ? 0 : Math.sin(timeSec * 1.2 + b.swayPhase) * 1.0;
           const bx = centerX + b.u * treeHalfWidthAt(b.v, halfBase) * 0.9 + sway;
           const by = topY + b.v * treeH;
           const br = baseOrnR * b.rScale * popScale;
@@ -2326,9 +2841,15 @@
 
           c.save();
           if (b.kind === 'heart') {
-            c.shadowColor = 'rgba(0, 0, 0, 0.38)';
-            c.shadowBlur = 5;
-            c.shadowOffsetY = 2;
+            if (isStaticExport) {
+              c.shadowColor = 'rgba(0, 0, 0, 0.38)';
+              c.shadowBlur = 5;
+              c.shadowOffsetY = 2;
+            } else {
+              c.fillStyle = 'rgba(0, 0, 0, 0.28)';
+              drawHeartPath(c, bx, by + 2.2, br * 1.06);
+              c.fill();
+            }
             const heartGrad = c.createRadialGradient(bx - br * 0.25, by - br * 0.35, br * 0.1, bx, by, br * 1.2);
             heartGrad.addColorStop(0, '#f9f2e6');
             heartGrad.addColorStop(0.32, bCol);
@@ -2346,9 +2867,16 @@
             c.fillStyle = '#cfc5b4';
             c.fillRect(bx - br * 0.24, by - br - br * 0.22, br * 0.48, br * 0.26);
 
-            c.shadowColor = 'rgba(0, 0, 0, 0.38)';
-            c.shadowBlur = 4;
-            c.shadowOffsetY = 2;
+            if (isStaticExport) {
+              c.shadowColor = 'rgba(0, 0, 0, 0.38)';
+              c.shadowBlur = 4;
+              c.shadowOffsetY = 2;
+            } else {
+              c.fillStyle = 'rgba(0, 0, 0, 0.28)';
+              c.beginPath();
+              c.arc(bx, by + 2, br, 0, Math.PI * 2);
+              c.fill();
+            }
 
             const sphereGrad = c.createRadialGradient(bx - br * 0.3, by - br * 0.3, br * 0.12, bx, by, br);
             sphereGrad.addColorStop(0, '#fbf8f2');
@@ -2368,28 +2896,44 @@
           c.restore();
         }
 
-        // 12. Crisp Antique Brass 8-Point Bethlehem Star Topper
+        // 12. Crisp Antique Brass / Moonlit Silver 8-Point Bethlehem Star Topper
         const starR = Math.max(16, Math.min(27, halfBase * 0.15));
         const starY = topY - starR * 0.32;
-        const starPulse = 1 + 0.04 * Math.sin(timeSec * 2.1) + starPulseBoost * 0.22 + (hoveredStar ? 0.08 : 0);
+        const starPulse = liveReduced
+          ? (1 + starPulseBoost * 0.14 + (hoveredStar ? 0.05 : 0))
+          : (1 + 0.04 * Math.sin(timeSec * 2.1) + starPulseBoost * 0.22 + (hoveredStar ? 0.08 : 0));
 
         c.save();
         const starAuraR = starR * (2.3 + starPulseBoost * 0.9);
-        const starAura = c.createRadialGradient(centerX, starY, 2, centerX, starY, starAuraR);
-        starAura.addColorStop(0, theme.starGlow);
-        starAura.addColorStop(1, 'transparent');
-        c.fillStyle = starAura;
-        c.beginPath();
-        c.arc(centerX, starY, starAuraR, 0, Math.PI * 2);
-        c.fill();
+        if (isStaticExport) {
+          const starAura = c.createRadialGradient(centerX, starY, 2, centerX, starY, starAuraR);
+          starAura.addColorStop(0, theme.starGlow);
+          starAura.addColorStop(1, 'transparent');
+          c.fillStyle = starAura;
+          c.beginPath();
+          c.arc(centerX, starY, starAuraR, 0, Math.PI * 2);
+          c.fill();
+        } else {
+          c.drawImage(glowSprites.star, centerX - starAuraR, starY - starAuraR, starAuraR * 2, starAuraR * 2);
+        }
+
+        if (!isStaticExport) {
+          c.globalAlpha = 0.28;
+          c.fillStyle = theme.starPalette[1];
+          drawStarShape(c, centerX, starY, starR * starPulse * 1.12, starR * 0.38 * starPulse * 1.12, 8);
+          c.fill();
+          c.globalAlpha = 1;
+        }
 
         const starGrad = c.createRadialGradient(centerX, starY - starR * 0.15, 1, centerX, starY, starR * starPulse);
-        starGrad.addColorStop(0, '#fff9eb');
-        starGrad.addColorStop(0.55, '#dfc07a');
-        starGrad.addColorStop(1, '#9c7732');
+        starGrad.addColorStop(0, theme.starPalette[0]);
+        starGrad.addColorStop(0.55, theme.starPalette[1]);
+        starGrad.addColorStop(1, theme.starPalette[2]);
         c.fillStyle = starGrad;
-        c.shadowColor = 'rgba(214, 178, 110, 0.45)';
-        c.shadowBlur = 10;
+        if (isStaticExport) {
+          c.shadowColor = theme.starGlow;
+          c.shadowBlur = 10;
+        }
         drawStarShape(c, centerX, starY, starR * starPulse, starR * 0.34 * starPulse, 8);
         c.fill();
         c.restore();
@@ -2403,8 +2947,10 @@
           const gh = g.h * halfBase;
 
           if (g.role === 'letter') {
-            const breath = opts.staticExport ? 0.5 : (0.5 + 0.5 * Math.sin(timeSec * 2.3));
-            const floatY = opts.staticExport ? 0 : Math.sin(timeSec * 2.3) * 1.6;
+            const heroInner = theme.heroAura ? theme.heroAura[0] : '246, 214, 140';
+            const heroMid = theme.heroAura ? theme.heroAura[1] : '214, 178, 110';
+            const breath = (opts.staticExport || liveReduced) ? 0.5 : (0.5 + 0.5 * Math.sin(timeSec * 2.3));
+            const floatY = (opts.staticExport || liveReduced) ? 0 : Math.sin(timeSec * 2.3) * 1.6;
             const isHovered = !opts.staticExport && hoveredGiftIdx === i;
             const hoverLift = (isHovered ? -5 : 0) - Math.sin(g.bounce * Math.PI) * 10 - floatY;
             const topBoxY = gy - gh * 0.5 + hoverLift;
@@ -2416,21 +2962,28 @@
 
             c.save();
 
-            // Warm golden radial aura behind centerpiece
+            // Theme-matched radial aura behind centerpiece
             const auraR = gw * (1.28 + 0.12 * breath + (isHovered ? 0.16 : 0));
-            const aura = c.createRadialGradient(gx, topBoxY + gh * 0.45, gw * 0.12, gx, topBoxY + gh * 0.45, auraR);
-            aura.addColorStop(0, `rgba(246, 214, 140, ${0.34 + 0.08 * breath + (isHovered ? 0.08 : 0)})`);
-            aura.addColorStop(0.5, `rgba(214, 178, 110, ${0.12 + 0.04 * breath})`);
-            aura.addColorStop(1, 'transparent');
-            c.fillStyle = aura;
-            c.beginPath();
-            c.arc(gx, topBoxY + gh * 0.45, auraR, 0, Math.PI * 2);
-            c.fill();
+            if (isStaticExport) {
+              const aura = c.createRadialGradient(gx, topBoxY + gh * 0.45, gw * 0.12, gx, topBoxY + gh * 0.45, auraR);
+              aura.addColorStop(0, `rgba(${heroInner}, ${0.34 + 0.08 * breath + (isHovered ? 0.08 : 0)})`);
+              aura.addColorStop(0.5, `rgba(${heroMid}, ${0.12 + 0.04 * breath})`);
+              aura.addColorStop(1, 'transparent');
+              c.fillStyle = aura;
+              c.beginPath();
+              c.arc(gx, topBoxY + gh * 0.45, auraR, 0, Math.PI * 2);
+              c.fill();
+            } else {
+              c.save();
+              c.globalAlpha = 0.8 + 0.2 * breath + (isHovered ? 0.14 : 0);
+              c.drawImage(glowSprites.heroAura, gx - auraR, topBoxY + gh * 0.45 - auraR, auraR * 2, auraR * 2);
+              c.restore();
+            }
 
-            // Warm golden floor reflection + crisp dark contact shadow
+            // Theme-matched floor reflection + crisp dark contact shadow
             const floorGlow = c.createRadialGradient(gx, gy + gh * 0.49, gw * 0.08, gx, gy + gh * 0.49, gw * 0.88);
-            floorGlow.addColorStop(0, `rgba(235, 198, 120, ${0.22 + 0.06 * breath})`);
-            floorGlow.addColorStop(1, 'transparent');
+            floorGlow.addColorStop(0, `rgba(${heroInner}, ${0.22 + 0.06 * breath})`);
+            floorGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
             c.fillStyle = floorGlow;
             c.beginPath();
             c.ellipse(gx, gy + gh * 0.49, gw * 0.88, gh * 0.28, 0, 0, Math.PI * 2);
@@ -2456,8 +3009,8 @@
             c.fillStyle = velvetGrad;
             c.fillRect(leftBoxX, bodyY, gw, bodyH);
 
-            // Subtle gliding diagonal satin shimmer sheen (live only)
-            if (!opts.staticExport) {
+            // Subtle gliding diagonal satin shimmer sheen (live only, disabled under reduced motion)
+            if (!opts.staticExport && !liveReduced) {
               const cycle = (timeSec % 4.2) / 4.2;
               if (cycle < 0.42) {
                 const p = cycle / 0.42;
@@ -2499,9 +3052,11 @@
             ribHorizGrad.addColorStop(1, '#9c6c22');
 
             c.save();
-            c.shadowColor = 'rgba(0, 0, 0, 0.22)';
-            c.shadowBlur = 3;
-            c.shadowOffsetY = 1;
+            if (isStaticExport) {
+              c.shadowColor = 'rgba(0, 0, 0, 0.22)';
+              c.shadowBlur = 3;
+              c.shadowOffsetY = 1;
+            }
             c.fillStyle = ribHorizGrad;
             c.fillRect(leftBoxX + 0.5, ribY, gw - 1, ribH);
             c.fillStyle = ribVertGrad;
@@ -2516,9 +3071,11 @@
             lidGrad.addColorStop(0, '#c43846');
             lidGrad.addColorStop(1, '#96232e');
             c.save();
-            c.shadowColor = 'rgba(0, 0, 0, 0.28)';
-            c.shadowBlur = 4;
-            c.shadowOffsetY = 2;
+            if (isStaticExport) {
+              c.shadowColor = 'rgba(0, 0, 0, 0.28)';
+              c.shadowBlur = 4;
+              c.shadowOffsetY = 2;
+            }
             c.fillStyle = lidGrad;
             c.beginPath();
             c.roundRect(lidX, topBoxY, lidW, lidH, lidRadius);
@@ -2543,8 +3100,10 @@
             // Flowing ribbon tails draping over the lid front
             c.save();
             c.fillStyle = ribVertGrad;
-            c.shadowColor = 'rgba(0, 0, 0, 0.22)';
-            c.shadowBlur = 3;
+            if (isStaticExport) {
+              c.shadowColor = 'rgba(0, 0, 0, 0.22)';
+              c.shadowBlur = 3;
+            }
             c.beginPath();
             c.moveTo(gx - rw * 0.12, topBoxY + 1);
             c.quadraticCurveTo(gx - rw * 0.95, topBoxY + lidH * 0.55, gx - rw * 1.15, topBoxY + lidH * 1.18);
@@ -2578,9 +3137,11 @@
             loopGradR.addColorStop(1, '#9c6c22');
 
             c.save();
-            c.shadowColor = 'rgba(0, 0, 0, 0.26)';
-            c.shadowBlur = 4;
-            c.shadowOffsetY = 1.5;
+            if (isStaticExport) {
+              c.shadowColor = 'rgba(0, 0, 0, 0.26)';
+              c.shadowBlur = 4;
+              c.shadowOffsetY = 1.5;
+            }
 
             // Left outer loop
             c.fillStyle = loopGradL;
@@ -2644,9 +3205,11 @@
 
             c.translate(tagAnchorX + gw * 0.20, tagAnchorY + gh * 0.09);
             c.rotate(18 * Math.PI / 180);
-            c.shadowColor = 'rgba(0, 0, 0, 0.28)';
-            c.shadowBlur = 3;
-            c.shadowOffsetY = 1;
+            if (isStaticExport) {
+              c.shadowColor = 'rgba(0, 0, 0, 0.28)';
+              c.shadowBlur = 3;
+              c.shadowOffsetY = 1;
+            }
             c.fillStyle = '#f6f1e7';
             c.strokeStyle = '#c8b491';
             c.lineWidth = 1;
@@ -2677,9 +3240,11 @@
             const medY = topBoxY + lidH + (gh - lidH) * 0.45;
             const medR = Math.max(7, gw * 0.165);
             c.save();
-            c.shadowColor = 'rgba(0, 0, 0, 0.34)';
-            c.shadowBlur = 4;
-            c.shadowOffsetY = 1.5;
+            if (isStaticExport) {
+              c.shadowColor = 'rgba(0, 0, 0, 0.34)';
+              c.shadowBlur = 4;
+              c.shadowOffsetY = 1.5;
+            }
             const medGrad = c.createRadialGradient(gx - medR * 0.25, medY - medR * 0.25, medR * 0.1, gx, medY, medR);
             medGrad.addColorStop(0, '#fff0c2');
             medGrad.addColorStop(0.55, '#d6b26e');
@@ -2718,18 +3283,25 @@
 
             for (let k = 0; k < twinkleSpecs.length; k++) {
               const tw = twinkleSpecs[k];
-              const driftY = opts.staticExport ? 0 : Math.sin(timeSec * 1.4 + tw.phase) * 3.0;
+              const driftY = (opts.staticExport || liveReduced) ? 0 : Math.sin(timeSec * 1.4 + tw.phase) * 3.0;
               const twAlpha = opts.staticExport
                 ? tw.a
-                : (0.2 + 0.8 * Math.pow(0.5 + 0.5 * Math.sin(timeSec * 2.1 + tw.phase), 1.6));
+                : (liveReduced ? 0.55 : (0.2 + 0.8 * Math.pow(0.5 + 0.5 * Math.sin(timeSec * 2.1 + tw.phase), 1.6)));
               const tx = gx + tw.ox * gw;
               const ty = topBoxY + gh * 0.45 + tw.oy * gh + driftY;
-              const tr = Math.max(2.6, tw.r * gw) * (opts.staticExport ? 1 : (0.75 + 0.3 * twAlpha));
+              const tr = Math.max(2.6, tw.r * gw) * ((opts.staticExport || liveReduced) ? 1 : (0.75 + 0.3 * twAlpha));
               c.save();
               c.globalAlpha = twAlpha;
-              c.fillStyle = '#fff3cf';
-              c.shadowColor = 'rgba(246, 214, 140, 0.85)';
-              c.shadowBlur = 6;
+              if (isStaticExport) {
+                c.shadowColor = `rgba(${heroInner}, 0.85)`;
+                c.shadowBlur = 6;
+              } else {
+                c.fillStyle = `rgba(${heroInner}, 0.24)`;
+                c.beginPath();
+                c.arc(tx, ty, tr * 1.35, 0, Math.PI * 2);
+                c.fill();
+              }
+              c.fillStyle = theme.starPalette[0];
               drawStarShape(c, tx, ty, tr, tr * 0.28, 4);
               c.fill();
               c.restore();
@@ -2739,16 +3311,17 @@
             if (!opts.staticExport) {
               const labelY = gy + gh * 0.5 + Math.max(16, gh * 0.36);
               const labelSize = Math.max(11, Math.min(13.5, gw * 0.195));
-              const labelAlpha = isHovered ? 1.0 : (0.72 + 0.26 * breath);
+              const labelAlpha = isHovered ? 1.0 : (0.74 + 0.24 * breath);
+              const inviteText = '✦ Mở thư gửi ' + (state.to || 'Chi') + ' ✦';
               c.save();
               c.globalAlpha = labelAlpha;
               c.textAlign = 'center';
               c.textBaseline = 'middle';
               c.font = `italic 500 ${labelSize}px "Playfair Display", Georgia, serif`;
-              c.shadowColor = 'rgba(6, 12, 17, 0.92)';
-              c.shadowBlur = 8;
-              c.fillStyle = isHovered ? '#fff4d6' : '#e6c882';
-              c.fillText('✦ Mở thư gửi ' + (state.to || 'Chi') + ' ✦', gx, labelY);
+              c.fillStyle = 'rgba(6, 12, 17, 0.82)';
+              c.fillText(inviteText, gx, labelY + 1.2);
+              c.fillStyle = isHovered ? theme.starPalette[0] : theme.garland;
+              c.fillText(inviteText, gx, labelY);
               c.restore();
             }
 
@@ -2794,10 +3367,11 @@
         // 14. Foreground Snowfall
         for (let i = 0; i < snowFront.length; i++) {
           const f = snowFront[i];
-          const fx = ((f.x + Math.sin(timeSec * f.sway + f.phase) * 0.02 + windOffset) % 1 + 1) % 1;
-          c.fillStyle = `rgba(246, 248, 250, ${f.alpha})`;
+          const swayVal = liveReduced ? 0 : Math.sin(timeSec * f.sway + f.phase) * 0.02;
+          const fx = ((f.x + swayVal + windOffset) % 1 + 1) % 1;
+          c.fillStyle = `${theme.snowTint}${f.alpha})`;
           c.beginPath();
-          c.arc(fx * w, f.y * h, f.r * (opts.scale || 1), 0, Math.PI * 2);
+          c.arc(fx * w, f.y * h, f.r * scale, 0, Math.PI * 2);
           c.fill();
         }
 
@@ -2863,21 +3437,54 @@
 
       let lastFrameTime = performance.now();
       let animTimeSec = 0;
+      let rafId = null;
+
+      function hasOpenModal() {
+        return Boolean(document.querySelector('.modal-backdrop.open'));
+      }
+
+      function renderFrame() {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        renderScene(ctx, vw, vh, animTimeSec);
+      }
+
+      function requestSingleFrame() {
+        renderFrame();
+      }
+
+      function syncAnimationLoop() {
+        const shouldPause = document.hidden || hasOpenModal();
+        if (shouldPause) {
+          if (rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+          return;
+        }
+        if (rafId === null) {
+          lastFrameTime = performance.now();
+          rafId = requestAnimationFrame(tick);
+        }
+      }
 
       function tick(now) {
-        const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+        rafId = null;
+        if (document.hidden || hasOpenModal()) return;
+
+        const dt = Math.min(0.05, Math.max(0, (now - lastFrameTime) / 1000));
         lastFrameTime = now;
+        const motionScale = prefersReducedMotion ? 0.25 : 1;
         animTimeSec += dt;
 
-        const targetWind = (pointerX - 0.5) * 0.04;
+        const targetWind = prefersReducedMotion ? 0 : (pointerX - 0.5) * 0.04;
         windOffset += (targetWind - windOffset) * Math.min(1, dt * 2.5);
         starPulseBoost = Math.max(0, starPulseBoost - dt * 1.6);
 
         for (let i = 0; i < snowBack.length; i++) {
-          snowBack[i].y = (snowBack[i].y + snowBack[i].vy * dt) % 1;
+          snowBack[i].y = (snowBack[i].y + snowBack[i].vy * dt * motionScale) % 1;
         }
         for (let i = 0; i < snowFront.length; i++) {
-          snowFront[i].y = (snowFront[i].y + snowFront[i].vy * dt) % 1;
+          snowFront[i].y = (snowFront[i].y + snowFront[i].vy * dt * motionScale) % 1;
         }
 
         for (let i = 0; i < gifts.length; i++) {
@@ -2897,9 +3504,25 @@
           }
         }
 
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        renderScene(ctx, vw, vh, animTimeSec);
-        requestAnimationFrame(tick);
+        renderFrame();
+        rafId = requestAnimationFrame(tick);
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        syncAnimationLoop();
+      });
+
+      if (reducedMotionQuery) {
+        const onMotionPrefChange = (e) => {
+          prefersReducedMotion = Boolean(e.matches);
+          requestSingleFrame();
+          syncAnimationLoop();
+        };
+        if (typeof reducedMotionQuery.addEventListener === 'function') {
+          reducedMotionQuery.addEventListener('change', onMotionPrefChange);
+        } else if (typeof reducedMotionQuery.addListener === 'function') {
+          reducedMotionQuery.addListener(onMotionPrefChange);
+        }
       }
 
       canvas.addEventListener('pointermove', (e) => {
@@ -2916,20 +3539,21 @@
           toggleMusic(true, { silentToast: true });
         }
         const theme = THEMES[state.theme] || THEMES.classic;
+        const burstPalette = theme.sparklePalette || ['#f6f1e7', '#d6b26e', '#e8c98a'];
         const hit = hitTestScene(e.clientX, e.clientY);
 
         if (hit.type === 'star') {
           starPulseBoost = 1;
-          spawnSparkles(hit.x, hit.y, 32, ['#f6f1e7', '#d6b26e', '#e8c98a'], true);
+          spawnSparkles(hit.x, hit.y, 32, burstPalette, true);
           showToast('Ước rằng mọi mùa Giáng sinh sau này, mình vẫn ở cạnh nhau.', 3200);
         } else if (hit.type === 'gift') {
           const gift = gifts[hit.index];
           gift.bounce = 1;
           if (gift.role === 'letter') {
-            spawnSparkles(hit.x, hit.y, 42, ['#fff7e2', '#f5dc99', '#d6b26e', '#c96b72'], true);
+            spawnSparkles(hit.x, hit.y, 42, [...burstPalette, '#c96b72'], true);
             openModal(cardModal);
           } else {
-            spawnSparkles(hit.x, hit.y, 26, ['#f6f1e7', '#d6b26e', '#c96b72'], true);
+            spawnSparkles(hit.x, hit.y, 26, [...burstPalette, '#c96b72'], true);
             showToast(LOVE_COUPONS[gift.couponIdx % LOVE_COUPONS.length], 3600);
           }
         } else if (hit.type === 'tree') {
@@ -2943,11 +3567,11 @@
             swayPhase: rand(0, Math.PI * 2)
           });
           if (ornaments.length > 72) ornaments.shift();
-          spawnSparkles(hit.x, hit.y, 16, ['#f6f1e7', '#d6b26e', '#c96b72'], true);
+          spawnSparkles(hit.x, hit.y, 16, [...burstPalette, '#c96b72'], true);
           showToast(LOVE_WHISPERS[whisperIdx % LOVE_WHISPERS.length], 2800);
           whisperIdx += 1;
         } else {
-          spawnSparkles(hit.x, hit.y, 12, ['#f6f1e7', '#d6b26e']);
+          spawnSparkles(hit.x, hit.y, 12, burstPalette);
         }
       });
 
@@ -2958,10 +3582,13 @@
         dismissHint();
         syncConfigUI();
         modal.classList.add('open');
+        syncAnimationLoop();
       }
 
       function closeModal(modal) {
         modal.classList.remove('open');
+        requestSingleFrame();
+        syncAnimationLoop();
       }
 
       document.querySelectorAll('[data-close]').forEach((btn) => {
@@ -3097,14 +3724,27 @@
         reader.readAsDataURL(file);
       });
 
+      function setTheme(nextTheme, opts = {}) {
+        const normalized = normalizeTheme(nextTheme);
+        if (!THEMES[normalized]) return;
+        state.theme = normalized;
+        invalidateStaticCache();
+        syncConfigUI();
+        requestSingleFrame();
+        if (!opts.silent) {
+          showToast('Ánh sáng: ' + THEMES[normalized].name, 2200);
+        }
+      }
+
       themePills.forEach((pill) => {
         pill.addEventListener('click', () => {
-          const t = pill.dataset.theme;
-          if (THEMES[t]) {
-            state.theme = t;
-            syncConfigUI();
-            showToast('Ánh sáng: ' + THEMES[t].name);
-          }
+          setTheme(pill.dataset.theme);
+        });
+      });
+
+      themeDotBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setTheme(btn.dataset.theme);
         });
       });
 
@@ -3222,6 +3862,15 @@
         if (clonedCustomAudio) clonedCustomAudio.removeAttribute('src');
         const clonedAudioStatus = clone.querySelector('#editor-audio-status');
         if (clonedAudioStatus) clonedAudioStatus.textContent = '4 bản nhạc Giáng sinh thu âm thật (MP3)';
+        const exportTheme = normalizeTheme(state.theme);
+        clone.querySelectorAll('#theme-switcher .theme-dot-btn').forEach((btn) => {
+          const isActive = btn.dataset.theme === exportTheme;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        });
+        clone.querySelectorAll('#theme-pills .theme-pill').forEach((pill) => {
+          pill.classList.toggle('selected', pill.dataset.theme === exportTheme);
+        });
         clone.querySelectorAll('input, textarea').forEach((el) => el.removeAttribute('value'));
 
         const htmlString = '<!DOCTYPE html>\n' + clone.outerHTML;
@@ -3458,11 +4107,11 @@
       // 5. Boot
       // =========================================================================
       initSceneEntities();
-      resizeCanvas();
       syncConfigUI();
+      resizeCanvas();
       updateMusicButtons();
       window.addEventListener('resize', resizeCanvas);
-      requestAnimationFrame(tick);
+      syncAnimationLoop();
 
       if (booted.openEditorOnBoot) {
         openModal(editorModal);
