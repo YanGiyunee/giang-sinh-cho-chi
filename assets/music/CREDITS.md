@@ -1,6 +1,6 @@
 # Ghi nhận tác giả nhạc nền Giáng sinh
 
-Các bản ghi âm mặc định trong thư mục này thuộc tác giả **Kevin MacLeod** ([incompetech.com](https://incompetech.com/)), tải từ Wikimedia Commons và đã được nén tối ưu (~96 kbps, stereo 44.1 kHz, chuẩn hóa âm lượng `loudnorm`) để tải nhanh trên thiết bị di động:
+Các bản ghi âm mặc định trong thư mục này thuộc tác giả **Kevin MacLeod** ([incompetech.com](https://incompetech.com/)), tải từ Wikimedia Commons và được mã hóa lại ở chất lượng cao **MP3 VBR trong suốt (`libmp3lame -q:a 0`, ~230–260 kbps, giữ nguyên tần số lấy mẫu gốc, cân bằng âm lượng tuyến tính — không nén động)** để giữ trọn chi tiết âm thanh tự nhiên:
 
 1. **`silent-night.mp3`** — *"Silent Night"* (Piano)
    - Tác giả: Kevin MacLeod (ISRC: `USUAN1100075`)
