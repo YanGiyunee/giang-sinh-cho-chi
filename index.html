@@ -5369,6 +5369,10 @@
         dismissHint();
         if (modal === editorModal) {
           previewMode = false;
+          photoLightbox.classList.remove('open');
+          cardModal.classList.remove('open');
+          couponModal.classList.remove('open');
+          setLightboxFlip(false);
           renderEditorDynamicLists();
         }
         if (modal === photoLightbox) {
@@ -6183,12 +6187,12 @@
             oc.fillStyle = '#6b6357';
             oc.font = 'italic 500 17px "Playfair Display", Georgia, serif';
             if (coverDateVN) {
-              oc.fillText(coverCap, 0, polH / 2 - 30);
+              oc.fillText(coverCap, 0, polH / 2 - 30, polW - 24);
               oc.fillStyle = '#8b8072';
               oc.font = '500 12px "Be Vietnam Pro", Arial, sans-serif';
-              oc.fillText(coverDateVN, 0, polH / 2 - 12);
+              oc.fillText(coverDateVN, 0, polH / 2 - 12, polW - 24);
             } else {
-              oc.fillText(coverCap, 0, polH / 2 - 22);
+              oc.fillText(coverCap, 0, polH / 2 - 22, polW - 24);
             }
             oc.restore();
 
