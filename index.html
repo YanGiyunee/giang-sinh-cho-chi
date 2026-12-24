@@ -678,162 +678,7 @@
       color: #9b9080;
     }
 
-    /* Postscript envelopes inside #card-modal */
-    .letter-notes {
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px dashed var(--paper-line);
-    }
-
-    .letter-notes[hidden] {
-      display: none;
-    }
-
-    .notes-heading {
-      font-family: var(--font-sans);
-      font-size: 0.72rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #8a7f6f;
-      margin-bottom: 10px;
-    }
-
-    .notes-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .note-envelope {
-      border: 1px solid #d8ccb8;
-      border-radius: 9px;
-      background: #efe6d6;
-      overflow: hidden;
-      transition: border-color 0.18s ease, background 0.18s ease;
-    }
-
-    .note-envelope.is-open {
-      background: #faf5eb;
-      border-color: #c8b391;
-    }
-
-    .note-envelope.is-locked {
-      background: #ece4d6;
-      border-style: dashed;
-    }
-
-    .note-trigger {
-      appearance: none;
-      width: 100%;
-      border: 0;
-      background: transparent;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      text-align: left;
-      cursor: pointer;
-      color: var(--ink);
-      font-family: var(--font-sans);
-      transition: background 0.16s ease;
-    }
-
-    .note-trigger:hover {
-      background: rgba(148, 41, 49, 0.05);
-    }
-
-    .note-seal-dot {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: var(--crimson);
-      color: var(--ivory);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .note-envelope.is-locked .note-seal-dot {
-      background: #9f8a6a;
-    }
-
-    .note-seal-dot .icon-svg {
-      width: 11px;
-      height: 11px;
-    }
-
-    .note-label {
-      flex: 1;
-      min-width: 0;
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 0.94rem;
-      font-weight: 500;
-      color: var(--ink);
-      line-height: 1.3;
-    }
-
-    .note-status {
-      flex-shrink: 0;
-      font-size: 0.69rem;
-      font-weight: 500;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: #e4d7c1;
-      color: #6b533b;
-      white-space: nowrap;
-    }
-
-    .note-envelope.is-open .note-status {
-      background: #e9d3d5;
-      color: #7a2229;
-    }
-
-    .note-body {
-      padding: 0 14px 12px 43px;
-      font-family: var(--font-serif);
-      font-size: 0.94rem;
-      line-height: 1.68;
-      color: var(--ink);
-      white-space: pre-line;
-      word-break: break-word;
-    }
-
-    .note-body[hidden] {
-      display: none;
-    }
-
     /* Coupon Modal (#coupon-modal) */
-    .coupon-meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-      padding-right: 28px;
-    }
-
-    .coupon-code-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: #ebe1cf;
-      color: #7a2229;
-      font-size: 0.74rem;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-    }
-
-    .coupon-progress-pill {
-      font-size: 0.73rem;
-      color: var(--ink-soft);
-      font-weight: 500;
-    }
-
     .coupon-title {
       font-family: var(--font-serif);
       font-size: 1.48rem;
@@ -841,6 +686,7 @@
       line-height: 1.28;
       color: var(--ink);
       margin-bottom: 10px;
+      padding-right: 32px;
       word-break: break-word;
     }
 
@@ -851,39 +697,6 @@
       color: var(--ink);
       white-space: pre-line;
       word-break: break-word;
-    }
-
-    .coupon-stamp-row {
-      margin-top: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .coupon-status-badge {
-      display: inline-block;
-      padding: 4px 11px;
-      border-radius: 999px;
-      border: 1px dashed #c8b698;
-      background: #f1e9da;
-      color: #6b5e4c;
-      font-size: 0.76rem;
-      font-weight: 600;
-    }
-
-    .coupon-status-badge.redeemed {
-      border-style: solid;
-      border-color: rgba(148, 41, 49, 0.5);
-      background: rgba(148, 41, 49, 0.1);
-      color: var(--crimson);
-    }
-
-    .coupon-hint {
-      font-size: 0.73rem;
-      color: var(--ink-soft);
-      font-style: italic;
     }
 
     /* Collapsible sections & upgraded lists inside #editor-modal */
@@ -1047,21 +860,6 @@
 
     .editor-mini-field textarea {
       min-height: 56px;
-    }
-
-    .editor-check-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.76rem;
-      color: var(--ivory-muted);
-      margin: 4px 0 10px;
-      cursor: pointer;
-    }
-
-    .editor-check-row input[type="checkbox"] {
-      width: auto;
-      accent-color: var(--brass);
     }
 
     .export-checklist {
@@ -1655,9 +1453,6 @@
       .letter-photo-frame {
         max-width: min(100%, 248px);
       }
-      .note-body {
-        padding-left: 14px;
-      }
       .modal-editor {
         padding: 18px 16px;
       }
@@ -1690,7 +1485,6 @@
       .btn,
       .theme-dot-btn,
       .theme-dot-swatch,
-      .note-envelope,
       .editor-section > summary::after {
         transition-duration: 0.01ms !important;
       }
@@ -1809,11 +1603,6 @@
           <strong id="card-from">Giang</strong>
         </div>
 
-        <section id="card-notes-wrap" class="letter-notes" hidden aria-label="Những mẩu giấy tái bút">
-          <h3 class="notes-heading">Tái bút — những mẩu giấy riêng</h3>
-          <div id="card-notes-list" class="notes-list"></div>
-        </section>
-
         <div class="modal-actions">
           <button id="card-play-music" class="btn btn-paper-secondary" type="button">
             <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1844,22 +1633,13 @@
           </svg>
         </button>
 
-        <div class="coupon-meta-row">
-          <span id="coupon-code-pill" class="coupon-code-pill">Phiếu quà #1 / 4</span>
-          <span id="coupon-progress-pill" class="coupon-progress-pill">Đã mở 1/4</span>
-        </div>
         <h2 id="coupon-modal-title" class="coupon-title"></h2>
         <div class="letter-divider"></div>
         <p id="coupon-modal-detail" class="coupon-detail"></p>
 
-        <div class="coupon-stamp-row">
-          <span id="coupon-status-badge" class="coupon-status-badge">Chưa dùng</span>
-          <span class="coupon-hint">Lưu riêng trên máy của <span id="coupon-owner-name">Chi</span></span>
-        </div>
-
         <div class="modal-actions">
-          <button id="btn-coupon-toggle" class="btn btn-paper-secondary" type="button">Cất vào ví</button>
-          <button id="btn-coupon-redeem" class="btn btn-crimson" type="button">Dùng phiếu này</button>
+          <button class="btn btn-paper-secondary" type="button" data-close="coupon-modal">Đóng</button>
+          <button id="btn-coupon-redeem" class="btn btn-crimson" type="button">Nhắn cho Giang</button>
         </div>
       </div>
     </div>
@@ -1958,19 +1738,6 @@
             <label for="input-star-wish">Câu ước khi chạm ngôi sao đỉnh cây</label>
             <input id="input-star-wish" type="text" maxlength="180" />
           </div>
-        </div>
-      </details>
-
-      <details id="details-notes" class="editor-section">
-        <summary>Lời nhắn kín / Tái bút (Mở khi...)</summary>
-        <div class="editor-section-body">
-          <p class="editor-subnote">Lưu ý: khóa theo ngày phía trình duyệt chỉ mang tính nghi thức cảm xúc (chống mở sớm vô tình), không phải mã hóa bảo mật.</p>
-          <label class="editor-check-row">
-            <input id="toggle-preview-locked" type="checkbox" />
-            <span>Xem trước cả mẩu giấy đang khóa ngày trong lá thư</span>
-          </label>
-          <div id="editor-notes-list"></div>
-          <button id="btn-note-add" class="btn btn-compact" type="button" style="margin-top:8px;">+ Thêm mẩu tái bút</button>
         </div>
       </details>
 
@@ -2181,27 +1948,6 @@
         }
       ];
 
-      const DEFAULT_NOTES = [
-        {
-          id: 'tired',
-          label: 'Mở khi Chi thấy mệt hoặc tủi thân',
-          unlockDate: '',
-          text: 'Nếu hôm nay có điều gì làm Chi mệt quá thì đừng cố tỏ ra ổn nhé. Chi cứ thở chậm lại, uống chút nước ấm, rồi nhắn cho Giang một tiếng thôi — Giang không hứa giải quyết hết mọi chuyện ngay, nhưng Giang luôn ở đây nghe Chi kể.'
-        },
-        {
-          id: 'argument',
-          label: 'Mở khi hai đứa lỡ giận nhau',
-          unlockDate: '',
-          text: 'Nếu lúc này hai đứa đang im lặng với nhau thì cho Giang xin lỗi trước một chút nhé. Giang có thể đôi khi vụng về hoặc nói chưa khéo, nhưng chưa bao giờ muốn làm Chi buồn cả. Đọc xong dòng này, mình bớt giận một xíu rồi nói chuyện lại nha.'
-        },
-        {
-          id: 'next-christmas',
-          label: 'Hẹn Noel 2027',
-          unlockDate: '2027-12-24',
-          text: 'Chào Chi của một năm sau. Không biết mùa đông 2027 này trời có lạnh hơn không, hai đứa đã đi thêm được những nơi nào — chỉ mong là dù bận rộn tới đâu, Chi vẫn khỏe mạnh, vẫn cười nhiều, và khi mở lại góc nhỏ này mình vẫn đang ngồi cạnh nhau nhé.'
-        }
-      ];
-
       function normalizeTheme(name) {
         if (THEMES[name]) return name;
         if (name === 'aurora') return 'moonlight';
@@ -2217,14 +1963,6 @@
         const day = parts[2];
         const d = new Date(y, m - 1, day);
         return !Number.isNaN(d.getTime()) && d.getFullYear() === y && d.getMonth() === m - 1 && d.getDate() === day;
-      }
-
-      function getTodayLocalStr() {
-        const now = new Date();
-        const y = String(now.getFullYear());
-        const m = String(now.getMonth() + 1).padStart(2, '0');
-        const d = String(now.getDate()).padStart(2, '0');
-        return y + '-' + m + '-' + d;
       }
 
       function getDaysUntilLocalDate(dateStr) {
@@ -2275,10 +2013,6 @@
 
       function cloneDefaultCoupons() {
         return DEFAULT_COUPONS.map((c) => ({ title: c.title, detail: c.detail }));
-      }
-
-      function cloneDefaultNotes() {
-        return DEFAULT_NOTES.map((n) => ({ id: n.id, label: n.label, unlockDate: n.unlockDate, text: n.text }));
       }
 
       function sanitizePhotos(rawPhotos, fallbackPhoto) {
@@ -2343,48 +2077,6 @@
         return cleaned.length > 0 ? cleaned : DEFAULT_WHISPERS.slice();
       }
 
-      function sanitizeNoteId(rawId, idx) {
-        const base = typeof rawId === 'string' ? rawId.trim().toLowerCase().replace(/[^a-z0-9_-]/g, '') : '';
-        return (base || ('note-' + idx)).slice(0, 32);
-      }
-
-      function sanitizeNotes(rawNotes) {
-        if (!Array.isArray(rawNotes)) return cloneDefaultNotes();
-        const usedIds = new Set();
-        const out = [];
-        for (let i = 0; i < rawNotes.length && i < 8; i++) {
-          const item = rawNotes[i];
-          if (!item || typeof item !== 'object') continue;
-          const label = typeof item.label === 'string' ? item.label.trim().slice(0, 90) : '';
-          const text = typeof item.text === 'string' ? item.text.trim().slice(0, 600) : '';
-          if (!label && !text) continue;
-          let id = sanitizeNoteId(item.id, i + 1);
-          while (usedIds.has(id)) id = id + '-' + (i + 1);
-          usedIds.add(id);
-          const rawDate = typeof item.unlockDate === 'string' ? item.unlockDate.trim() : '';
-          out.push({
-            id,
-            label: label || ('Mẩu giấy #' + (i + 1)),
-            unlockDate: isValidDateStr(rawDate) ? rawDate : '',
-            text
-          });
-        }
-        return out;
-      }
-
-      function slugPart(str) {
-        const normalized = String(str || '')
-          .normalize('NFD')
-          .replace(/[\u0300-\u036f]/g, '')
-          .replace(/đ/g, 'd')
-          .replace(/Đ/g, 'd')
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, '-')
-          .replace(/^-+|-+$/g, '')
-          .slice(0, 24);
-        return normalized || 'x';
-      }
-
       function safeJsonForScriptTag(obj) {
         return JSON.stringify(obj)
           .replace(/</g, '\\u003c')
@@ -2404,7 +2096,6 @@
           theme: normalizeTheme(typeof obj.theme === 'string' ? obj.theme : 'classic'),
           photo: photos[0] ? photos[0].src : '',
           photos,
-          notes: sanitizeNotes(obj.notes),
           coupons: sanitizeCoupons(obj.coupons),
           whispers: sanitizeWhispers(obj.whispers),
           starWish: typeof obj.starWish === 'string' && obj.starWish.trim() ? obj.starWish.trim().slice(0, 180) : DEFAULT_STAR_WISH,
@@ -2449,78 +2140,6 @@
       const state = booted.config;
       const themeKeys = Object.keys(THEMES);
 
-      // Shared localStorage namespace with in-memory fallback
-      const memoryProgressMap = {};
-
-      function getStorageKey() {
-        return 'giang-sinh-chi::v1::' + slugPart(state.to || 'Chi') + '|' + slugPart(state.from || 'Giang') + '|' + (state.since || 'no-date');
-      }
-
-      function readStoredProgress() {
-        const key = getStorageKey();
-        try {
-          const raw = window.localStorage.getItem(key);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && typeof parsed === 'object') {
-              if (!parsed.coupons || typeof parsed.coupons !== 'object') parsed.coupons = {};
-              memoryProgressMap[key] = parsed;
-              return parsed;
-            }
-          }
-        } catch (err) {
-          // Private mode or restricted WebView fallback
-        }
-        if (!memoryProgressMap[key]) {
-          memoryProgressMap[key] = { version: 1, coupons: {} };
-        }
-        return memoryProgressMap[key];
-      }
-
-      function writeStoredProgress(data) {
-        const key = getStorageKey();
-        memoryProgressMap[key] = data;
-        try {
-          window.localStorage.setItem(key, JSON.stringify(data));
-        } catch (err) {
-          // Ignore quota/security errors and keep in-memory copy
-        }
-      }
-
-      function getCouponProgress(idx) {
-        const data = readStoredProgress();
-        const entry = data.coupons && data.coupons[String(idx)];
-        return {
-          opened: Boolean(entry && entry.opened),
-          redeemed: Boolean(entry && entry.redeemed),
-          redeemedAt: entry && typeof entry.redeemedAt === 'string' && isValidDateStr(entry.redeemedAt) ? entry.redeemedAt : ''
-        };
-      }
-
-      function getCouponCounts() {
-        let opened = 0;
-        let redeemed = 0;
-        for (let i = 0; i < 4; i++) {
-          const p = getCouponProgress(i);
-          if (p.opened) opened += 1;
-          if (p.redeemed) redeemed += 1;
-        }
-        return { opened, redeemed };
-      }
-
-      function updateCouponProgress(idx, patch) {
-        const data = readStoredProgress();
-        if (!data.coupons || typeof data.coupons !== 'object') data.coupons = {};
-        const prev = getCouponProgress(idx);
-        data.coupons[String(idx)] = {
-          opened: typeof patch.opened === 'boolean' ? patch.opened : prev.opened,
-          redeemed: typeof patch.redeemed === 'boolean' ? patch.redeemed : prev.redeemed,
-          redeemedAt: typeof patch.redeemedAt === 'string' ? patch.redeemedAt : prev.redeemedAt
-        };
-        writeStoredProgress(data);
-        if (typeof requestSingleFrame === 'function') requestSingleFrame();
-      }
-
       function estimatePhotosBytes(photos) {
         let bytes = 0;
         for (let i = 0; i < photos.length; i++) {
@@ -2549,8 +2168,6 @@
       const cardDaysBadge = document.getElementById('card-days-badge');
       const cardMsgEl = document.getElementById('card-msg');
       const cardFromEl = document.getElementById('card-from');
-      const cardNotesWrap = document.getElementById('card-notes-wrap');
-      const cardNotesList = document.getElementById('card-notes-list');
 
       const cardPhotoWrap = document.getElementById('card-photo-wrap');
       const cardPhotoBtn = document.getElementById('card-photo-btn');
@@ -2576,13 +2193,8 @@
       const lightboxCounter = document.getElementById('lightbox-counter');
 
       const couponModal = document.getElementById('coupon-modal');
-      const couponCodePill = document.getElementById('coupon-code-pill');
-      const couponProgressPill = document.getElementById('coupon-progress-pill');
       const couponModalTitle = document.getElementById('coupon-modal-title');
       const couponModalDetail = document.getElementById('coupon-modal-detail');
-      const couponStatusBadge = document.getElementById('coupon-status-badge');
-      const couponOwnerName = document.getElementById('coupon-owner-name');
-      const btnCouponToggle = document.getElementById('btn-coupon-toggle');
       const btnCouponRedeem = document.getElementById('btn-coupon-redeem');
 
       const inputTo = document.getElementById('input-to');
@@ -2603,9 +2215,6 @@
       const editorCouponsList = document.getElementById('editor-coupons-list');
       const editorWhispersList = document.getElementById('editor-whispers-list');
       const inputStarWish = document.getElementById('input-star-wish');
-      const togglePreviewLocked = document.getElementById('toggle-preview-locked');
-      const editorNotesList = document.getElementById('editor-notes-list');
-      const btnNoteAdd = document.getElementById('btn-note-add');
 
       const exportChecklistItems = document.getElementById('export-checklist-items');
       const btnPreviewChi = document.getElementById('btn-preview-chi');
@@ -2643,9 +2252,7 @@
       let currentPhotoIdx = 0;
       let activeCouponIdx = 0;
       let lightboxFlipped = false;
-      let previewLockedNotes = false;
       let previewMode = false;
-      const openNoteIds = new Set();
 
       cardPhotoImg.addEventListener('error', () => {
         photoLoadFailed = true;
@@ -2827,108 +2434,18 @@
         return svg;
       }
 
-      function renderCardNotes() {
-        if (!cardNotesWrap || !cardNotesList) return;
-        const notes = state.notes || [];
-        cardNotesList.textContent = '';
-        if (notes.length === 0) {
-          cardNotesWrap.hidden = true;
-          return;
-        }
-        cardNotesWrap.hidden = false;
-
-        notes.forEach((note) => {
-          const daysLeft = note.unlockDate ? getDaysUntilLocalDate(note.unlockDate) : 0;
-          const isLocked = daysLeft > 0 && !previewLockedNotes;
-          const isOpen = !isLocked && openNoteIds.has(note.id);
-
-          const wrap = document.createElement('div');
-          wrap.className = 'note-envelope' + (isLocked ? ' is-locked' : '') + (isOpen ? ' is-open' : '');
-
-          const trigger = document.createElement('button');
-          trigger.type = 'button';
-          trigger.className = 'note-trigger';
-          trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-
-          const dot = document.createElement('span');
-          dot.className = 'note-seal-dot';
-          dot.appendChild(createSmallSvgIcon(isLocked ? 'lock' : 'heart'));
-
-          const labelEl = document.createElement('span');
-          labelEl.className = 'note-label';
-          labelEl.textContent = note.label;
-
-          const statusEl = document.createElement('span');
-          statusEl.className = 'note-status';
-          if (isLocked) {
-            statusEl.textContent = 'Còn ' + daysLeft + ' ngày';
-          } else if (daysLeft > 0 && previewLockedNotes) {
-            statusEl.textContent = 'Xem trước';
-          } else {
-            statusEl.textContent = isOpen ? 'Thu lại' : 'Mở đọc';
-          }
-
-          trigger.appendChild(dot);
-          trigger.appendChild(labelEl);
-          trigger.appendChild(statusEl);
-          wrap.appendChild(trigger);
-
-          if (!isLocked) {
-            const body = document.createElement('div');
-            body.className = 'note-body';
-            body.hidden = !isOpen;
-            body.textContent = note.text || 'Chưa có nội dung.';
-            wrap.appendChild(body);
-          }
-
-          trigger.addEventListener('click', () => {
-            if (isLocked) {
-              showToast('Còn ' + daysLeft + ' ngày nữa (đến ' + formatDateVN(note.unlockDate) + ') mới bóc niêm phong nhé.', 3400);
-              return;
-            }
-            if (openNoteIds.has(note.id)) {
-              openNoteIds.delete(note.id);
-            } else {
-              openNoteIds.add(note.id);
-            }
-            renderCardNotes();
-          });
-
-          cardNotesList.appendChild(wrap);
-        });
-      }
-
       function renderCouponModal() {
         const idx = Math.max(0, Math.min(3, activeCouponIdx));
         const coupon = state.coupons[idx] || DEFAULT_COUPONS[idx];
-        const progress = getCouponProgress(idx);
-        const counts = getCouponCounts();
-        const displayTo = state.to || 'Chi';
+        const displayFrom = state.from || 'Giang';
 
-        couponCodePill.textContent = 'Phiếu quà #' + (idx + 1) + ' / 4';
-        couponProgressPill.textContent = 'Đã mở ' + counts.opened + '/4 · Đã dùng ' + counts.redeemed + '/4';
         couponModalTitle.textContent = coupon.title;
         couponModalDetail.textContent = coupon.detail;
-        couponOwnerName.textContent = displayTo;
-
-        if (progress.redeemed) {
-          couponStatusBadge.classList.add('redeemed');
-          couponStatusBadge.textContent = progress.redeemedAt
-            ? 'Đã dùng ngày ' + formatDateVN(progress.redeemedAt)
-            : 'Đã dùng';
-          btnCouponToggle.textContent = 'Đánh dấu chưa dùng';
-          btnCouponRedeem.textContent = 'Sao chép lại tin nhắn';
-        } else {
-          couponStatusBadge.classList.remove('redeemed');
-          couponStatusBadge.textContent = 'Chưa dùng';
-          btnCouponToggle.textContent = 'Cất vào ví';
-          btnCouponRedeem.textContent = 'Dùng phiếu này';
-        }
+        btnCouponRedeem.textContent = 'Nhắn cho ' + displayFrom;
       }
 
       function openCouponModal(idx) {
         activeCouponIdx = Math.max(0, Math.min(3, idx));
-        updateCouponProgress(activeCouponIdx, { opened: true });
         renderCouponModal();
         openModal(couponModal);
       }
@@ -2986,7 +2503,6 @@
         cardMsgEl.textContent = displayMsg;
 
         syncPhotoUI();
-        renderCardNotes();
         if (couponModal.classList.contains('open')) {
           renderCouponModal();
         }
@@ -3014,7 +2530,6 @@
           const curExcLen = document.activeElement === inputKeepsakeExcerpt ? inputKeepsakeExcerpt.value.length : state.keepsakeExcerpt.length;
           excerptCharCount.textContent = curExcLen + '/240';
         }
-        if (togglePreviewLocked) togglePreviewLocked.checked = previewLockedNotes;
         if (previewReturnBar) previewReturnBar.hidden = !previewMode;
 
         const activeTheme = THEMES[state.theme] || THEMES.classic;
@@ -4863,22 +4378,6 @@
           c.ellipse(gx - rw * 0.68, topBoxY - rw * 0.22, rw * 0.68, rw * 0.38, -0.35, 0, Math.PI * 2);
           c.ellipse(gx + rw * 0.68, topBoxY - rw * 0.22, rw * 0.68, rw * 0.38, 0.35, 0, Math.PI * 2);
           c.stroke();
-
-          if (!opts.staticExport && g.role === 'coupon') {
-            const cp = getCouponProgress(g.couponIdx);
-            if (cp.opened || cp.redeemed) {
-              const dotX = leftBoxX + gw - 3;
-              const dotY = topBoxY + 3;
-              const dotR = Math.max(3.6, Math.min(5.2, gw * 0.095));
-              c.fillStyle = cp.redeemed ? '#f5dc99' : '#f6f1e7';
-              c.strokeStyle = cp.redeemed ? '#942931' : 'rgba(20, 28, 34, 0.72)';
-              c.lineWidth = 1.4;
-              c.beginPath();
-              c.arc(dotX, dotY, dotR, 0, Math.PI * 2);
-              c.fill();
-              c.stroke();
-            }
-          }
           c.restore();
         }
 
@@ -5258,7 +4757,7 @@
             head.className = 'editor-subcard-head';
             const title = document.createElement('span');
             title.className = 'editor-subcard-title';
-            title.textContent = 'Hộp quà #' + (idx + 1);
+            title.textContent = 'Hộp quà ' + (idx + 1);
             head.appendChild(title);
             card.appendChild(head);
 
@@ -5319,104 +4818,9 @@
         }
       }
 
-      function renderEditorNotesList() {
-        if (!editorNotesList) return;
-        editorNotesList.textContent = '';
-        if (state.notes.length === 0) {
-          const empty = document.createElement('p');
-          empty.className = 'editor-album-empty';
-          empty.textContent = 'Chưa có mẩu giấy tái bút nào.';
-          editorNotesList.appendChild(empty);
-          return;
-        }
-
-        state.notes.forEach((note, idx) => {
-          const card = document.createElement('div');
-          card.className = 'editor-subcard';
-
-          const head = document.createElement('div');
-          head.className = 'editor-subcard-head';
-          const title = document.createElement('span');
-          title.className = 'editor-subcard-title';
-          title.textContent = 'Tái bút #' + (idx + 1);
-
-          const btnDel = document.createElement('button');
-          btnDel.type = 'button';
-          btnDel.className = 'btn btn-compact btn-danger-ghost';
-          btnDel.textContent = 'Xóa';
-          btnDel.addEventListener('click', () => {
-            openNoteIds.delete(note.id);
-            state.notes.splice(idx, 1);
-            renderEditorNotesList();
-            renderCardNotes();
-          });
-
-          head.appendChild(title);
-          head.appendChild(btnDel);
-          card.appendChild(head);
-
-          const grid = document.createElement('div');
-          grid.className = 'form-grid';
-
-          const lField = document.createElement('div');
-          lField.className = 'editor-mini-field';
-          const lLabel = document.createElement('label');
-          lLabel.textContent = 'Tiêu đề phong bì';
-          const lInput = document.createElement('input');
-          lInput.type = 'text';
-          lInput.maxLength = 90;
-          lInput.value = note.label;
-          lInput.addEventListener('input', () => {
-            note.label = lInput.value.slice(0, 90) || ('Mẩu giấy #' + (idx + 1));
-            renderCardNotes();
-          });
-          lField.appendChild(lLabel);
-          lField.appendChild(lInput);
-
-          const dField = document.createElement('div');
-          dField.className = 'editor-mini-field';
-          const dLabel = document.createElement('label');
-          dLabel.textContent = 'Khóa đến ngày (tùy chọn)';
-          const dInput = document.createElement('input');
-          dInput.type = 'date';
-          dInput.value = note.unlockDate;
-          dInput.addEventListener('change', () => {
-            note.unlockDate = isValidDateStr(dInput.value) ? dInput.value : '';
-            if (note.unlockDate && getDaysUntilLocalDate(note.unlockDate) > 0) {
-              openNoteIds.delete(note.id);
-            }
-            renderCardNotes();
-          });
-          dField.appendChild(dLabel);
-          dField.appendChild(dInput);
-
-          grid.appendChild(lField);
-          grid.appendChild(dField);
-          card.appendChild(grid);
-
-          const tField = document.createElement('div');
-          tField.className = 'editor-mini-field';
-          const tLabel = document.createElement('label');
-          tLabel.textContent = 'Nội dung bên trong';
-          const tArea = document.createElement('textarea');
-          tArea.maxLength = 600;
-          tArea.value = note.text;
-          tArea.addEventListener('input', () => {
-            note.text = tArea.value.slice(0, 600);
-            renderCardNotes();
-          });
-          tField.appendChild(tLabel);
-          tField.appendChild(tArea);
-          card.appendChild(tField);
-
-          editorNotesList.appendChild(card);
-        });
-      }
-
       function renderEditorDynamicLists() {
         renderEditorAlbumList();
         renderEditorCouponsAndWhispers();
-        renderEditorNotesList();
       }
 
       function openModal(modal) {
@@ -5501,32 +4905,14 @@
       btnCouponRedeem.addEventListener('click', async () => {
         const idx = Math.max(0, Math.min(3, activeCouponIdx));
         const coupon = state.coupons[idx] || DEFAULT_COUPONS[idx];
-        const prev = getCouponProgress(idx);
-        const dateStr = prev.redeemed && prev.redeemedAt ? prev.redeemedAt : getTodayLocalStr();
-        updateCouponProgress(idx, { opened: true, redeemed: true, redeemedAt: dateStr });
-        renderCouponModal();
-
         const displayFrom = state.from || 'Giang';
         const displayTo = state.to || 'Chi';
-        const msgText = displayFrom + ' ơi, ' + displayTo + ' muốn dùng Phiếu quà #' + (idx + 1) + ': "' + coupon.title + '" nhé!';
+        const msgText = displayFrom + ' ơi, ' + displayTo + ' muốn nhận món quà nhỏ: "' + coupon.title + '" nhé!';
         try {
           await copyTextSafe(msgText);
-          showToast('Đã đánh dấu đã dùng & sao chép tin nhắn gửi ' + displayFrom + '.', 3200);
+          showToast('Đã sao chép lời nhắn gửi ' + displayFrom + '.', 3000);
         } catch (err) {
-          showToast('Đã đánh dấu đã dùng phiếu quà #' + (idx + 1) + '.', 2800);
-        }
-      });
-
-      btnCouponToggle.addEventListener('click', () => {
-        const idx = Math.max(0, Math.min(3, activeCouponIdx));
-        const prev = getCouponProgress(idx);
-        if (prev.redeemed) {
-          updateCouponProgress(idx, { opened: true, redeemed: false, redeemedAt: '' });
-          renderCouponModal();
-          showToast('Đã chuyển phiếu #' + (idx + 1) + ' về trạng thái chưa dùng.', 2400);
-        } else {
-          closeModal(couponModal);
-          showToast('Đã cất phiếu #' + (idx + 1) + ' vào ví của ' + (state.to || 'Chi') + '.', 2200);
+          showToast('Không thể sao chép tự động — hãy nhắn trực tiếp cho ' + displayFrom + ' nhé.', 2800);
         }
       });
 
@@ -5611,24 +4997,6 @@
       });
       inputStarWish.addEventListener('input', () => {
         state.starWish = inputStarWish.value.trim().slice(0, 180) || DEFAULT_STAR_WISH;
-      });
-      togglePreviewLocked.addEventListener('change', () => {
-        previewLockedNotes = Boolean(togglePreviewLocked.checked);
-        renderCardNotes();
-      });
-      btnNoteAdd.addEventListener('click', () => {
-        if (state.notes.length >= 8) {
-          showToast('Tối đa 8 mẩu giấy tái bút để lá thư luôn gọn gàng.', 2600);
-          return;
-        }
-        state.notes.push({
-          id: 'note-' + Date.now().toString(36),
-          label: 'Mở khi...',
-          unlockDate: '',
-          text: ''
-        });
-        renderEditorNotesList();
-        renderCardNotes();
       });
 
       btnPhotoChoose.addEventListener('click', () => {
@@ -5789,12 +5157,6 @@
             date: p.date || '',
             backNote: p.backNote || ''
           })),
-          notes: state.notes.map((n) => ({
-            id: n.id,
-            label: n.label,
-            unlockDate: n.unlockDate || '',
-            text: n.text || ''
-          })),
           coupons: state.coupons.map((c) => ({
             title: c.title,
             detail: c.detail
@@ -5838,7 +5200,6 @@
             Object.assign(state, next);
             currentPhotoIdx = 0;
             photoLoadFailed = false;
-            openNoteIds.clear();
             setTheme(next.theme, { silent: true });
             renderEditorDynamicLists();
             const bytes = estimatePhotosBytes(state.photos);
@@ -6020,8 +5381,6 @@
           if (clonedFlipBtn) clonedFlipBtn.textContent = 'Lật mặt sau';
           const clonedPreviewBar = clone.querySelector('#preview-return-bar');
           if (clonedPreviewBar) clonedPreviewBar.hidden = true;
-          const clonedPreviewCheck = clone.querySelector('#toggle-preview-locked');
-          if (clonedPreviewCheck) clonedPreviewCheck.removeAttribute('checked');
 
           const clonedToast = clone.querySelector('#toast');
           if (clonedToast) {
@@ -6047,7 +5406,7 @@
           const clonedDownloadBtn = clone.querySelector('#btn-download-html');
           if (clonedDownloadBtn) clonedDownloadBtn.removeAttribute('disabled');
 
-          ['#editor-album-list', '#editor-coupons-list', '#editor-whispers-list', '#editor-notes-list', '#card-notes-list'].forEach((sel) => {
+          ['#editor-album-list', '#editor-coupons-list', '#editor-whispers-list'].forEach((sel) => {
             const node = clone.querySelector(sel);
             if (node) node.textContent = '';
           });
