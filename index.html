@@ -1,0 +1,1973 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Giáng sinh dành cho Chi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-night: #081016;
+      --surface-dark: rgba(11, 18, 24, 0.84);
+      --surface-editor: #111921;
+      --border-subtle: rgba(246, 241, 231, 0.14);
+      --ivory: #f6f1e7;
+      --ivory-muted: #c7d1d8;
+      --brass: #d6b26e;
+      --crimson: #942931;
+      --crimson-hover: #a8323b;
+      --ink: #1e2320;
+      --ink-soft: #6b6357;
+      --paper-line: #ddd2be;
+      --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-night);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      user-select: none;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--brass);
+      outline-offset: 2px;
+    }
+
+    #scene {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    /* Unboxed Editorial Header */
+    .top-header {
+      position: fixed;
+      top: max(18px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      text-align: center;
+      width: min(92vw, 560px);
+      padding: 4px 12px;
+      cursor: default;
+    }
+
+    .top-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.38rem, 3.2vw, 2rem);
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--ivory);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+      letter-spacing: -0.01em;
+    }
+
+    .top-subtitle {
+      margin-top: 4px;
+      font-size: clamp(0.8rem, 2vw, 0.9rem);
+      color: var(--ivory-muted);
+      font-weight: 400;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
+    }
+
+    .top-subtitle .accent-name {
+      color: var(--brass);
+      font-weight: 500;
+    }
+
+    .top-subtitle .days-inline {
+      color: var(--ivory-muted);
+    }
+
+    /* Hint Bar */
+    .hint-pill {
+      position: fixed;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      max-width: min(92vw, 520px);
+      padding: 7px 14px;
+      border-radius: 10px;
+      background: rgba(12, 20, 27, 0.86);
+      border: 1px solid var(--border-subtle);
+      color: var(--ivory-muted);
+      font-size: 0.76rem;
+      line-height: 1.4;
+      text-align: center;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      pointer-events: none;
+      opacity: 1;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .hint-pill.hidden {
+      opacity: 0;
+      transform: translateX(-50%) translateY(6px);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(8px);
+      z-index: 40;
+      max-width: min(92vw, 460px);
+      padding: 9px 16px;
+      border-radius: 10px;
+      background: rgba(12, 20, 27, 0.94);
+      border: 1px solid rgba(214, 178, 110, 0.35);
+      color: var(--ivory);
+      font-size: 0.82rem;
+      font-weight: 500;
+      line-height: 1.45;
+      text-align: center;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(10px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease, transform 0.24s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .icon-svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      background: rgba(6, 11, 15, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 472px;
+      max-height: min(92vh, 740px);
+      overflow-y: auto;
+      scrollbar-width: thin;
+      border-radius: 16px;
+      position: relative;
+      transform: translateY(12px) scale(0.985);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Ivory Cotton Stationery Card (#card-modal) */
+    .modal-stationery {
+      background: var(--ivory);
+      color: var(--ink);
+      border: 1px solid #d5c8b2;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      padding: 14px;
+    }
+
+    .stationery-inner {
+      border: 1px solid var(--paper-line);
+      border-radius: 10px;
+      padding: 24px 24px 22px;
+      position: relative;
+    }
+
+    .modal-stationery .modal-close {
+      top: 12px;
+      right: 12px;
+      border-color: #d8ccb8;
+      background: transparent;
+      color: var(--ink-soft);
+    }
+
+    .modal-stationery .modal-close:hover {
+      background: rgba(30, 35, 32, 0.06);
+      color: var(--ink);
+    }
+
+    .modal-stationery button:focus-visible {
+      outline-color: var(--crimson);
+    }
+
+    .wax-seal {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--crimson);
+      color: var(--ivory);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 14px;
+    }
+
+    .letter-to {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1.55rem;
+      line-height: 1.25;
+      color: var(--ink);
+      text-align: left;
+      word-break: break-word;
+    }
+
+    .days-badge-wrap {
+      margin-top: 8px;
+      text-align: left;
+    }
+
+    .days-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #ebe1cf;
+      color: #7a2229;
+      font-size: 0.76rem;
+      font-weight: 500;
+    }
+
+    .letter-divider {
+      height: 1px;
+      margin: 14px 0 16px;
+      background: var(--paper-line);
+    }
+
+    .letter-body {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      line-height: 1.78;
+      color: var(--ink);
+      text-align: left;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .letter-sign {
+      margin-top: 20px;
+      text-align: right;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--ink-soft);
+    }
+
+    .letter-sign strong {
+      display: block;
+      margin-top: 2px;
+      font-size: 1.22rem;
+      font-weight: 600;
+      color: var(--crimson);
+    }
+
+    .modal-actions {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--paper-line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .modal-actions .btn {
+      flex: 1 1 160px;
+    }
+
+    /* Dark Slate Editor Card (#editor-modal) */
+    .modal-editor {
+      background: var(--surface-editor);
+      color: var(--ivory);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.58);
+      padding: 22px 24px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ivory-muted);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--ivory);
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 500;
+      padding: 10px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-paper-secondary {
+      border-color: #cfc1a9;
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .btn-paper-secondary:hover {
+      background: rgba(30, 35, 32, 0.06);
+    }
+
+    .btn-crimson {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: var(--ivory);
+    }
+
+    .btn-crimson:hover {
+      background: var(--crimson-hover);
+      border-color: var(--crimson-hover);
+    }
+
+    .btn-brass {
+      background: var(--brass);
+      border-color: var(--brass);
+      color: #161816;
+      font-weight: 600;
+    }
+
+    .btn-brass:hover {
+      background: #e1be7c;
+      border-color: #e1be7c;
+    }
+
+    /* Hidden Sender Editor Form */
+    .modal-heading {
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
+      font-weight: 600;
+      color: var(--ivory);
+      margin-bottom: 4px;
+      padding-right: 34px;
+    }
+
+    .modal-sub {
+      font-size: 0.82rem;
+      color: var(--ivory-muted);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--ivory-muted);
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      border-radius: 9px;
+      border: 1px solid var(--border-subtle);
+      background: #0a1016;
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      padding: 9px 12px;
+      outline: none;
+      transition: border-color 0.18s ease;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--brass);
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 96px;
+      line-height: 1.5;
+    }
+
+    .theme-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .theme-pill {
+      appearance: none;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--ivory-muted);
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 8px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+
+    .theme-pill.selected {
+      border-color: var(--brass);
+      background: rgba(214, 178, 110, 0.12);
+      color: var(--ivory);
+    }
+
+    .theme-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .editor-actions {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .editor-note {
+      font-size: 0.75rem;
+      color: #8b98a1;
+      line-height: 1.45;
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 540px) {
+      .form-grid,
+      .theme-pills {
+        grid-template-columns: 1fr;
+      }
+      .stationery-inner {
+        padding: 20px 16px 18px;
+      }
+      .modal-editor {
+        padding: 18px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <script id="card-config" type="application/json">{"to":"Chi","from":"Giang","since":"","msg":"Chi à,\n\nGiáng sinh năm nay Giang không chuẩn bị gì cầu kỳ, chỉ làm góc nhỏ có cây thông, bản nhạc êm và vài dòng nhắn gửi riêng cho Chi.\n\nCảm ơn Chi vì suốt thời gian qua đã luôn dịu dàng, lắng nghe và làm những ngày bình thường của Giang trở nên đáng nhớ hơn rất nhiều. Chúc Chi một mùa đông thật ấm, luôn khỏe mạnh và bình an — mong là thật nhiều mùa Giáng sinh nữa, mình vẫn ở cạnh nhau nhé.","theme":"classic"}</script>
+
+  <canvas id="scene" aria-label="Cây thông Giáng sinh dành cho Chi"></canvas>
+
+  <header id="top-header" class="top-header" title="Nhấp đúp để mở bảng chỉnh sửa riêng tư">
+    <h1 class="top-title">Giáng sinh dành cho Chi</h1>
+    <p class="top-subtitle">
+      Từ <span id="header-from" class="accent-name">Giang</span><span id="header-days" class="days-inline"></span>
+    </p>
+  </header>
+
+  <div id="hint-pill" class="hint-pill">
+    Chạm lên tán thông để treo thêm trái tim, chạm hộp quà ở giữa để đọc thư.
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Cotton Stationery Love Letter Modal -->
+  <div id="card-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="letter-to-title">
+    <div class="modal-card modal-stationery">
+      <div class="stationery-inner">
+        <button class="modal-close" type="button" data-close="card-modal" aria-label="Đóng">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+
+        <div class="wax-seal" aria-hidden="true">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 20.5s-7-4.35-9.2-8.2C1.2 9.5 2.7 6 6.2 5.4c2-.35 3.95.6 5.8 2.4 1.85-1.8 3.8-2.75 5.8-2.4 3.5.6 5 4.1 3.4 6.9-2.2 3.85-9.2 8.2-9.2 8.2z" />
+          </svg>
+        </div>
+
+        <h2 id="letter-to-title" class="letter-to">Gửi <span id="card-to">Chi</span>,</h2>
+        <div id="card-days-wrap" class="days-badge-wrap" style="display: none;">
+          <span id="card-days-badge" class="days-badge"></span>
+        </div>
+        <div class="letter-divider"></div>
+        <p id="card-msg" class="letter-body"></p>
+        <div class="letter-sign">
+          Thương <span id="card-to-sign">Chi</span> nhiều,
+          <strong id="card-from">Giang</strong>
+        </div>
+
+        <div class="modal-actions">
+          <button id="card-play-music" class="btn btn-paper-secondary" type="button">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+            </svg>
+            <span id="card-music-label">Nghe nhạc</span>
+          </button>
+          <button id="card-save-keepsake" class="btn btn-crimson" type="button">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+            </svg>
+            <span>Lưu ảnh kỷ niệm</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Discreet Sender Editor Modal -->
+  <div id="editor-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+    <div class="modal-card modal-editor">
+      <button class="modal-close" type="button" data-close="editor-modal" aria-label="Đóng">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <h2 id="editor-title" class="modal-heading">Chỉnh sửa riêng tư</h2>
+      <p class="modal-sub">Màn hình này ẩn khi mở bình thường. Bạn có thể cập nhật tên, ngày kỷ niệm và lời nhắn rồi tải bản riêng để gửi cho Chi.</p>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="input-to">Tên người nhận</label>
+          <input id="input-to" type="text" maxlength="50" placeholder="Chi" />
+        </div>
+        <div class="field">
+          <label for="input-from">Tên người gửi</label>
+          <input id="input-from" type="text" maxlength="50" placeholder="Giang" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="input-since">Ngày bắt đầu yêu (tùy chọn)</label>
+        <input id="input-since" type="date" />
+      </div>
+
+      <div class="field">
+        <label for="input-msg">Lời nhắn Giáng sinh</label>
+        <textarea id="input-msg" maxlength="450" placeholder="Viết lời nhắn gửi Chi..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>Màu ánh sáng mặc định</label>
+        <div id="theme-pills" class="theme-pills">
+          <button class="theme-pill" type="button" data-theme="classic">
+            <span class="theme-dot" style="background: #d6b26e;"></span>
+            <span>Đèn vàng ấm</span>
+          </button>
+          <button class="theme-pill" type="button" data-theme="moonlight">
+            <span class="theme-dot" style="background: #bcd0e0;"></span>
+            <span>Đêm trăng bạc</span>
+          </button>
+          <button class="theme-pill" type="button" data-theme="crimson">
+            <span class="theme-dot" style="background: #b83a44;"></span>
+            <span>Rừng thông đỏ</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="editor-actions">
+        <button id="btn-download-html" class="btn btn-crimson" type="button">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+          </svg>
+          <span>Tải file gửi Chi (.html)</span>
+        </button>
+        <button id="btn-copy-link" class="btn btn-brass" type="button">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+          </svg>
+          <span>Sao chép link riêng tư</span>
+        </button>
+        <p class="editor-note">
+          Mở lại bảng này bằng cách nhấp đúp vào tiêu đề hoặc nhấn Ctrl + Shift + E.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. Configuration & URL Hydration
+      // =========================================================================
+      const THEMES = {
+        classic: {
+          name: 'Đèn vàng ấm',
+          lights: ['#ffe5a3', '#f7c96d', '#fff4d6', '#e8a849', '#f9dfa2'],
+          baubles: ['#942931', '#c49a45', '#d9cbb3', '#7a2229', '#b88b3a'],
+          garland: '#d6b26e',
+          starGlow: 'rgba(235, 198, 120, 0.42)'
+        },
+        moonlight: {
+          name: 'Đêm trăng bạc',
+          lights: ['#e5eef5', '#c8d8e6', '#f7f3eb', '#9db8cc', '#dce6ee'],
+          baubles: ['#8fa7ba', '#d6d1c7', '#4f697d', '#b8c7d4', '#6d8294'],
+          garland: '#cbd7e0',
+          starGlow: 'rgba(205, 224, 238, 0.42)'
+        },
+        crimson: {
+          name: 'Rừng thông đỏ',
+          lights: ['#ffd996', '#e06666', '#fff1d0', '#d6b26e', '#c94c4c'],
+          baubles: ['#942931', '#6b1d24', '#d6b26e', '#a83c44', '#e8dcc8'],
+          garland: '#c9a66b',
+          starGlow: 'rgba(230, 175, 115, 0.42)'
+        }
+      };
+
+      const LOVE_WHISPERS = [
+        'Giáng sinh này chỉ cần có Chi ở bên là đủ ấm rồi.',
+        'Mùa đông năm nay bỗng dịu dàng hơn hẳn vì có Chi.',
+        'Cảm ơn Chi vì đã luôn kiên nhẫn và lắng nghe Giang.',
+        'Chúc Chi luôn giữ được nụ cười bình yên như bây giờ.',
+        'Mong thật nhiều mùa Noel nữa, mình vẫn đi cùng nhau.'
+      ];
+
+      const LOVE_COUPONS = [
+        'Quà nhỏ #1: Một cái ôm thật lâu bất cứ khi nào Chi thấy mệt.',
+        'Quà nhỏ #2: Một buổi tối đi dạo Giáng sinh, ăn món Chi thích nhất.',
+        'Quà nhỏ #3: Một điều ước nhỏ bất kỳ — Giang sẽ thực hiện cho Chi.',
+        'Quà nhỏ #4: Mọi ngày cuối tuần rảnh rỗi của Giang đều ưu tiên Chi.'
+      ];
+
+      function normalizeTheme(name) {
+        if (THEMES[name]) return name;
+        if (name === 'aurora') return 'moonlight';
+        if (name === 'rose') return 'crimson';
+        return 'classic';
+      }
+
+      function computeDaysTogether(sinceStr) {
+        if (!sinceStr || !/^\d{4}-\d{2}-\d{2}$/.test(sinceStr)) return null;
+        const parsed = new Date(sinceStr + 'T00:00:00');
+        if (Number.isNaN(parsed.getTime())) return null;
+        const diff = Math.floor((Date.now() - parsed.getTime()) / 86400000) + 1;
+        return diff >= 1 ? diff : 1;
+      }
+
+      function loadInitialConfig() {
+        const fallback = {
+          to: 'Chi',
+          from: 'Giang',
+          since: '',
+          msg: 'Chi à,\n\nGiáng sinh năm nay Giang không chuẩn bị gì cầu kỳ, chỉ làm góc nhỏ có cây thông, bản nhạc êm và vài dòng nhắn gửi riêng cho Chi.\n\nCảm ơn Chi vì suốt thời gian qua đã luôn dịu dàng, lắng nghe và làm những ngày bình thường của Giang trở nên đáng nhớ hơn rất nhiều. Chúc Chi một mùa đông thật ấm, luôn khỏe mạnh và bình an — mong là thật nhiều mùa Giáng sinh nữa, mình vẫn ở cạnh nhau nhé.',
+          theme: 'classic'
+        };
+        try {
+          const el = document.getElementById('card-config');
+          if (el && el.textContent.trim()) {
+            const parsed = JSON.parse(el.textContent);
+            if (parsed && typeof parsed === 'object') {
+              if (typeof parsed.to === 'string' && parsed.to.trim()) fallback.to = parsed.to.trim();
+              if (typeof parsed.from === 'string' && parsed.from.trim()) fallback.from = parsed.from.trim();
+              if (typeof parsed.since === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(parsed.since.trim())) {
+                fallback.since = parsed.since.trim();
+              }
+              if (typeof parsed.msg === 'string' && parsed.msg.trim()) fallback.msg = parsed.msg.trim();
+              if (typeof parsed.theme === 'string') fallback.theme = normalizeTheme(parsed.theme);
+            }
+          }
+        } catch (err) {
+          // Ignore malformed JSON and use defaults
+        }
+
+        const params = new URLSearchParams(window.location.search);
+        const qTo = params.get('to');
+        const qFrom = params.get('from');
+        const qSince = params.get('since');
+        const qMsg = params.get('msg');
+        const qTheme = params.get('theme');
+
+        if (qTo && qTo.trim()) fallback.to = qTo.trim().slice(0, 60);
+        if (qFrom && qFrom.trim()) fallback.from = qFrom.trim().slice(0, 60);
+        if (qSince && /^\d{4}-\d{2}-\d{2}$/.test(qSince.trim())) fallback.since = qSince.trim();
+        if (qMsg && qMsg.trim()) fallback.msg = qMsg.trim().slice(0, 500);
+        if (qTheme) fallback.theme = normalizeTheme(qTheme);
+
+        return {
+          config: fallback,
+          openEditorOnBoot: params.get('edit') === '1'
+        };
+      }
+
+      const booted = loadInitialConfig();
+      const state = booted.config;
+      const themeKeys = Object.keys(THEMES);
+
+      // DOM References
+      const topHeader = document.getElementById('top-header');
+      const topTitleEl = topHeader.querySelector('.top-title');
+      const headerFromEl = document.getElementById('header-from');
+      const headerDaysEl = document.getElementById('header-days');
+      const cardToEl = document.getElementById('card-to');
+      const cardToSignEl = document.getElementById('card-to-sign');
+      const cardDaysWrap = document.getElementById('card-days-wrap');
+      const cardDaysBadge = document.getElementById('card-days-badge');
+      const cardMsgEl = document.getElementById('card-msg');
+      const cardFromEl = document.getElementById('card-from');
+
+      const inputTo = document.getElementById('input-to');
+      const inputFrom = document.getElementById('input-from');
+      const inputSince = document.getElementById('input-since');
+      const inputMsg = document.getElementById('input-msg');
+
+      const hintPill = document.getElementById('hint-pill');
+      const toastEl = document.getElementById('toast');
+      const cardModal = document.getElementById('card-modal');
+      const editorModal = document.getElementById('editor-modal');
+
+      const cardPlayMusic = document.getElementById('card-play-music');
+      const cardMusicLabel = document.getElementById('card-music-label');
+      const cardSaveKeepsake = document.getElementById('card-save-keepsake');
+      const btnDownloadHtml = document.getElementById('btn-download-html');
+      const btnCopyLink = document.getElementById('btn-copy-link');
+      const themePills = document.querySelectorAll('#theme-pills .theme-pill');
+
+      let whisperIdx = 0;
+      let toastTimer = null;
+
+      function dismissHint() {
+        if (!hintPill.classList.contains('hidden')) {
+          hintPill.classList.add('hidden');
+        }
+      }
+      setTimeout(dismissHint, 7800);
+
+      function showToast(text, duration = 3000) {
+        dismissHint();
+        toastEl.textContent = text;
+        toastEl.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, duration);
+      }
+
+      function syncConfigUI() {
+        const displayTo = state.to || 'Chi';
+        const displayFrom = state.from || 'Giang';
+        const displayMsg = state.msg || 'Chúc Chi một mùa Giáng sinh thật ấm áp bên Giang.';
+        const days = computeDaysTogether(state.since);
+
+        document.title = 'Giáng sinh dành cho ' + displayTo;
+        topTitleEl.textContent = 'Giáng sinh dành cho ' + displayTo;
+        headerFromEl.textContent = displayFrom;
+        cardToEl.textContent = displayTo;
+        cardToSignEl.textContent = displayTo;
+        cardFromEl.textContent = displayFrom;
+        cardMsgEl.textContent = displayMsg;
+
+        if (days !== null) {
+          headerDaysEl.textContent = ' · ' + days + ' ngày bên nhau';
+          cardDaysBadge.textContent = days + ' ngày bên nhau';
+          cardDaysWrap.style.display = 'block';
+        } else {
+          headerDaysEl.textContent = '';
+          cardDaysWrap.style.display = 'none';
+        }
+
+        if (document.activeElement !== inputTo) inputTo.value = state.to;
+        if (document.activeElement !== inputFrom) inputFrom.value = state.from;
+        if (document.activeElement !== inputSince) inputSince.value = state.since;
+        if (document.activeElement !== inputMsg) inputMsg.value = state.msg;
+
+        themePills.forEach((pill) => {
+          pill.classList.toggle('selected', pill.dataset.theme === state.theme);
+        });
+      }
+
+      // =========================================================================
+      // 2. Web Audio API Music Box (Silent Night + We Wish You a Merry Christmas)
+      // =========================================================================
+      const NOTE_FREQ = {
+        C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, Fs4: 369.99, G4: 392.00, A4: 440.00, B4: 493.88,
+        C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, Fs5: 739.99, G5: 783.99, R: 0
+      };
+
+      const MELODY = [
+        ['G4', 0.58], ['A4', 0.22], ['G4', 0.42], ['E4', 1.15],
+        ['G4', 0.58], ['A4', 0.22], ['G4', 0.42], ['E4', 1.15],
+        ['D5', 0.78], ['D5', 0.40], ['B4', 1.15],
+        ['C5', 0.78], ['C5', 0.40], ['G4', 1.15],
+        ['A4', 0.78], ['A4', 0.40], ['C5', 0.58], ['B4', 0.22], ['A4', 0.40],
+        ['G4', 0.58], ['A4', 0.22], ['G4', 0.42], ['E4', 1.15],
+        ['A4', 0.78], ['A4', 0.40], ['C5', 0.58], ['B4', 0.22], ['A4', 0.40],
+        ['G4', 0.58], ['A4', 0.22], ['G4', 0.42], ['E4', 1.15],
+        ['D5', 0.78], ['D5', 0.40], ['F5', 0.58], ['D5', 0.22], ['B4', 0.40],
+        ['C5', 1.10], ['E5', 1.10],
+        ['C5', 0.42], ['G4', 0.40], ['E4', 0.42], ['G4', 0.56], ['F4', 0.22], ['D4', 0.42],
+        ['C4', 1.45], ['R', 0.55],
+        ['D4', 0.44], ['G4', 0.44], ['G4', 0.22], ['A4', 0.22], ['G4', 0.22], ['Fs4', 0.22],
+        ['E4', 0.44], ['E4', 0.44], ['E4', 0.44],
+        ['A4', 0.44], ['A4', 0.22], ['B4', 0.22], ['A4', 0.22], ['G4', 0.22],
+        ['Fs4', 0.44], ['D4', 0.44], ['D4', 0.44],
+        ['B4', 0.44], ['B4', 0.22], ['C5', 0.22], ['B4', 0.22], ['A4', 0.22],
+        ['G4', 0.44], ['E4', 0.44], ['D4', 0.22], ['D4', 0.22],
+        ['E4', 0.44], ['A4', 0.44], ['Fs4', 0.44], ['G4', 1.05], ['R', 0.65]
+      ];
+
+      let audioCtx = null;
+      let masterGain = null;
+      let musicPlaying = false;
+      let noteIndex = 0;
+      let nextNoteTimer = null;
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return false;
+          audioCtx = new Ctx();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.value = 0.24;
+
+          const delay = audioCtx.createDelay();
+          delay.delayTime.value = 0.26;
+          const feedback = audioCtx.createGain();
+          feedback.gain.value = 0.24;
+          delay.connect(feedback);
+          feedback.connect(delay);
+
+          masterGain.connect(audioCtx.destination);
+          masterGain.connect(delay);
+          delay.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        return true;
+      }
+
+      function playMusicBoxNote(freq, duration) {
+        if (!audioCtx || !masterGain || !freq) return;
+        const now = audioCtx.currentTime;
+
+        const osc1 = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        const env = audioCtx.createGain();
+
+        osc1.type = 'sine';
+        osc1.frequency.setValueAtTime(freq, now);
+
+        osc2.type = 'triangle';
+        osc2.frequency.setValueAtTime(freq * 2, now);
+
+        const osc2Gain = audioCtx.createGain();
+        osc2Gain.gain.setValueAtTime(0.14, now);
+        osc2Gain.gain.exponentialRampToValueAtTime(0.001, now + Math.min(duration * 0.8, 0.35));
+
+        env.gain.setValueAtTime(0.0001, now);
+        env.gain.linearRampToValueAtTime(0.42, now + 0.018);
+        env.gain.exponentialRampToValueAtTime(0.0008, now + Math.max(duration * 1.5, 0.65));
+
+        osc1.connect(env);
+        osc2.connect(osc2Gain);
+        osc2Gain.connect(env);
+        env.connect(masterGain);
+
+        osc1.start(now);
+        osc2.start(now);
+        const stopAt = now + Math.max(duration * 1.55, 0.7);
+        osc1.stop(stopAt);
+        osc2.stop(stopAt);
+      }
+
+      function scheduleNextNote() {
+        if (!musicPlaying) return;
+        const [noteName, dur] = MELODY[noteIndex];
+        noteIndex = (noteIndex + 1) % MELODY.length;
+        const freq = NOTE_FREQ[noteName] || 0;
+        if (freq > 0) playMusicBoxNote(freq, dur);
+        nextNoteTimer = setTimeout(scheduleNextNote, dur * 1000);
+      }
+
+      function updateMusicButtons() {
+        cardMusicLabel.textContent = musicPlaying ? 'Tạm dừng' : 'Nghe nhạc';
+      }
+
+      function toggleMusic(forcePlay) {
+        const target = typeof forcePlay === 'boolean' ? forcePlay : !musicPlaying;
+        if (target) {
+          if (!ensureAudio()) {
+            showToast('Trình duyệt không hỗ trợ phát nhạc tự động.');
+            return;
+          }
+          if (!musicPlaying) {
+            musicPlaying = true;
+            scheduleNextNote();
+            showToast('Đang phát bản nhạc Noel.');
+          }
+        } else {
+          musicPlaying = false;
+          if (nextNoteTimer) {
+            clearTimeout(nextNoteTimer);
+            nextNoteTimer = null;
+          }
+        }
+        updateMusicButtons();
+      }
+
+      // =========================================================================
+      // 3. Calm Nordic Pine Canvas Scene
+      // =========================================================================
+      const canvas = document.getElementById('scene');
+      const ctx = canvas.getContext('2d');
+
+      let vw = window.innerWidth;
+      let vh = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      const stars = [];
+      const snowBack = [];
+      const snowFront = [];
+      const fairyLights = [];
+      const ornaments = [];
+      const gifts = [];
+      const sparkles = [];
+
+      let pointerX = 0.5;
+      let windOffset = 0;
+      let hoveredGiftIdx = -1;
+      let hoveredStar = false;
+      let starPulseBoost = 0;
+
+      function rand(min, max) {
+        return min + Math.random() * (max - min);
+      }
+
+      function initSceneEntities() {
+        stars.length = 0;
+        for (let i = 0; i < 110; i++) {
+          stars.push({
+            x: Math.random(),
+            y: Math.random() * 0.68,
+            r: rand(0.55, 1.8),
+            phase: rand(0, Math.PI * 2),
+            speed: rand(0.7, 2.0)
+          });
+        }
+
+        snowBack.length = 0;
+        for (let i = 0; i < 55; i++) {
+          snowBack.push({
+            x: Math.random(),
+            y: Math.random(),
+            r: rand(1.0, 2.2),
+            vy: rand(0.024, 0.052),
+            sway: rand(0.4, 1.2),
+            phase: rand(0, Math.PI * 2),
+            alpha: rand(0.24, 0.52)
+          });
+        }
+
+        snowFront.length = 0;
+        for (let i = 0; i < 36; i++) {
+          snowFront.push({
+            x: Math.random(),
+            y: Math.random(),
+            r: rand(2.0, 3.8),
+            vy: rand(0.05, 0.095),
+            sway: rand(0.5, 1.5),
+            phase: rand(0, Math.PI * 2),
+            alpha: rand(0.48, 0.84)
+          });
+        }
+
+        // Fairy lights arranged along natural spiral rows
+        fairyLights.length = 0;
+        const rows = 9;
+        for (let row = 0; row < rows; row++) {
+          const vStart = 0.09 + (row / rows) * 0.84;
+          const vEnd = Math.min(0.96, vStart + 0.09);
+          const count = 5 + Math.floor(row * 1.35);
+          for (let i = 0; i < count; i++) {
+            const p = count === 1 ? 0.5 : i / (count - 1);
+            const v = vStart + (vEnd - vStart) * p;
+            const u = -0.84 + p * 1.68;
+            fairyLights.push({
+              u,
+              v,
+              colorIdx: (row + i) % 5,
+              phase: rand(0, Math.PI * 2),
+              speed: rand(1.4, 2.8),
+              size: rand(2.4, 3.6)
+            });
+          }
+        }
+
+        // Satin glass baubles & subtle heart charms
+        ornaments.length = 0;
+        const initialRows = [
+          { v: 0.19, count: 2 },
+          { v: 0.31, count: 3 },
+          { v: 0.44, count: 4 },
+          { v: 0.57, count: 5 },
+          { v: 0.71, count: 6 },
+          { v: 0.85, count: 6 }
+        ];
+        initialRows.forEach((tier, tIdx) => {
+          for (let i = 0; i < tier.count; i++) {
+            const spread = tier.count === 1 ? 0 : -0.72 + (i / (tier.count - 1)) * 1.44;
+            ornaments.push({
+              u: spread + rand(-0.07, 0.07),
+              v: tier.v + rand(-0.03, 0.03),
+              kind: (tIdx + i) % 4 === 0 ? 'heart' : 'bauble',
+              colorIdx: (tIdx + i) % 5,
+              rScale: rand(0.9, 1.12),
+              born: -10,
+              swayPhase: rand(0, Math.PI * 2)
+            });
+          }
+        });
+
+        // Cohesive matte holiday gift wraps
+        gifts.length = 0;
+        const giftSpecs = [
+          { dx: -0.96, dy: 0.05, w: 0.23, h: 0.17, box: '#8c242c', ribbon: '#e8dcc8', role: 'coupon', couponIdx: 0 },
+          { dx: -0.52, dy: 0.12, w: 0.20, h: 0.15, box: '#1f4d3a', ribbon: '#d6b26e', role: 'coupon', couponIdx: 1 },
+          { dx: 0.50,  dy: 0.11, w: 0.21, h: 0.16, box: '#a67438', ribbon: '#f6f1e7', role: 'coupon', couponIdx: 2 },
+          { dx: 0.92,  dy: 0.04, w: 0.24, h: 0.18, box: '#283b4d', ribbon: '#d6b26e', role: 'coupon', couponIdx: 3 },
+          { dx: 0.02,  dy: 0.17, w: 0.22, h: 0.16, box: '#942931', ribbon: '#d6b26e', role: 'letter', couponIdx: -1 }
+        ];
+        giftSpecs.forEach((g, idx) => {
+          gifts.push({ ...g, bounce: 0, idx });
+        });
+      }
+
+      function resizeCanvas() {
+        vw = window.innerWidth;
+        vh = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(vw * dpr);
+        canvas.height = Math.round(vh * dpr);
+        canvas.style.width = vw + 'px';
+        canvas.style.height = vh + 'px';
+      }
+
+      function getTreeGeometry(w, h, topPad = 128, bottomPad = 68) {
+        const availH = Math.max(220, h - topPad - bottomPad);
+        const treeH = Math.min(availH * 0.74, Math.max(200, w * 0.90));
+        const halfBase = Math.min(w * 0.34, treeH * 0.45);
+        const centerX = w * 0.5;
+        const topY = topPad + Math.max(12, (availH - treeH * 1.15) * 0.44);
+        const baseY = topY + treeH;
+        const trunkH = treeH * 0.13;
+        const trunkW = Math.max(18, halfBase * 0.18);
+        return { centerX, topY, baseY, treeH, halfBase, trunkH, trunkW };
+      }
+
+      function treeHalfWidthAt(v, halfBase) {
+        const clamped = Math.max(0, Math.min(1, v));
+        const tierWave = Math.sin(clamped * Math.PI * 8) * 0.035;
+        return halfBase * (0.06 + 0.94 * Math.pow(clamped, 0.92) + tierWave);
+      }
+
+      function drawHeartPath(c, cx, cy, size) {
+        const s = size;
+        c.beginPath();
+        c.moveTo(cx, cy + s * 0.45);
+        c.bezierCurveTo(cx - s * 1.15, cy - s * 0.25, cx - s * 0.6, cy - s * 1.1, cx, cy - s * 0.42);
+        c.bezierCurveTo(cx + s * 0.6, cy - s * 1.1, cx + s * 1.15, cy - s * 0.25, cx, cy + s * 0.45);
+        c.closePath();
+      }
+
+      function spawnSparkles(x, y, count, palette, includeHearts = false) {
+        for (let i = 0; i < count; i++) {
+          const angle = rand(0, Math.PI * 2);
+          const speed = rand(36, 155);
+          sparkles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - rand(20, 65),
+            life: rand(0.55, 1.05),
+            age: 0,
+            size: includeHearts && i % 4 === 0 ? rand(4.0, 6.2) : rand(1.6, 3.6),
+            isHeart: includeHearts && i % 4 === 0,
+            color: palette[i % palette.length]
+          });
+        }
+      }
+
+      function drawStarShape(c, cx, cy, outerR, innerR, points) {
+        c.beginPath();
+        for (let i = 0; i < points * 2; i++) {
+          const r = i % 2 === 0 ? outerR : innerR;
+          const a = (i * Math.PI) / points - Math.PI / 2;
+          const px = cx + Math.cos(a) * r;
+          const py = cy + Math.sin(a) * r;
+          if (i === 0) c.moveTo(px, py);
+          else c.lineTo(px, py);
+        }
+        c.closePath();
+      }
+
+      function renderScene(c, w, h, timeSec, opts = {}) {
+        const theme = THEMES[state.theme] || THEMES.classic;
+        const geom = getTreeGeometry(w, h, opts.topPad ?? 128, opts.bottomPad ?? 68);
+        const { centerX, topY, baseY, treeH, halfBase, trunkH, trunkW } = geom;
+
+        // 1. Deep pine-night sky
+        const skyGrad = c.createRadialGradient(centerX, baseY * 0.65, w * 0.05, centerX, h * 0.45, Math.max(w, h) * 0.9);
+        skyGrad.addColorStop(0, '#12222d');
+        skyGrad.addColorStop(0.55, '#0b161e');
+        skyGrad.addColorStop(1, '#060c11');
+        c.fillStyle = skyGrad;
+        c.fillRect(0, 0, w, h);
+
+        // 2. Quiet twinkling stars
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          const twinkle = 0.3 + 0.7 * (0.5 + 0.5 * Math.sin(timeSec * s.speed + s.phase));
+          c.fillStyle = `rgba(246, 241, 231, ${twinkle.toFixed(3)})`;
+          c.beginPath();
+          c.arc(s.x * w, s.y * h, s.r * (opts.scale || 1), 0, Math.PI * 2);
+          c.fill();
+        }
+
+        // 3. Quiet crescent moon
+        const moonX = w * 0.84;
+        const moonY = Math.max(86, h * 0.16);
+        const moonR = Math.min(w, h) * 0.032;
+        c.save();
+        const moonGlow = c.createRadialGradient(moonX, moonY, moonR * 0.3, moonX, moonY, moonR * 3.0);
+        moonGlow.addColorStop(0, 'rgba(246, 241, 231, 0.22)');
+        moonGlow.addColorStop(1, 'rgba(246, 241, 231, 0)');
+        c.fillStyle = moonGlow;
+        c.beginPath();
+        c.arc(moonX, moonY, moonR * 3.0, 0, Math.PI * 2);
+        c.fill();
+
+        c.fillStyle = '#f3ebd8';
+        c.beginPath();
+        c.arc(moonX, moonY, moonR, 0, Math.PI * 2);
+        c.fill();
+        c.fillStyle = '#0c171f';
+        c.beginPath();
+        c.arc(moonX - moonR * 0.36, moonY - moonR * 0.14, moonR * 0.86, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
+
+        // 4. Distant winter hills & snow ground
+        const groundY = baseY + trunkH * 0.72;
+        c.save();
+        c.fillStyle = '#0e1b24';
+        c.beginPath();
+        c.moveTo(0, h);
+        c.lineTo(0, groundY - h * 0.04);
+        c.quadraticCurveTo(w * 0.24, groundY - h * 0.10, w * 0.52, groundY - h * 0.03);
+        c.quadraticCurveTo(w * 0.78, groundY + h * 0.02, w, groundY - h * 0.06);
+        c.lineTo(w, h);
+        c.closePath();
+        c.fill();
+
+        const snowGroundGrad = c.createLinearGradient(0, groundY - 24, 0, h);
+        snowGroundGrad.addColorStop(0, '#1d2d39');
+        snowGroundGrad.addColorStop(0.3, '#13202a');
+        snowGroundGrad.addColorStop(1, '#081016');
+        c.fillStyle = snowGroundGrad;
+        c.beginPath();
+        c.moveTo(0, groundY + 12);
+        c.quadraticCurveTo(w * 0.25, groundY - 14, w * 0.5, groundY + 4);
+        c.quadraticCurveTo(w * 0.76, groundY + 18, w, groundY - 8);
+        c.lineTo(w, h);
+        c.lineTo(0, h);
+        c.closePath();
+        c.fill();
+
+        const floorGlow = c.createRadialGradient(centerX, groundY + 18, 10, centerX, groundY + 18, halfBase * 1.35);
+        floorGlow.addColorStop(0, 'rgba(214, 178, 110, 0.18)');
+        floorGlow.addColorStop(0.6, 'rgba(214, 178, 110, 0.05)');
+        floorGlow.addColorStop(1, 'rgba(214, 178, 110, 0)');
+        c.fillStyle = floorGlow;
+        c.beginPath();
+        c.ellipse(centerX, groundY + 16, halfBase * 1.35, trunkH * 1.05, 0, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
+
+        // 5. Background Snowfall
+        for (let i = 0; i < snowBack.length; i++) {
+          const f = snowBack[i];
+          const fx = ((f.x + Math.sin(timeSec * f.sway + f.phase) * 0.015 + windOffset * 0.4) % 1 + 1) % 1;
+          c.fillStyle = `rgba(242, 245, 247, ${f.alpha})`;
+          c.beginPath();
+          c.arc(fx * w, f.y * h, f.r * (opts.scale || 1), 0, Math.PI * 2);
+          c.fill();
+        }
+
+        // 6. Subtle candlelit pine aura
+        const treeAura = c.createRadialGradient(centerX, topY + treeH * 0.55, halfBase * 0.1, centerX, topY + treeH * 0.55, halfBase * 1.45);
+        treeAura.addColorStop(0, 'rgba(214, 178, 110, 0.11)');
+        treeAura.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        c.fillStyle = treeAura;
+        c.beginPath();
+        c.arc(centerX, topY + treeH * 0.55, halfBase * 1.45, 0, Math.PI * 2);
+        c.fill();
+
+        // 7. Wooden Trunk
+        const trunkGrad = c.createLinearGradient(centerX - trunkW * 0.5, baseY, centerX + trunkW * 0.5, baseY);
+        trunkGrad.addColorStop(0, '#2e1b10');
+        trunkGrad.addColorStop(0.45, '#52321d');
+        trunkGrad.addColorStop(1, '#24140b');
+        c.fillStyle = trunkGrad;
+        c.beginPath();
+        c.roundRect(centerX - trunkW * 0.5, baseY - 8, trunkW, trunkH + 12, 5);
+        c.fill();
+
+        // 8. Layered Nordic Pine Tiers
+        const tiers = 8;
+        for (let t = 0; t < tiers; t++) {
+          const vTop = t === 0 ? 0 : (t / tiers) * 0.86;
+          const vBot = ((t + 1) / tiers) * 0.96 + 0.04;
+          const yTop = topY + vTop * treeH;
+          const yBot = topY + Math.min(1.02, vBot) * treeH;
+          const wTop = t === 0 ? 2 : treeHalfWidthAt(vTop, halfBase) * 0.42;
+          const wBot = treeHalfWidthAt(Math.min(1, vBot), halfBase);
+
+          const tierGrad = c.createLinearGradient(centerX, yTop, centerX, yBot);
+          tierGrad.addColorStop(0, '#163e2b');
+          tierGrad.addColorStop(0.55, '#0f3021');
+          tierGrad.addColorStop(1, '#091f15');
+
+          c.save();
+          c.fillStyle = tierGrad;
+          c.shadowColor = 'rgba(0, 0, 0, 0.35)';
+          c.shadowBlur = 9;
+          c.shadowOffsetY = 4;
+
+          c.beginPath();
+          c.moveTo(centerX - wTop, yTop);
+          c.quadraticCurveTo(centerX - (wTop + wBot) * 0.52, (yTop + yBot) * 0.55, centerX - wBot, yBot - 6);
+
+          const lobes = 4 + Math.floor(t * 0.6);
+          for (let l = 0; l < lobes; l++) {
+            const x0 = centerX - wBot + (l / lobes) * (wBot * 2);
+            const x1 = centerX - wBot + ((l + 1) / lobes) * (wBot * 2);
+            const xm = (x0 + x1) * 0.5;
+            const dip = 7 + (l % 2 === 0 ? 4 : 1);
+            c.quadraticCurveTo(xm, yBot + dip, x1, yBot - 5);
+          }
+
+          c.quadraticCurveTo(centerX + (wTop + wBot) * 0.52, (yTop + yBot) * 0.55, centerX + wTop, yTop);
+          c.closePath();
+          c.fill();
+
+          c.shadowColor = 'transparent';
+          c.strokeStyle = 'rgba(232, 238, 240, 0.16)';
+          c.lineWidth = 1.6;
+          c.beginPath();
+          for (let l = 0; l < lobes; l++) {
+            const x0 = centerX - wBot + (l / lobes) * (wBot * 2);
+            const x1 = centerX - wBot + ((l + 1) / lobes) * (wBot * 2);
+            const xm = (x0 + x1) * 0.5;
+            const dip = 7 + (l % 2 === 0 ? 4 : 1);
+            c.moveTo(x0 + 3, yBot - 5);
+            c.quadraticCurveTo(xm, yBot + dip, x1 - 3, yBot - 5);
+          }
+          c.stroke();
+          c.restore();
+        }
+
+        // 9. Draped Brass / Silver Garlands
+        c.save();
+        const garlandV = [0.22, 0.38, 0.54, 0.70, 0.86];
+        for (let g = 0; g < garlandV.length; g++) {
+          const vL = garlandV[g] - 0.05;
+          const vR = garlandV[g] + 0.05;
+          const xL = centerX - treeHalfWidthAt(vL, halfBase) * 0.88;
+          const yL = topY + vL * treeH;
+          const xR = centerX + treeHalfWidthAt(vR, halfBase) * 0.88;
+          const yR = topY + vR * treeH;
+          const cy = (yL + yR) * 0.5 + treeH * 0.055;
+
+          c.strokeStyle = theme.garland;
+          c.globalAlpha = 0.44;
+          c.lineWidth = Math.max(1.5, treeH * 0.0045);
+          c.beginPath();
+          c.moveTo(xL, yL);
+          c.quadraticCurveTo(centerX, cy, xR, yR);
+          c.stroke();
+        }
+        c.restore();
+
+        // 10. Warm Micro-Bulb Fairy Lights (restrained 2.4x halo)
+        for (let i = 0; i < fairyLights.length; i++) {
+          const fl = fairyLights[i];
+          const lx = centerX + fl.u * treeHalfWidthAt(fl.v, halfBase) * 0.92;
+          const ly = topY + fl.v * treeH;
+          const pulse = 0.5 + 0.5 * (0.5 + 0.5 * Math.sin(timeSec * fl.speed + fl.phase));
+          const col = theme.lights[fl.colorIdx % theme.lights.length];
+          const r = fl.size * (0.9 + 0.25 * pulse) * (opts.scale || 1);
+
+          c.save();
+          c.globalAlpha = 0.28 * pulse;
+          const glow = c.createRadialGradient(lx, ly, 0, lx, ly, r * 2.4);
+          glow.addColorStop(0, col);
+          glow.addColorStop(1, 'transparent');
+          c.fillStyle = glow;
+          c.beginPath();
+          c.arc(lx, ly, r * 2.4, 0, Math.PI * 2);
+          c.fill();
+
+          c.globalAlpha = 0.78 + 0.22 * pulse;
+          c.fillStyle = col;
+          c.beginPath();
+          c.arc(lx, ly, r, 0, Math.PI * 2);
+          c.fill();
+
+          c.fillStyle = '#fffdf8';
+          c.globalAlpha = 0.8 * pulse;
+          c.beginPath();
+          c.arc(lx - r * 0.22, ly - r * 0.22, r * 0.34, 0, Math.PI * 2);
+          c.fill();
+          c.restore();
+        }
+
+        // 11. Satin Glass Baubles & Brass/Crimson Heart Charms
+        const baseOrnR = Math.max(5.5, Math.min(11, treeH * 0.021));
+        for (let i = 0; i < ornaments.length; i++) {
+          const b = ornaments[i];
+          const age = timeSec - b.born;
+          let popScale = 1;
+          if (age >= 0 && age < 0.42) {
+            const t = age / 0.42;
+            popScale = 1 + Math.sin(t * Math.PI) * 0.28 * (1 - t);
+          }
+          const sway = Math.sin(timeSec * 1.2 + b.swayPhase) * 1.0;
+          const bx = centerX + b.u * treeHalfWidthAt(b.v, halfBase) * 0.9 + sway;
+          const by = topY + b.v * treeH;
+          const br = baseOrnR * b.rScale * popScale;
+          const bCol = theme.baubles[b.colorIdx % theme.baubles.length];
+
+          c.save();
+          if (b.kind === 'heart') {
+            c.shadowColor = 'rgba(0, 0, 0, 0.38)';
+            c.shadowBlur = 5;
+            c.shadowOffsetY = 2;
+            const heartGrad = c.createRadialGradient(bx - br * 0.25, by - br * 0.35, br * 0.1, bx, by, br * 1.2);
+            heartGrad.addColorStop(0, '#f9f2e6');
+            heartGrad.addColorStop(0.32, bCol);
+            heartGrad.addColorStop(1, '#3b1115');
+            c.fillStyle = heartGrad;
+            drawHeartPath(c, bx, by, br * 1.08);
+            c.fill();
+
+            c.shadowColor = 'transparent';
+            c.fillStyle = 'rgba(255, 255, 255, 0.55)';
+            c.beginPath();
+            c.arc(bx - br * 0.28, by - br * 0.34, br * 0.16, 0, Math.PI * 2);
+            c.fill();
+          } else {
+            c.fillStyle = '#cfc5b4';
+            c.fillRect(bx - br * 0.24, by - br - br * 0.22, br * 0.48, br * 0.26);
+
+            c.shadowColor = 'rgba(0, 0, 0, 0.38)';
+            c.shadowBlur = 4;
+            c.shadowOffsetY = 2;
+
+            const sphereGrad = c.createRadialGradient(bx - br * 0.3, by - br * 0.3, br * 0.12, bx, by, br);
+            sphereGrad.addColorStop(0, '#fbf8f2');
+            sphereGrad.addColorStop(0.3, bCol);
+            sphereGrad.addColorStop(1, '#1a1f24');
+            c.fillStyle = sphereGrad;
+            c.beginPath();
+            c.arc(bx, by, br, 0, Math.PI * 2);
+            c.fill();
+
+            c.shadowColor = 'transparent';
+            c.fillStyle = 'rgba(255, 255, 255, 0.65)';
+            c.beginPath();
+            c.arc(bx - br * 0.32, by - br * 0.32, br * 0.17, 0, Math.PI * 2);
+            c.fill();
+          }
+          c.restore();
+        }
+
+        // 12. Crisp Antique Brass 8-Point Bethlehem Star Topper
+        const starR = Math.max(16, Math.min(27, halfBase * 0.15));
+        const starY = topY - starR * 0.32;
+        const starPulse = 1 + 0.04 * Math.sin(timeSec * 2.1) + starPulseBoost * 0.22 + (hoveredStar ? 0.08 : 0);
+
+        c.save();
+        const starAuraR = starR * (2.3 + starPulseBoost * 0.9);
+        const starAura = c.createRadialGradient(centerX, starY, 2, centerX, starY, starAuraR);
+        starAura.addColorStop(0, theme.starGlow);
+        starAura.addColorStop(1, 'transparent');
+        c.fillStyle = starAura;
+        c.beginPath();
+        c.arc(centerX, starY, starAuraR, 0, Math.PI * 2);
+        c.fill();
+
+        const starGrad = c.createRadialGradient(centerX, starY - starR * 0.15, 1, centerX, starY, starR * starPulse);
+        starGrad.addColorStop(0, '#fff9eb');
+        starGrad.addColorStop(0.55, '#dfc07a');
+        starGrad.addColorStop(1, '#9c7732');
+        c.fillStyle = starGrad;
+        c.shadowColor = 'rgba(214, 178, 110, 0.45)';
+        c.shadowBlur = 10;
+        drawStarShape(c, centerX, starY, starR * starPulse, starR * 0.34 * starPulse, 8);
+        c.fill();
+        c.restore();
+
+        // 13. Matte Holiday Gift Boxes
+        for (let i = 0; i < gifts.length; i++) {
+          const g = gifts[i];
+          const gx = centerX + g.dx * halfBase;
+          const gy = baseY + trunkH * 0.65 + g.dy * halfBase * 0.65;
+          const gw = g.w * halfBase;
+          const gh = g.h * halfBase;
+          const hoverLift = (hoveredGiftIdx === i ? -4 : 0) - Math.sin(g.bounce * Math.PI) * 8;
+
+          c.save();
+          c.fillStyle = 'rgba(0, 0, 0, 0.34)';
+          c.beginPath();
+          c.ellipse(gx, gy + gh * 0.48, gw * 0.54, gh * 0.15, 0, 0, Math.PI * 2);
+          c.fill();
+
+          const topBoxY = gy - gh * 0.5 + hoverLift;
+          const leftBoxX = gx - gw * 0.5;
+
+          c.fillStyle = g.box;
+          c.beginPath();
+          c.roundRect(leftBoxX, topBoxY, gw, gh, 3);
+          c.fill();
+
+          c.fillStyle = 'rgba(255, 255, 255, 0.10)';
+          c.beginPath();
+          c.roundRect(leftBoxX - 1.5, topBoxY, gw + 3, gh * 0.25, 2);
+          c.fill();
+
+          c.fillStyle = g.ribbon;
+          const rw = Math.max(3.5, gw * 0.15);
+          c.fillRect(gx - rw * 0.5, topBoxY, rw, gh);
+          c.fillRect(leftBoxX, topBoxY + gh * 0.44, gw, rw * 0.8);
+
+          c.strokeStyle = g.ribbon;
+          c.lineWidth = Math.max(1.8, rw * 0.36);
+          c.beginPath();
+          c.ellipse(gx - rw * 0.68, topBoxY - rw * 0.22, rw * 0.68, rw * 0.38, -0.35, 0, Math.PI * 2);
+          c.ellipse(gx + rw * 0.68, topBoxY - rw * 0.22, rw * 0.68, rw * 0.38, 0.35, 0, Math.PI * 2);
+          c.stroke();
+
+          if (g.role === 'letter') {
+            c.fillStyle = '#f6f1e7';
+            drawHeartPath(c, gx, topBoxY + gh * 0.55, Math.max(3.8, rw * 0.5));
+            c.fill();
+          }
+          c.restore();
+        }
+
+        // 14. Foreground Snowfall
+        for (let i = 0; i < snowFront.length; i++) {
+          const f = snowFront[i];
+          const fx = ((f.x + Math.sin(timeSec * f.sway + f.phase) * 0.02 + windOffset) % 1 + 1) % 1;
+          c.fillStyle = `rgba(246, 248, 250, ${f.alpha})`;
+          c.beginPath();
+          c.arc(fx * w, f.y * h, f.r * (opts.scale || 1), 0, Math.PI * 2);
+          c.fill();
+        }
+
+        // 15. Sparkles & Mini-Hearts on Tap
+        if (!opts.staticExport) {
+          for (let i = 0; i < sparkles.length; i++) {
+            const p = sparkles[i];
+            const alpha = Math.max(0, 1 - p.age / p.life);
+            c.save();
+            c.globalAlpha = alpha;
+            c.fillStyle = p.color;
+            if (p.isHeart) {
+              drawHeartPath(c, p.x, p.y, p.size * (0.55 + 0.45 * alpha));
+              c.fill();
+            } else {
+              c.beginPath();
+              c.arc(p.x, p.y, p.size * (0.4 + 0.6 * alpha), 0, Math.PI * 2);
+              c.fill();
+            }
+            c.restore();
+          }
+        }
+
+        return geom;
+      }
+
+      function hitTestScene(px, py) {
+        const geom = getTreeGeometry(vw, vh);
+        const { centerX, topY, baseY, treeH, halfBase, trunkH } = geom;
+
+        const starR = Math.max(16, Math.min(27, halfBase * 0.15));
+        const starY = topY - starR * 0.32;
+        if (Math.hypot(px - centerX, py - starY) <= starR * 1.45) {
+          return { type: 'star', x: centerX, y: starY };
+        }
+
+        for (let i = gifts.length - 1; i >= 0; i--) {
+          const g = gifts[i];
+          const gx = centerX + g.dx * halfBase;
+          const gy = baseY + trunkH * 0.65 + g.dy * halfBase * 0.65;
+          const gw = g.w * halfBase;
+          const gh = g.h * halfBase;
+          if (px >= gx - gw * 0.6 && px <= gx + gw * 0.6 && py >= gy - gh * 0.65 && py <= gy + gh * 0.55) {
+            return { type: 'gift', index: i, x: gx, y: gy };
+          }
+        }
+
+        const v = (py - topY) / treeH;
+        if (v >= 0.05 && v <= 0.96) {
+          const hw = treeHalfWidthAt(v, halfBase);
+          const u = (px - centerX) / (hw * 0.92);
+          if (Math.abs(u) <= 1.0) {
+            return { type: 'tree', u, v, x: px, y: py };
+          }
+        }
+
+        return { type: 'sky', x: px, y: py };
+      }
+
+      let lastFrameTime = performance.now();
+      let animTimeSec = 0;
+
+      function tick(now) {
+        const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+        lastFrameTime = now;
+        animTimeSec += dt;
+
+        const targetWind = (pointerX - 0.5) * 0.04;
+        windOffset += (targetWind - windOffset) * Math.min(1, dt * 2.5);
+        starPulseBoost = Math.max(0, starPulseBoost - dt * 1.6);
+
+        for (let i = 0; i < snowBack.length; i++) {
+          snowBack[i].y = (snowBack[i].y + snowBack[i].vy * dt) % 1;
+        }
+        for (let i = 0; i < snowFront.length; i++) {
+          snowFront[i].y = (snowFront[i].y + snowFront[i].vy * dt) % 1;
+        }
+
+        for (let i = 0; i < gifts.length; i++) {
+          if (gifts[i].bounce > 0) {
+            gifts[i].bounce = Math.max(0, gifts[i].bounce - dt * 2.2);
+          }
+        }
+        for (let i = sparkles.length - 1; i >= 0; i--) {
+          const p = sparkles[i];
+          p.age += dt;
+          if (p.age >= p.life) {
+            sparkles.splice(i, 1);
+          } else {
+            p.vy += (p.isHeart ? 90 : 140) * dt;
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+          }
+        }
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        renderScene(ctx, vw, vh, animTimeSec);
+        requestAnimationFrame(tick);
+      }
+
+      canvas.addEventListener('pointermove', (e) => {
+        pointerX = e.clientX / Math.max(1, vw);
+        const hit = hitTestScene(e.clientX, e.clientY);
+        hoveredGiftIdx = hit.type === 'gift' ? hit.index : -1;
+        hoveredStar = hit.type === 'star';
+        canvas.style.cursor = hit.type === 'sky' ? 'default' : 'pointer';
+      });
+
+      canvas.addEventListener('pointerdown', (e) => {
+        dismissHint();
+        const theme = THEMES[state.theme] || THEMES.classic;
+        const hit = hitTestScene(e.clientX, e.clientY);
+
+        if (hit.type === 'star') {
+          starPulseBoost = 1;
+          spawnSparkles(hit.x, hit.y, 32, ['#f6f1e7', '#d6b26e', '#e8c98a'], true);
+          showToast('Ước rằng mọi mùa Giáng sinh sau này, mình vẫn ở cạnh nhau.', 3200);
+        } else if (hit.type === 'gift') {
+          const gift = gifts[hit.index];
+          gift.bounce = 1;
+          spawnSparkles(hit.x, hit.y, 26, ['#f6f1e7', '#d6b26e', '#c96b72'], true);
+          if (gift.role === 'letter') {
+            openModal(cardModal);
+          } else {
+            showToast(LOVE_COUPONS[gift.couponIdx % LOVE_COUPONS.length], 3600);
+          }
+        } else if (hit.type === 'tree') {
+          ornaments.push({
+            u: Math.max(-0.92, Math.min(0.92, hit.u)),
+            v: hit.v,
+            kind: 'heart',
+            colorIdx: Math.floor(Math.random() * theme.baubles.length),
+            rScale: rand(0.95, 1.15),
+            born: animTimeSec,
+            swayPhase: rand(0, Math.PI * 2)
+          });
+          if (ornaments.length > 72) ornaments.shift();
+          spawnSparkles(hit.x, hit.y, 16, ['#f6f1e7', '#d6b26e', '#c96b72'], true);
+          showToast(LOVE_WHISPERS[whisperIdx % LOVE_WHISPERS.length], 2800);
+          whisperIdx += 1;
+        } else {
+          spawnSparkles(hit.x, hit.y, 12, ['#f6f1e7', '#d6b26e']);
+        }
+      });
+
+      // =========================================================================
+      // 4. Modals, Keepsake PNG Export & Discreet Private Editor
+      // =========================================================================
+      function openModal(modal) {
+        dismissHint();
+        syncConfigUI();
+        modal.classList.add('open');
+      }
+
+      function closeModal(modal) {
+        modal.classList.remove('open');
+      }
+
+      document.querySelectorAll('[data-close]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.dataset.close);
+          if (target) closeModal(target);
+        });
+      });
+
+      [cardModal, editorModal].forEach((backdrop) => {
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) closeModal(backdrop);
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeModal(cardModal);
+          closeModal(editorModal);
+        }
+        if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'e') {
+          e.preventDefault();
+          openModal(editorModal);
+        }
+      });
+
+      topHeader.addEventListener('dblclick', () => {
+        openModal(editorModal);
+      });
+
+      cardPlayMusic.addEventListener('click', () => toggleMusic());
+
+      inputTo.addEventListener('input', () => {
+        state.to = inputTo.value.trim() || 'Chi';
+        syncConfigUI();
+      });
+      inputFrom.addEventListener('input', () => {
+        state.from = inputFrom.value.trim() || 'Giang';
+        syncConfigUI();
+      });
+      inputSince.addEventListener('change', () => {
+        state.since = inputSince.value || '';
+        syncConfigUI();
+      });
+      inputMsg.addEventListener('input', () => {
+        state.msg = inputMsg.value.trim() || 'Chúc Chi một mùa Giáng sinh thật ấm áp bên Giang.';
+        syncConfigUI();
+      });
+
+      themePills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const t = pill.dataset.theme;
+          if (THEMES[t]) {
+            state.theme = t;
+            syncConfigUI();
+            showToast('Ánh sáng: ' + THEMES[t].name);
+          }
+        });
+      });
+
+      function buildPrivateUrl() {
+        const url = new URL(window.location.href);
+        url.searchParams.delete('edit');
+        url.searchParams.set('to', state.to || 'Chi');
+        url.searchParams.set('from', state.from || 'Giang');
+        if (state.since) url.searchParams.set('since', state.since);
+        else url.searchParams.delete('since');
+        url.searchParams.set('msg', state.msg || '');
+        url.searchParams.set('theme', state.theme || 'classic');
+        return url.toString();
+      }
+
+      async function copyTextSafe(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      btnCopyLink.addEventListener('click', async () => {
+        const url = buildPrivateUrl();
+        try {
+          await copyTextSafe(url);
+          if (window.location.protocol === 'file:') {
+            showToast('Đã sao chép link. Khi gửi qua mạng, hãy dùng nút "Tải file (.html)" hoặc tải trang lên web.', 3800);
+          } else {
+            showToast('Đã sao chép link riêng tư.', 3000);
+          }
+        } catch (err) {
+          showToast('Không thể sao chép tự động — hãy dùng nút "Tải file (.html)".', 3000);
+        }
+      });
+
+      btnDownloadHtml.addEventListener('click', () => {
+        const clone = document.documentElement.cloneNode(true);
+        const cfgEl = clone.querySelector('#card-config');
+        if (cfgEl) {
+          const payload = {
+            to: state.to || 'Chi',
+            from: state.from || 'Giang',
+            since: state.since || '',
+            msg: state.msg || '',
+            theme: state.theme || 'classic'
+          };
+          cfgEl.textContent = JSON.stringify(payload).replace(/</g, '\\u003c');
+        }
+        clone.querySelectorAll('.modal-backdrop.open').forEach((m) => m.classList.remove('open'));
+        const clonedToast = clone.querySelector('#toast');
+        if (clonedToast) {
+          clonedToast.classList.remove('show');
+          clonedToast.textContent = '';
+        }
+        const clonedHint = clone.querySelector('#hint-pill');
+        if (clonedHint) clonedHint.classList.remove('hidden');
+        clone.querySelectorAll('input, textarea').forEach((el) => el.removeAttribute('value'));
+
+        const htmlString = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const blob = new Blob([htmlString], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'giang-sinh-danh-rieng-cho-chi.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Đã tải file giang-sinh-danh-rieng-cho-chi.html.', 3200);
+      });
+
+      // Keepsake Stationery Postcard PNG Export
+      function wrapCanvasText(c, text, maxWidth) {
+        const paragraphs = String(text || '').split('\n');
+        const lines = [];
+        for (let p = 0; p < paragraphs.length; p++) {
+          const raw = paragraphs[p].trim();
+          if (!raw) continue;
+          const words = raw.split(/\s+/);
+          let line = words[0];
+          for (let i = 1; i < words.length; i++) {
+            const test = line + ' ' + words[i];
+            if (c.measureText(test).width <= maxWidth) {
+              line = test;
+            } else {
+              lines.push(line);
+              line = words[i];
+            }
+          }
+          lines.push(line);
+        }
+        return lines;
+      }
+
+      function renderAndDownloadKeepsake() {
+        const cardW = 1200;
+        const cardH = 1600;
+        const off = document.createElement('canvas');
+        off.width = cardW;
+        off.height = cardH;
+        const oc = off.getContext('2d');
+
+        renderScene(oc, cardW, cardH, animTimeSec, {
+          topPad: 155,
+          bottomPad: 465,
+          scale: 1.5,
+          staticExport: true
+        });
+
+        oc.save();
+        oc.strokeStyle = 'rgba(214, 178, 110, 0.55)';
+        oc.lineWidth = 2;
+        oc.strokeRect(34, 34, cardW - 68, cardH - 68);
+
+        oc.textAlign = 'center';
+        oc.fillStyle = '#f6f1e7';
+        oc.font = '600 54px "Playfair Display", Georgia, serif';
+        oc.shadowColor = 'rgba(0,0,0,0.5)';
+        oc.shadowBlur = 10;
+        oc.fillText('Giáng sinh dành cho ' + (state.to || 'Chi'), cardW / 2, 116);
+
+        // Ivory cotton stationery panel at bottom
+        const panelX = 88;
+        const panelY = 1135;
+        const panelW = cardW - 176;
+        const panelH = 382;
+        oc.shadowBlur = 24;
+        oc.fillStyle = '#f6f1e7';
+        oc.beginPath();
+        oc.roundRect(panelX, panelY, panelW, panelH, 16);
+        oc.fill();
+
+        oc.shadowBlur = 0;
+        oc.strokeStyle = '#ddd2be';
+        oc.lineWidth = 2;
+        oc.strokeRect(panelX + 14, panelY + 14, panelW - 28, panelH - 28);
+
+        const days = computeDaysTogether(state.since);
+        oc.textAlign = 'left';
+        oc.fillStyle = '#1e2320';
+        oc.font = 'italic 600 34px "Playfair Display", Georgia, serif';
+        const greeting = 'Gửi ' + (state.to || 'Chi') + ',';
+        oc.fillText(greeting, panelX + 48, panelY + 70);
+
+        if (days !== null) {
+          oc.textAlign = 'right';
+          oc.fillStyle = '#942931';
+          oc.font = '500 22px "Be Vietnam Pro", Arial, sans-serif';
+          oc.fillText(days + ' ngày bên nhau', panelX + panelW - 48, panelY + 68);
+        }
+
+        oc.textAlign = 'left';
+        oc.fillStyle = '#1e2320';
+        oc.font = '400 25px "Playfair Display", Georgia, serif';
+        const lines = wrapCanvasText(oc, state.msg, panelW - 96).slice(0, 5);
+        const startY = panelY + 124;
+        lines.forEach((line, idx) => {
+          oc.fillText(line, panelX + 48, startY + idx * 38);
+        });
+
+        oc.textAlign = 'right';
+        oc.fillStyle = '#942931';
+        oc.font = 'italic 600 32px "Playfair Display", Georgia, serif';
+        oc.fillText('Thương ' + (state.to || 'Chi') + ' nhiều, ' + (state.from || 'Giang'), panelX + panelW - 48, panelY + panelH - 36);
+        oc.restore();
+
+        const dataUrl = off.toDataURL('image/png');
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = 'ky-niem-giang-sinh-chi.png';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast('Đã lưu ảnh kỷ niệm.', 2600);
+      }
+
+      cardSaveKeepsake.addEventListener('click', renderAndDownloadKeepsake);
+
+      // =========================================================================
+      // 5. Boot
+      // =========================================================================
+      initSceneEntities();
+      resizeCanvas();
+      syncConfigUI();
+      updateMusicButtons();
+      window.addEventListener('resize', resizeCanvas);
+      requestAnimationFrame(tick);
+
+      if (booted.openEditorOnBoot) {
+        openModal(editorModal);
+      }
+    })();
+  </script>
+</body>
+</html>
