@@ -280,6 +280,58 @@
       background: var(--paper-line);
     }
 
+    .letter-photo-wrap {
+      margin: 2px auto 18px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .letter-photo-wrap[hidden] {
+      display: none;
+    }
+
+    .letter-photo-frame {
+      appearance: none;
+      display: block;
+      width: 100%;
+      max-width: min(100%, 284px);
+      padding: 8px 8px 10px;
+      background: #fffdf8;
+      border: 1px solid #dfd4c0;
+      border-radius: 5px;
+      box-shadow: 0 8px 20px rgba(30, 35, 32, 0.13), 0 1px 3px rgba(30, 35, 32, 0.08);
+      transform: rotate(-0.9deg);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      cursor: zoom-in;
+      text-align: center;
+      color: inherit;
+      font: inherit;
+    }
+
+    .letter-photo-frame:hover,
+    .letter-photo-frame:focus-visible {
+      transform: rotate(0deg) translateY(-1px);
+      box-shadow: 0 12px 26px rgba(30, 35, 32, 0.17), 0 2px 6px rgba(30, 35, 32, 0.1);
+    }
+
+    .letter-photo-img {
+      width: 100%;
+      aspect-ratio: 608 / 464;
+      object-fit: cover;
+      display: block;
+      border-radius: 2px;
+      background: #ebe3d5;
+    }
+
+    .letter-photo-caption {
+      display: block;
+      margin-top: 8px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+    }
+
     .letter-body {
       font-family: var(--font-serif);
       font-size: 1.02rem;
@@ -524,6 +576,109 @@
       margin-top: 4px;
     }
 
+    .editor-photo-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: #0a1016;
+    }
+
+    .editor-photo-thumb {
+      width: 68px;
+      aspect-ratio: 608 / 464;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: #17212a;
+      flex-shrink: 0;
+    }
+
+    .editor-photo-thumb[hidden] {
+      display: none;
+    }
+
+    .editor-photo-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .editor-photo-status {
+      font-size: 0.78rem;
+      color: var(--ivory-muted);
+      margin-bottom: 8px;
+    }
+
+    .editor-photo-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn-compact {
+      width: auto;
+      padding: 6px 10px;
+      font-size: 0.75rem;
+      border-radius: 8px;
+    }
+
+    /* Photo Lightbox */
+    .photo-lightbox {
+      z-index: 40;
+      background: rgba(5, 9, 13, 0.86);
+    }
+
+    .lightbox-frame {
+      position: relative;
+      background: #fffdf8;
+      border: 1px solid #dfd4c0;
+      border-radius: 8px;
+      padding: 12px 12px 16px;
+      width: min(92vw, 640px);
+      max-height: 90vh;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+      transform: translateY(10px) scale(0.985);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .photo-lightbox.open .lightbox-frame {
+      transform: translateY(0) scale(1);
+    }
+
+    .lightbox-close {
+      top: 18px;
+      right: 18px;
+      background: rgba(15, 22, 28, 0.62);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: var(--ivory);
+      backdrop-filter: blur(6px);
+    }
+
+    .lightbox-close:hover {
+      background: rgba(15, 22, 28, 0.84);
+      color: #fff;
+    }
+
+    .lightbox-img {
+      display: block;
+      width: 100%;
+      max-height: calc(90vh - 76px);
+      object-fit: contain;
+      border-radius: 4px;
+      background: #ebe3d5;
+    }
+
+    .lightbox-caption {
+      margin-top: 12px;
+      text-align: center;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.96rem;
+      color: var(--ink-soft);
+    }
+
     @media (max-width: 540px) {
       .form-grid,
       .theme-pills {
@@ -532,14 +687,20 @@
       .stationery-inner {
         padding: 20px 16px 18px;
       }
+      .letter-photo-frame {
+        max-width: min(100%, 248px);
+      }
       .modal-editor {
         padding: 18px 16px;
+      }
+      .editor-photo-row {
+        flex-wrap: wrap;
       }
     }
   </style>
 </head>
 <body>
-  <script id="card-config" type="application/json">{"to":"Chi","from":"Giang","since":"","msg":"Chi à,\n\nGiáng sinh năm nay Giang không chuẩn bị gì cầu kỳ, chỉ làm góc nhỏ có cây thông, bản nhạc êm và vài dòng nhắn gửi riêng cho Chi.\n\nCảm ơn Chi vì suốt thời gian qua đã luôn dịu dàng, lắng nghe và làm những ngày bình thường của Giang trở nên đáng nhớ hơn rất nhiều. Chúc Chi một mùa đông thật ấm, luôn khỏe mạnh và bình an — mong là thật nhiều mùa Giáng sinh nữa, mình vẫn ở cạnh nhau nhé.","theme":"classic"}</script>
+  <script id="card-config" type="application/json">{"to":"Chi","from":"Giang","since":"","msg":"Chi à,\n\nGiáng sinh năm nay Giang không chuẩn bị gì cầu kỳ, chỉ làm góc nhỏ có cây thông, bản nhạc êm và vài dòng nhắn gửi riêng cho Chi.\n\nCảm ơn Chi vì suốt thời gian qua đã luôn dịu dàng, lắng nghe và làm những ngày bình thường của Giang trở nên đáng nhớ hơn rất nhiều. Chúc Chi một mùa đông thật ấm, luôn khỏe mạnh và bình an — mong là thật nhiều mùa Giáng sinh nữa, mình vẫn ở cạnh nhau nhé.","theme":"classic","photo":"./assets/letter-photo.jpg"}</script>
 
   <canvas id="scene" aria-label="Cây thông Giáng sinh dành cho Chi"></canvas>
 
@@ -577,6 +738,12 @@
           <span id="card-days-badge" class="days-badge"></span>
         </div>
         <div class="letter-divider"></div>
+        <figure id="card-photo-wrap" class="letter-photo-wrap">
+          <button id="card-photo-btn" class="letter-photo-frame" type="button" aria-label="Phóng to ảnh kỷ niệm">
+            <img id="card-photo-img" class="letter-photo-img" src="./assets/letter-photo.jpg" alt="Ảnh kỷ niệm của Giang và Chi" loading="eager" decoding="async" />
+            <span id="card-photo-caption" class="letter-photo-caption">Giang &amp; Chi</span>
+          </button>
+        </figure>
         <p id="card-msg" class="letter-body"></p>
         <div class="letter-sign">
           Thương <span id="card-to-sign">Chi</span> nhiều,
@@ -653,6 +820,22 @@
         </div>
       </div>
 
+      <div class="field">
+        <label>Ảnh kỷ niệm trong lá thư</label>
+        <div class="editor-photo-row">
+          <img id="editor-photo-thumb" class="editor-photo-thumb" src="./assets/letter-photo.jpg" alt="Xem trước ảnh kỷ niệm" />
+          <div class="editor-photo-info">
+            <p id="editor-photo-status" class="editor-photo-status">Đang dùng ảnh mặc định</p>
+            <div class="editor-photo-btns">
+              <button id="btn-photo-choose" class="btn btn-compact" type="button">Chọn ảnh khác</button>
+              <button id="btn-photo-reset" class="btn btn-compact" type="button">Ảnh mặc định</button>
+              <button id="btn-photo-clear" class="btn btn-compact" type="button">Ẩn ảnh</button>
+            </div>
+          </div>
+          <input id="input-photo" type="file" accept="image/*" hidden />
+        </div>
+      </div>
+
       <div class="editor-actions">
         <button id="btn-download-html" class="btn btn-crimson" type="button">
           <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -671,6 +854,19 @@
           Mở lại bảng này bằng cách nhấp đúp vào tiêu đề hoặc nhấn Ctrl + Shift + E.
         </p>
       </div>
+    </div>
+  </div>
+
+  <!-- Photo Lightbox Modal -->
+  <div id="photo-lightbox" class="modal-backdrop photo-lightbox" role="dialog" aria-modal="true" aria-label="Ảnh kỷ niệm phóng to">
+    <div class="lightbox-frame">
+      <button class="modal-close lightbox-close" type="button" data-close="photo-lightbox" aria-label="Đóng ảnh">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <img id="lightbox-img" class="lightbox-img" src="./assets/letter-photo.jpg" alt="Ảnh kỷ niệm của Giang và Chi" />
+      <p id="lightbox-caption" class="lightbox-caption">Giang &amp; Chi</p>
     </div>
   </div>
 
@@ -735,13 +931,16 @@
         return diff >= 1 ? diff : 1;
       }
 
+      const DEFAULT_PHOTO = './assets/letter-photo.jpg';
+
       function loadInitialConfig() {
         const fallback = {
           to: 'Chi',
           from: 'Giang',
           since: '',
           msg: 'Chi à,\n\nGiáng sinh năm nay Giang không chuẩn bị gì cầu kỳ, chỉ làm góc nhỏ có cây thông, bản nhạc êm và vài dòng nhắn gửi riêng cho Chi.\n\nCảm ơn Chi vì suốt thời gian qua đã luôn dịu dàng, lắng nghe và làm những ngày bình thường của Giang trở nên đáng nhớ hơn rất nhiều. Chúc Chi một mùa đông thật ấm, luôn khỏe mạnh và bình an — mong là thật nhiều mùa Giáng sinh nữa, mình vẫn ở cạnh nhau nhé.',
-          theme: 'classic'
+          theme: 'classic',
+          photo: DEFAULT_PHOTO
         };
         try {
           const el = document.getElementById('card-config');
@@ -755,6 +954,7 @@
               }
               if (typeof parsed.msg === 'string' && parsed.msg.trim()) fallback.msg = parsed.msg.trim();
               if (typeof parsed.theme === 'string') fallback.theme = normalizeTheme(parsed.theme);
+              if (typeof parsed.photo === 'string') fallback.photo = parsed.photo.trim();
             }
           }
         } catch (err) {
@@ -796,10 +996,24 @@
       const cardMsgEl = document.getElementById('card-msg');
       const cardFromEl = document.getElementById('card-from');
 
+      const cardPhotoWrap = document.getElementById('card-photo-wrap');
+      const cardPhotoBtn = document.getElementById('card-photo-btn');
+      const cardPhotoImg = document.getElementById('card-photo-img');
+      const cardPhotoCaption = document.getElementById('card-photo-caption');
+      const photoLightbox = document.getElementById('photo-lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+
       const inputTo = document.getElementById('input-to');
       const inputFrom = document.getElementById('input-from');
       const inputSince = document.getElementById('input-since');
       const inputMsg = document.getElementById('input-msg');
+      const inputPhoto = document.getElementById('input-photo');
+      const editorPhotoThumb = document.getElementById('editor-photo-thumb');
+      const editorPhotoStatus = document.getElementById('editor-photo-status');
+      const btnPhotoChoose = document.getElementById('btn-photo-choose');
+      const btnPhotoReset = document.getElementById('btn-photo-reset');
+      const btnPhotoClear = document.getElementById('btn-photo-clear');
 
       const hintPill = document.getElementById('hint-pill');
       const toastEl = document.getElementById('toast');
@@ -815,6 +1029,27 @@
 
       let whisperIdx = 0;
       let toastTimer = null;
+      let photoLoadFailed = false;
+
+      cardPhotoImg.addEventListener('error', () => {
+        photoLoadFailed = true;
+        cardPhotoWrap.hidden = true;
+        if (editorPhotoThumb) editorPhotoThumb.hidden = true;
+        if (editorPhotoStatus && state.photo) editorPhotoStatus.textContent = 'Không tải được ảnh';
+      });
+      cardPhotoImg.addEventListener('load', () => {
+        photoLoadFailed = false;
+        if (state.photo) {
+          cardPhotoWrap.hidden = false;
+          if (editorPhotoThumb) {
+            editorPhotoThumb.hidden = false;
+            if (editorPhotoThumb.dataset.srcKey !== state.photo) {
+              editorPhotoThumb.dataset.srcKey = state.photo;
+              editorPhotoThumb.src = state.photo;
+            }
+          }
+        }
+      });
 
       function dismissHint() {
         if (!hintPill.classList.contains('hidden')) {
@@ -838,6 +1073,7 @@
         const displayFrom = state.from || 'Giang';
         const displayMsg = state.msg || 'Chúc Chi một mùa Giáng sinh thật ấm áp bên Giang.';
         const days = computeDaysTogether(state.since);
+        const photoCaption = displayFrom + ' & ' + displayTo;
 
         document.title = 'Giáng sinh dành cho ' + displayTo;
         topTitleEl.textContent = 'Giáng sinh dành cho ' + displayTo;
@@ -846,6 +1082,41 @@
         cardToSignEl.textContent = displayTo;
         cardFromEl.textContent = displayFrom;
         cardMsgEl.textContent = displayMsg;
+        cardPhotoCaption.textContent = photoCaption;
+        lightboxCaption.textContent = photoCaption;
+        cardPhotoImg.alt = 'Ảnh kỷ niệm của ' + displayFrom + ' và ' + displayTo;
+        lightboxImg.alt = cardPhotoImg.alt;
+
+        if (state.photo) {
+          if (cardPhotoImg.dataset.srcKey !== state.photo) {
+            photoLoadFailed = false;
+            cardPhotoImg.dataset.srcKey = state.photo;
+            cardPhotoImg.src = state.photo;
+            lightboxImg.dataset.srcKey = state.photo;
+            lightboxImg.src = state.photo;
+          }
+          cardPhotoWrap.hidden = photoLoadFailed;
+          if (editorPhotoThumb) {
+            if (editorPhotoThumb.dataset.srcKey !== state.photo) {
+              editorPhotoThumb.dataset.srcKey = state.photo;
+              editorPhotoThumb.src = state.photo;
+            }
+            editorPhotoThumb.hidden = photoLoadFailed;
+          }
+          if (editorPhotoStatus) {
+            if (photoLoadFailed) {
+              editorPhotoStatus.textContent = 'Không tải được ảnh';
+            } else if (state.photo === DEFAULT_PHOTO) {
+              editorPhotoStatus.textContent = 'Đang dùng ảnh mặc định';
+            } else {
+              editorPhotoStatus.textContent = 'Đang dùng ảnh tùy chỉnh';
+            }
+          }
+        } else {
+          cardPhotoWrap.hidden = true;
+          if (editorPhotoThumb) editorPhotoThumb.hidden = true;
+          if (editorPhotoStatus) editorPhotoStatus.textContent = 'Đang ẩn ảnh trong lá thư';
+        }
 
         if (days !== null) {
           headerDaysEl.textContent = ' · ' + days + ' ngày bên nhau';
@@ -1718,14 +1989,23 @@
         });
       });
 
-      [cardModal, editorModal].forEach((backdrop) => {
+      [cardModal, editorModal, photoLightbox].forEach((backdrop) => {
         backdrop.addEventListener('click', (e) => {
           if (e.target === backdrop) closeModal(backdrop);
         });
       });
 
+      cardPhotoBtn.addEventListener('click', () => {
+        if (!state.photo || cardPhotoWrap.hidden) return;
+        openModal(photoLightbox);
+      });
+
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
+          if (photoLightbox.classList.contains('open')) {
+            closeModal(photoLightbox);
+            return;
+          }
           closeModal(cardModal);
           closeModal(editorModal);
         }
@@ -1756,6 +2036,64 @@
       inputMsg.addEventListener('input', () => {
         state.msg = inputMsg.value.trim() || 'Chúc Chi một mùa Giáng sinh thật ấm áp bên Giang.';
         syncConfigUI();
+      });
+
+      btnPhotoChoose.addEventListener('click', () => {
+        inputPhoto.click();
+      });
+
+      btnPhotoReset.addEventListener('click', () => {
+        state.photo = DEFAULT_PHOTO;
+        photoLoadFailed = false;
+        syncConfigUI();
+        showToast('Đã khôi phục ảnh mặc định.', 2400);
+      });
+
+      btnPhotoClear.addEventListener('click', () => {
+        state.photo = '';
+        photoLoadFailed = false;
+        closeModal(photoLightbox);
+        syncConfigUI();
+        showToast('Đã ẩn ảnh khỏi lá thư.', 2400);
+      });
+
+      inputPhoto.addEventListener('change', () => {
+        const file = inputPhoto.files && inputPhoto.files[0];
+        inputPhoto.value = '';
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 960;
+            let targetW = img.naturalWidth;
+            let targetH = img.naturalHeight;
+            if (targetW > maxDim || targetH > maxDim) {
+              const scale = maxDim / Math.max(targetW, targetH);
+              targetW = Math.max(1, Math.round(targetW * scale));
+              targetH = Math.max(1, Math.round(targetH * scale));
+            }
+            const c = document.createElement('canvas');
+            c.width = targetW;
+            c.height = targetH;
+            const cx = c.getContext('2d');
+            cx.fillStyle = '#fffdf8';
+            cx.fillRect(0, 0, targetW, targetH);
+            cx.drawImage(img, 0, 0, targetW, targetH);
+            state.photo = c.toDataURL('image/jpeg', 0.88);
+            photoLoadFailed = false;
+            syncConfigUI();
+            showToast('Đã cập nhật ảnh trong lá thư.', 2400);
+          };
+          img.onerror = () => {
+            showToast('Không thể đọc file ảnh đã chọn.', 2800);
+          };
+          img.src = String(reader.result || '');
+        };
+        reader.onerror = () => {
+          showToast('Không thể đọc file ảnh đã chọn.', 2800);
+        };
+        reader.readAsDataURL(file);
       });
 
       themePills.forEach((pill) => {
@@ -1811,7 +2149,25 @@
         }
       });
 
+      function resolvePhotoForExport() {
+        if (!state.photo) return '';
+        if (state.photo.startsWith('data:')) return state.photo;
+        if (cardPhotoImg.complete && cardPhotoImg.naturalWidth > 0 && !cardPhotoWrap.hidden) {
+          try {
+            const c = document.createElement('canvas');
+            c.width = cardPhotoImg.naturalWidth;
+            c.height = cardPhotoImg.naturalHeight;
+            c.getContext('2d').drawImage(cardPhotoImg, 0, 0);
+            return c.toDataURL('image/jpeg', 0.9);
+          } catch (err) {
+            return state.photo;
+          }
+        }
+        return state.photo;
+      }
+
       btnDownloadHtml.addEventListener('click', () => {
+        const photoExport = resolvePhotoForExport();
         const clone = document.documentElement.cloneNode(true);
         const cfgEl = clone.querySelector('#card-config');
         if (cfgEl) {
@@ -1820,9 +2176,28 @@
             from: state.from || 'Giang',
             since: state.since || '',
             msg: state.msg || '',
-            theme: state.theme || 'classic'
+            theme: state.theme || 'classic',
+            photo: photoExport
           };
           cfgEl.textContent = JSON.stringify(payload).replace(/</g, '\\u003c');
+        }
+        const clonedPhotoWrap = clone.querySelector('#card-photo-wrap');
+        const clonedPhotoImg = clone.querySelector('#card-photo-img');
+        const clonedLightboxImg = clone.querySelector('#lightbox-img');
+        if (photoExport) {
+          if (clonedPhotoWrap) clonedPhotoWrap.hidden = false;
+          if (clonedPhotoImg) {
+            clonedPhotoImg.setAttribute('src', photoExport);
+            clonedPhotoImg.removeAttribute('data-src-key');
+          }
+          if (clonedLightboxImg) {
+            clonedLightboxImg.setAttribute('src', photoExport);
+            clonedLightboxImg.removeAttribute('data-src-key');
+          }
+        } else {
+          if (clonedPhotoWrap) clonedPhotoWrap.hidden = true;
+          if (clonedPhotoImg) clonedPhotoImg.removeAttribute('data-src-key');
+          if (clonedLightboxImg) clonedLightboxImg.removeAttribute('data-src-key');
         }
         clone.querySelectorAll('.modal-backdrop.open').forEach((m) => m.classList.remove('open'));
         const clonedToast = clone.querySelector('#toast');
@@ -1877,72 +2252,182 @@
         off.width = cardW;
         off.height = cardH;
         const oc = off.getContext('2d');
+        const canUsePhoto = Boolean(
+          state.photo &&
+          cardPhotoImg.complete &&
+          cardPhotoImg.naturalWidth > 0 &&
+          !cardPhotoWrap.hidden
+        );
 
-        renderScene(oc, cardW, cardH, animTimeSec, {
-          topPad: 155,
-          bottomPad: 465,
-          scale: 1.5,
-          staticExport: true
-        });
+        function drawKeepsake(includePhoto) {
+          oc.clearRect(0, 0, cardW, cardH);
+          renderScene(oc, cardW, cardH, animTimeSec, {
+            topPad: 155,
+            bottomPad: 465,
+            scale: 1.5,
+            staticExport: true
+          });
 
-        oc.save();
-        oc.strokeStyle = 'rgba(214, 178, 110, 0.55)';
-        oc.lineWidth = 2;
-        oc.strokeRect(34, 34, cardW - 68, cardH - 68);
+          oc.save();
+          oc.strokeStyle = 'rgba(214, 178, 110, 0.55)';
+          oc.lineWidth = 2;
+          oc.strokeRect(34, 34, cardW - 68, cardH - 68);
 
-        oc.textAlign = 'center';
-        oc.fillStyle = '#f6f1e7';
-        oc.font = '600 54px "Playfair Display", Georgia, serif';
-        oc.shadowColor = 'rgba(0,0,0,0.5)';
-        oc.shadowBlur = 10;
-        oc.fillText('Giáng sinh dành cho ' + (state.to || 'Chi'), cardW / 2, 116);
+          oc.textAlign = 'center';
+          oc.fillStyle = '#f6f1e7';
+          oc.font = '600 54px "Playfair Display", Georgia, serif';
+          oc.shadowColor = 'rgba(0,0,0,0.5)';
+          oc.shadowBlur = 10;
+          oc.fillText('Giáng sinh dành cho ' + (state.to || 'Chi'), cardW / 2, 116);
 
-        // Ivory cotton stationery panel at bottom
-        const panelX = 88;
-        const panelY = 1135;
-        const panelW = cardW - 176;
-        const panelH = 382;
-        oc.shadowBlur = 24;
-        oc.fillStyle = '#f6f1e7';
-        oc.beginPath();
-        oc.roundRect(panelX, panelY, panelW, panelH, 16);
-        oc.fill();
+          // Ivory cotton stationery panel at bottom
+          const panelX = 88;
+          const panelY = 1135;
+          const panelW = cardW - 176;
+          const panelH = 382;
+          oc.shadowBlur = 24;
+          oc.fillStyle = '#f6f1e7';
+          oc.beginPath();
+          oc.roundRect(panelX, panelY, panelW, panelH, 16);
+          oc.fill();
 
-        oc.shadowBlur = 0;
-        oc.strokeStyle = '#ddd2be';
-        oc.lineWidth = 2;
-        oc.strokeRect(panelX + 14, panelY + 14, panelW - 28, panelH - 28);
+          oc.shadowBlur = 0;
+          oc.strokeStyle = '#ddd2be';
+          oc.lineWidth = 2;
+          oc.strokeRect(panelX + 14, panelY + 14, panelW - 28, panelH - 28);
 
-        const days = computeDaysTogether(state.since);
-        oc.textAlign = 'left';
-        oc.fillStyle = '#1e2320';
-        oc.font = 'italic 600 34px "Playfair Display", Georgia, serif';
-        const greeting = 'Gửi ' + (state.to || 'Chi') + ',';
-        oc.fillText(greeting, panelX + 48, panelY + 70);
+          const days = computeDaysTogether(state.since);
+          const greeting = 'Gửi ' + (state.to || 'Chi') + ',';
+          const displayTo = state.to || 'Chi';
+          const displayFrom = state.from || 'Giang';
 
-        if (days !== null) {
-          oc.textAlign = 'right';
-          oc.fillStyle = '#942931';
-          oc.font = '500 22px "Be Vietnam Pro", Arial, sans-serif';
-          oc.fillText(days + ' ngày bên nhau', panelX + panelW - 48, panelY + 68);
+          if (includePhoto) {
+            // Left tilted Polaroid card
+            const polW = 284;
+            const polH = 268;
+            const polCX = panelX + 36 + polW / 2;
+            const polCY = panelY + 56 + polH / 2;
+            oc.save();
+            oc.translate(polCX, polCY);
+            oc.rotate(-1.8 * Math.PI / 180);
+            oc.shadowColor = 'rgba(30, 35, 32, 0.22)';
+            oc.shadowBlur = 16;
+            oc.shadowOffsetY = 6;
+            oc.fillStyle = '#fffdf8';
+            oc.beginPath();
+            oc.roundRect(-polW / 2, -polH / 2, polW, polH, 6);
+            oc.fill();
+            oc.shadowBlur = 0;
+            oc.shadowOffsetY = 0;
+            oc.strokeStyle = '#dfd4c0';
+            oc.lineWidth = 1.5;
+            oc.stroke();
+
+            const imgW = 264;
+            const imgH = 208;
+            const imgX = -imgW / 2;
+            const imgY = -polH / 2 + 10;
+            const natW = cardPhotoImg.naturalWidth;
+            const natH = cardPhotoImg.naturalHeight;
+            const srcRatio = natW / natH;
+            const dstRatio = imgW / imgH;
+            let sx = 0, sy = 0, sw = natW, sh = natH;
+            if (srcRatio > dstRatio) {
+              sw = natH * dstRatio;
+              sx = (natW - sw) / 2;
+            } else {
+              sh = natW / dstRatio;
+              sy = (natH - sh) / 2;
+            }
+            oc.save();
+            oc.beginPath();
+            oc.roundRect(imgX, imgY, imgW, imgH, 2);
+            oc.clip();
+            oc.drawImage(cardPhotoImg, sx, sy, sw, sh, imgX, imgY, imgW, imgH);
+            oc.restore();
+
+            oc.textAlign = 'center';
+            oc.fillStyle = '#6b6357';
+            oc.font = 'italic 500 18px "Playfair Display", Georgia, serif';
+            oc.fillText(displayFrom + ' & ' + displayTo, 0, polH / 2 - 20);
+            oc.restore();
+
+            // Right column letter copy
+            const textX = panelX + 352;
+            const textRight = panelX + panelW - 44;
+            const textMaxW = textRight - textX;
+
+            oc.textAlign = 'left';
+            oc.fillStyle = '#1e2320';
+            oc.font = 'italic 600 32px "Playfair Display", Georgia, serif';
+            oc.fillText(greeting, textX, panelY + 70);
+
+            if (days !== null) {
+              oc.textAlign = 'right';
+              oc.fillStyle = '#942931';
+              oc.font = '500 20px "Be Vietnam Pro", Arial, sans-serif';
+              oc.fillText(days + ' ngày bên nhau', textRight, panelY + 68);
+            }
+
+            oc.textAlign = 'left';
+            oc.fillStyle = '#1e2320';
+            oc.font = '400 22px "Playfair Display", Georgia, serif';
+            const lines22 = wrapCanvasText(oc, state.msg, textMaxW);
+            let lines = lines22;
+            let lineHeight = 31;
+            if (lines22.length > 6) {
+              oc.font = '400 19px "Playfair Display", Georgia, serif';
+              lines = wrapCanvasText(oc, state.msg, textMaxW).slice(0, 7);
+              lineHeight = 27;
+            }
+            const startY = panelY + 112;
+            lines.forEach((line, idx) => {
+              oc.fillText(line, textX, startY + idx * lineHeight);
+            });
+
+            oc.textAlign = 'right';
+            oc.fillStyle = '#942931';
+            oc.font = 'italic 600 30px "Playfair Display", Georgia, serif';
+            oc.fillText('Thương ' + displayTo + ' nhiều, ' + displayFrom, textRight, panelY + panelH - 34);
+          } else {
+            oc.textAlign = 'left';
+            oc.fillStyle = '#1e2320';
+            oc.font = 'italic 600 34px "Playfair Display", Georgia, serif';
+            oc.fillText(greeting, panelX + 48, panelY + 70);
+
+            if (days !== null) {
+              oc.textAlign = 'right';
+              oc.fillStyle = '#942931';
+              oc.font = '500 22px "Be Vietnam Pro", Arial, sans-serif';
+              oc.fillText(days + ' ngày bên nhau', panelX + panelW - 48, panelY + 68);
+            }
+
+            oc.textAlign = 'left';
+            oc.fillStyle = '#1e2320';
+            oc.font = '400 25px "Playfair Display", Georgia, serif';
+            const lines = wrapCanvasText(oc, state.msg, panelW - 96).slice(0, 5);
+            const startY = panelY + 124;
+            lines.forEach((line, idx) => {
+              oc.fillText(line, panelX + 48, startY + idx * 38);
+            });
+
+            oc.textAlign = 'right';
+            oc.fillStyle = '#942931';
+            oc.font = 'italic 600 32px "Playfair Display", Georgia, serif';
+            oc.fillText('Thương ' + displayTo + ' nhiều, ' + displayFrom, panelX + panelW - 48, panelY + panelH - 36);
+          }
+          oc.restore();
         }
 
-        oc.textAlign = 'left';
-        oc.fillStyle = '#1e2320';
-        oc.font = '400 25px "Playfair Display", Georgia, serif';
-        const lines = wrapCanvasText(oc, state.msg, panelW - 96).slice(0, 5);
-        const startY = panelY + 124;
-        lines.forEach((line, idx) => {
-          oc.fillText(line, panelX + 48, startY + idx * 38);
-        });
+        let dataUrl;
+        try {
+          drawKeepsake(canUsePhoto);
+          dataUrl = off.toDataURL('image/png');
+        } catch (err) {
+          drawKeepsake(false);
+          dataUrl = off.toDataURL('image/png');
+        }
 
-        oc.textAlign = 'right';
-        oc.fillStyle = '#942931';
-        oc.font = 'italic 600 32px "Playfair Display", Georgia, serif';
-        oc.fillText('Thương ' + (state.to || 'Chi') + ' nhiều, ' + (state.from || 'Giang'), panelX + panelW - 48, panelY + panelH - 36);
-        oc.restore();
-
-        const dataUrl = off.toDataURL('image/png');
         const a = document.createElement('a');
         a.href = dataUrl;
         a.download = 'ky-niem-giang-sinh-chi.png';
