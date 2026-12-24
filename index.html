@@ -924,7 +924,7 @@
       </svg>
     </button>
   </div>
-  <audio id="custom-audio" loop preload="auto"></audio>
+  <audio id="custom-audio" preload="none" playsinline></audio>
 
   <!-- Cotton Stationery Love Letter Modal -->
   <div id="card-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="letter-to-title">
@@ -1049,11 +1049,12 @@
         <label>Nhạc nền Giáng sinh</label>
         <div class="editor-audio-row">
           <div class="editor-audio-info">
-            <p id="editor-audio-status" class="editor-audio-status">Hộp nhạc 4 bài Giáng sinh mặc định</p>
+            <p id="editor-audio-status" class="editor-audio-status">4 bản nhạc Giáng sinh thu âm thật (MP3)</p>
             <div class="editor-audio-btns">
               <button id="btn-audio-choose" class="btn btn-compact" type="button">Chọn file nhạc (.mp3)</button>
-              <button id="btn-audio-reset" class="btn btn-compact" type="button">Hộp nhạc mặc định</button>
+              <button id="btn-audio-reset" class="btn btn-compact" type="button">Nhạc Giáng sinh mặc định</button>
             </div>
+            <p class="editor-note" style="text-align:left;margin-top:6px;">Nhạc mặc định: Kevin MacLeod (incompetech.com), CC BY.</p>
           </div>
           <input id="input-audio" type="file" accept="audio/*" hidden />
         </div>
@@ -1381,6 +1382,7 @@
       const PLAYLIST = [
         {
           title: 'Silent Night',
+          src: './assets/music/silent-night.mp3',
           beatSec: 0.42,
           sleigh: false,
           notes: [
@@ -1400,6 +1402,7 @@
         },
         {
           title: 'Jingle Bells',
+          src: './assets/music/jingle-bells.mp3',
           beatSec: 0.30,
           sleigh: true,
           notes: [
@@ -1415,6 +1418,7 @@
         },
         {
           title: 'We Wish You a Merry Christmas',
+          src: './assets/music/we-wish-you-a-merry-christmas.mp3',
           beatSec: 0.34,
           sleigh: true,
           notes: [
@@ -1428,6 +1432,7 @@
         },
         {
           title: 'O Christmas Tree',
+          src: './assets/music/o-christmas-tree.mp3',
           beatSec: 0.40,
           sleigh: false,
           notes: [
@@ -1453,6 +1458,9 @@
       let userPausedMusic = false;
       let customAudioUrl = '';
       let customAudioName = '';
+      let useSynthFallback = false;
+      let audioFadeTimer = null;
+      let activeAudioKey = '';
 
       function ensureAudio() {
         if (!audioCtx) {
@@ -1627,6 +1635,118 @@
         nextNoteTimer = setTimeout(() => scheduleNextNote(sessionId), durSec * 1000);
       }
 
+      function clearAudioFade() {
+        if (audioFadeTimer) {
+          clearInterval(audioFadeTimer);
+          audioFadeTimer = null;
+        }
+      }
+
+      function fadeAudioTo(targetVol, durationMs = 550) {
+        clearAudioFade();
+        let startVol = 0.06;
+        try {
+          startVol = Math.max(0, Math.min(1, customAudioEl.volume));
+        } catch (err) {
+          return;
+        }
+        const steps = Math.max(1, Math.round(durationMs / 40));
+        let step = 0;
+        audioFadeTimer = setInterval(() => {
+          step += 1;
+          const t = Math.min(1, step / steps);
+          try {
+            customAudioEl.volume = startVol + (targetVol - startVol) * t;
+          } catch (err) {
+            clearAudioFade();
+            return;
+          }
+          if (t >= 1) clearAudioFade();
+        }, 40);
+      }
+
+      function fallbackToSynth(sessionId, opts = {}) {
+        if (sessionId !== playbackSessionId || customAudioUrl) return;
+        useSynthFallback = true;
+        clearAudioFade();
+        try {
+          customAudioEl.pause();
+        } catch (err) {}
+        if (!ensureAudio()) {
+          musicPlaying = false;
+          updateMusicButtons();
+          return;
+        }
+        const now = audioCtx.currentTime;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+        masterGain.gain.linearRampToValueAtTime(0.30, now + 0.35);
+        musicPlaying = true;
+        stopScheduledNotes();
+        scheduleNextNote(sessionId);
+        updateMusicButtons();
+        if (!opts.silentToast) {
+          showToast('Đang phát (dự phòng): ' + PLAYLIST[currentTrackIdx].title, 2600);
+        }
+      }
+
+      function startBuiltInMp3(sessionId, opts = {}) {
+        const track = PLAYLIST[currentTrackIdx];
+        if (!track || !track.src) {
+          fallbackToSynth(sessionId, opts);
+          return;
+        }
+        customAudioEl.loop = false;
+        const switching = activeAudioKey !== track.src;
+        if (switching) {
+          activeAudioKey = track.src;
+          customAudioEl.src = track.src;
+          try {
+            customAudioEl.currentTime = 0;
+          } catch (err) {}
+        }
+        if (switching || customAudioEl.currentTime < 0.2) {
+          try {
+            customAudioEl.volume = 0.06;
+          } catch (err) {}
+        }
+        const p = customAudioEl.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            if (sessionId === playbackSessionId && musicPlaying) {
+              fadeAudioTo(0.68, 550);
+            }
+          }).catch((err) => {
+            if (sessionId !== playbackSessionId) return;
+            if (err && err.name === 'AbortError') return;
+            if (err && err.name === 'NotAllowedError') {
+              musicPlaying = false;
+              updateMusicButtons();
+              if (!opts.silentToast) {
+                showToast('Nhấn lại nút nhạc để bật âm thanh.', 2600);
+              }
+              return;
+            }
+            fallbackToSynth(sessionId, opts);
+          });
+        }
+      }
+
+      customAudioEl.addEventListener('error', () => {
+        if (!musicPlaying || customAudioUrl || !activeAudioKey || useSynthFallback) return;
+        fallbackToSynth(playbackSessionId, { silentToast: true });
+      });
+
+      customAudioEl.addEventListener('ended', () => {
+        if (!musicPlaying || customAudioUrl || useSynthFallback) return;
+        currentTrackIdx = (currentTrackIdx + 1) % PLAYLIST.length;
+        noteIndex = 0;
+        activeAudioKey = '';
+        playbackSessionId += 1;
+        startBuiltInMp3(playbackSessionId, { silentToast: true });
+        updateMusicButtons();
+      });
+
       function updateMusicButtons() {
         const currentLabel = customAudioUrl
           ? (customAudioName || 'Nhạc Giáng sinh')
@@ -1638,9 +1758,13 @@
         dockMusicTitle.textContent = musicPlaying ? currentLabel : (customAudioName || 'Nhạc Giáng sinh');
         dockMusicNext.hidden = Boolean(customAudioUrl);
         if (editorAudioStatus) {
-          editorAudioStatus.textContent = customAudioUrl
-            ? ('Đang dùng: ' + (customAudioName || 'file nhạc tùy chỉnh'))
-            : 'Hộp nhạc 4 bài Giáng sinh mặc định';
+          if (customAudioUrl) {
+            editorAudioStatus.textContent = 'Đang dùng: ' + (customAudioName || 'file nhạc tùy chỉnh');
+          } else if (useSynthFallback) {
+            editorAudioStatus.textContent = 'Hộp nhạc dự phòng (ngoại tuyến)';
+          } else {
+            editorAudioStatus.textContent = '4 bản nhạc Giáng sinh thu âm thật (MP3)';
+          }
         }
       }
 
@@ -1648,13 +1772,29 @@
         const target = typeof forcePlay === 'boolean' ? forcePlay : !musicPlaying;
         if (target) {
           userPausedMusic = false;
+          playbackSessionId += 1;
+          stopScheduledNotes();
           if (customAudioUrl) {
+            customAudioEl.loop = true;
             musicPlaying = true;
-            customAudioEl.play().catch(() => {
+            try {
+              if (customAudioEl.currentTime < 0.2) customAudioEl.volume = 0.06;
+            } catch (err) {}
+            const sessionId = playbackSessionId;
+            customAudioEl.play().then(() => {
+              if (sessionId === playbackSessionId && musicPlaying) fadeAudioTo(0.68, 450);
+            }).catch((err) => {
+              if (err && err.name === 'AbortError') return;
               if (!opts.silentToast) showToast('Nhấn lại nút nhạc để phát file âm thanh.');
             });
             if (!opts.silentToast) {
               showToast('Đang phát: ' + (customAudioName || 'Nhạc Giáng sinh'), 2400);
+            }
+          } else if (!useSynthFallback) {
+            musicPlaying = true;
+            startBuiltInMp3(playbackSessionId, opts);
+            if (!opts.silentToast && musicPlaying) {
+              showToast('Đang phát: ' + PLAYLIST[currentTrackIdx].title + ' (' + (currentTrackIdx + 1) + '/' + PLAYLIST.length + ')', 2600);
             }
           } else {
             if (!ensureAudio()) {
@@ -1666,14 +1806,10 @@
             masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
             masterGain.gain.linearRampToValueAtTime(0.30, now + 0.35);
 
-            if (!musicPlaying) {
-              musicPlaying = true;
-              playbackSessionId += 1;
-              stopScheduledNotes();
-              scheduleNextNote(playbackSessionId);
-              if (!opts.silentToast) {
-                showToast('Đang phát: ' + PLAYLIST[currentTrackIdx].title + ' (' + (currentTrackIdx + 1) + '/' + PLAYLIST.length + ')', 2600);
-              }
+            musicPlaying = true;
+            scheduleNextNote(playbackSessionId);
+            if (!opts.silentToast) {
+              showToast('Đang phát: ' + PLAYLIST[currentTrackIdx].title + ' (' + (currentTrackIdx + 1) + '/' + PLAYLIST.length + ')', 2600);
             }
           }
         } else {
@@ -1681,9 +1817,11 @@
           musicPlaying = false;
           playbackSessionId += 1;
           stopScheduledNotes();
-          if (customAudioUrl) {
+          clearAudioFade();
+          try {
             customAudioEl.pause();
-          } else if (audioCtx && masterGain) {
+          } catch (err) {}
+          if (audioCtx && masterGain) {
             const now = audioCtx.currentTime;
             masterGain.gain.cancelScheduledValues(now);
             masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
@@ -1697,11 +1835,19 @@
         if (customAudioUrl) return;
         currentTrackIdx = (currentTrackIdx + 1) % PLAYLIST.length;
         noteIndex = 0;
+        activeAudioKey = '';
+        userPausedMusic = false;
         playbackSessionId += 1;
         stopScheduledNotes();
-        if (!musicPlaying) {
-          toggleMusic(true, { silentToast: true });
-        } else {
+        clearAudioFade();
+        musicPlaying = true;
+        if (!useSynthFallback) {
+          startBuiltInMp3(playbackSessionId, { silentToast: true });
+        } else if (ensureAudio()) {
+          const now = audioCtx.currentTime;
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+          masterGain.gain.linearRampToValueAtTime(0.30, now + 0.25);
           scheduleNextNote(playbackSessionId);
         }
         updateMusicButtons();
@@ -1713,9 +1859,12 @@
           URL.revokeObjectURL(customAudioUrl);
         }
         stopScheduledNotes();
+        clearAudioFade();
         playbackSessionId += 1;
         customAudioUrl = URL.createObjectURL(file);
         customAudioName = file.name.replace(/\.[^.]+$/, '') || file.name;
+        activeAudioKey = customAudioUrl;
+        customAudioEl.loop = true;
         customAudioEl.src = customAudioUrl;
         customAudioEl.currentTime = 0;
         musicPlaying = false;
@@ -1724,14 +1873,18 @@
       }
 
       function clearCustomAudio() {
+        clearAudioFade();
         if (customAudioUrl) {
-          customAudioEl.pause();
-          customAudioEl.removeAttribute('src');
-          customAudioEl.load();
           URL.revokeObjectURL(customAudioUrl);
         }
+        customAudioEl.pause();
+        customAudioEl.loop = false;
+        customAudioEl.removeAttribute('src');
+        customAudioEl.load();
         customAudioUrl = '';
         customAudioName = '';
+        activeAudioKey = '';
+        useSynthFallback = false;
         musicPlaying = false;
         playbackSessionId += 1;
         stopScheduledNotes();
@@ -2859,7 +3012,7 @@
 
       btnAudioReset.addEventListener('click', () => {
         clearCustomAudio();
-        showToast('Đã quay về hộp nhạc 4 bài Giáng sinh mặc định.', 2600);
+        showToast('Đã quay về 4 bản nhạc Giáng sinh mặc định.', 2600);
       });
 
       inputAudio.addEventListener('change', () => {
@@ -3067,6 +3220,8 @@
         if (clonedCardMusicLabel) clonedCardMusicLabel.textContent = 'Nghe nhạc';
         const clonedCustomAudio = clone.querySelector('#custom-audio');
         if (clonedCustomAudio) clonedCustomAudio.removeAttribute('src');
+        const clonedAudioStatus = clone.querySelector('#editor-audio-status');
+        if (clonedAudioStatus) clonedAudioStatus.textContent = '4 bản nhạc Giáng sinh thu âm thật (MP3)';
         clone.querySelectorAll('input, textarea').forEach((el) => el.removeAttribute('value'));
 
         const htmlString = '<!DOCTYPE html>\n' + clone.outerHTML;
