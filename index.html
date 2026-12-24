@@ -626,59 +626,721 @@
       border-radius: 8px;
     }
 
-    /* Photo Lightbox */
+    .btn-danger-ghost {
+      color: #f0a4aa;
+      border-color: rgba(184, 58, 68, 0.35);
+    }
+
+    .btn-danger-ghost:hover {
+      background: rgba(184, 58, 68, 0.16);
+      color: #ffd5d8;
+    }
+
+    /* Polaroid photo counter, date & hint inside #card-modal */
+    .letter-photo-frame {
+      position: relative;
+    }
+
+    .letter-photo-count {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(14, 21, 27, 0.72);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      backdrop-filter: blur(4px);
+    }
+
+    .letter-photo-count[hidden],
+    .letter-photo-date[hidden] {
+      display: none;
+    }
+
+    .letter-photo-date {
+      display: block;
+      margin-top: 2px;
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      color: #8a8072;
+      letter-spacing: 0.03em;
+    }
+
+    .letter-photo-hint {
+      display: block;
+      margin-top: 4px;
+      font-family: var(--font-sans);
+      font-size: 0.67rem;
+      color: #9b9080;
+    }
+
+    /* Postscript envelopes inside #card-modal */
+    .letter-notes {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--paper-line);
+    }
+
+    .letter-notes[hidden] {
+      display: none;
+    }
+
+    .notes-heading {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #8a7f6f;
+      margin-bottom: 10px;
+    }
+
+    .notes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .note-envelope {
+      border: 1px solid #d8ccb8;
+      border-radius: 9px;
+      background: #efe6d6;
+      overflow: hidden;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .note-envelope.is-open {
+      background: #faf5eb;
+      border-color: #c8b391;
+    }
+
+    .note-envelope.is-locked {
+      background: #ece4d6;
+      border-style: dashed;
+    }
+
+    .note-trigger {
+      appearance: none;
+      width: 100%;
+      border: 0;
+      background: transparent;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      transition: background 0.16s ease;
+    }
+
+    .note-trigger:hover {
+      background: rgba(148, 41, 49, 0.05);
+    }
+
+    .note-seal-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--crimson);
+      color: var(--ivory);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .note-envelope.is-locked .note-seal-dot {
+      background: #9f8a6a;
+    }
+
+    .note-seal-dot .icon-svg {
+      width: 11px;
+      height: 11px;
+    }
+
+    .note-label {
+      flex: 1;
+      min-width: 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .note-status {
+      flex-shrink: 0;
+      font-size: 0.69rem;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e4d7c1;
+      color: #6b533b;
+      white-space: nowrap;
+    }
+
+    .note-envelope.is-open .note-status {
+      background: #e9d3d5;
+      color: #7a2229;
+    }
+
+    .note-body {
+      padding: 0 14px 12px 43px;
+      font-family: var(--font-serif);
+      font-size: 0.94rem;
+      line-height: 1.68;
+      color: var(--ink);
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .note-body[hidden] {
+      display: none;
+    }
+
+    /* Coupon Modal (#coupon-modal) */
+    .coupon-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding-right: 28px;
+    }
+
+    .coupon-code-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #ebe1cf;
+      color: #7a2229;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .coupon-progress-pill {
+      font-size: 0.73rem;
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+
+    .coupon-title {
+      font-family: var(--font-serif);
+      font-size: 1.48rem;
+      font-weight: 600;
+      line-height: 1.28;
+      color: var(--ink);
+      margin-bottom: 10px;
+      word-break: break-word;
+    }
+
+    .coupon-detail {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      line-height: 1.72;
+      color: var(--ink);
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .coupon-stamp-row {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .coupon-status-badge {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px dashed #c8b698;
+      background: #f1e9da;
+      color: #6b5e4c;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .coupon-status-badge.redeemed {
+      border-style: solid;
+      border-color: rgba(148, 41, 49, 0.5);
+      background: rgba(148, 41, 49, 0.1);
+      color: var(--crimson);
+    }
+
+    .coupon-hint {
+      font-size: 0.73rem;
+      color: var(--ink-soft);
+      font-style: italic;
+    }
+
+    /* Collapsible sections & upgraded lists inside #editor-modal */
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .label-row label {
+      margin-bottom: 0;
+    }
+
+    .char-count {
+      font-size: 0.71rem;
+      color: #8b98a1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .editor-section {
+      margin-bottom: 14px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      background: #0d151d;
+      overflow: hidden;
+    }
+
+    .editor-section > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 10px 12px;
+      font-size: 0.81rem;
+      font-weight: 500;
+      color: var(--ivory);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: background 0.16s ease;
+    }
+
+    .editor-section > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .editor-section > summary:hover {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .editor-section > summary::after {
+      content: '▾';
+      font-size: 0.76rem;
+      color: var(--brass);
+      transition: transform 0.18s ease;
+    }
+
+    .editor-section[open] > summary::after {
+      transform: rotate(180deg);
+    }
+
+    .editor-section-body {
+      padding: 4px 12px 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .editor-subnote {
+      font-size: 0.73rem;
+      color: #96a3ad;
+      line-height: 1.45;
+      margin: 8px 0 10px;
+    }
+
+    .editor-size-badge {
+      font-size: 0.71rem;
+      color: var(--ivory-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .editor-size-badge.warn {
+      color: #f3b56c;
+    }
+
+    .editor-album-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: #0a1016;
+    }
+
+    .editor-album-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .editor-album-empty {
+      font-size: 0.78rem;
+      color: #8b98a1;
+      text-align: center;
+      padding: 8px 4px;
+    }
+
+    .editor-subcard {
+      padding: 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(246, 241, 231, 0.1);
+      background: #101922;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+
+    .editor-subcard:last-child {
+      margin-bottom: 0;
+    }
+
+    .editor-subcard-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .editor-subcard-title {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--brass);
+    }
+
+    .editor-album-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .editor-album-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-left: auto;
+    }
+
+    .editor-mini-field label {
+      font-size: 0.7rem;
+      color: #96a3ad;
+      margin-bottom: 3px;
+    }
+
+    .editor-mini-field input,
+    .editor-mini-field textarea {
+      font-size: 0.8rem;
+      padding: 6px 9px;
+      min-height: 0;
+    }
+
+    .editor-mini-field textarea {
+      min-height: 56px;
+    }
+
+    .editor-check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--ivory-muted);
+      margin: 4px 0 10px;
+      cursor: pointer;
+    }
+
+    .editor-check-row input[type="checkbox"] {
+      width: auto;
+      accent-color: var(--brass);
+    }
+
+    .export-checklist {
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid rgba(214, 178, 110, 0.28);
+      background: rgba(214, 178, 110, 0.06);
+      font-size: 0.74rem;
+      line-height: 1.5;
+      color: #ddd5c4;
+      margin-bottom: 4px;
+    }
+
+    .export-checklist-title {
+      font-weight: 600;
+      color: var(--brass);
+      margin-bottom: 4px;
+    }
+
+    .export-checklist ul {
+      margin: 0;
+      padding-left: 16px;
+    }
+
+    .export-checklist li {
+      margin-bottom: 2px;
+    }
+
+    .export-checklist li.warn {
+      color: #f6c786;
+    }
+
+    .editor-secondary-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .editor-secondary-row .btn {
+      padding: 8px 8px;
+      font-size: 0.75rem;
+    }
+
+    /* Floating Preview Return Pill */
+    .preview-return-bar {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      right: max(14px, env(safe-area-inset-right));
+      z-index: 38;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px 6px 12px;
+      border-radius: 999px;
+      background: rgba(12, 20, 27, 0.9);
+      border: 1px solid rgba(214, 178, 110, 0.55);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      font-size: 0.74rem;
+      color: var(--ivory);
+    }
+
+    .preview-return-bar[hidden] {
+      display: none;
+    }
+
+    .preview-return-btn {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      background: var(--brass);
+      color: #161816;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+
+    .preview-return-btn:hover {
+      background: #e3c284;
+    }
+
+    /* Photo Lightbox with 3D Polaroid Flip & Album Controls */
     .photo-lightbox {
       z-index: 40;
-      background: rgba(5, 9, 13, 0.86);
+      background: rgba(5, 9, 13, 0.88);
+      flex-direction: column;
+      gap: 14px;
     }
 
-    .lightbox-frame {
+    .lightbox-shell {
       position: relative;
-      background: #fffdf8;
-      border: 1px solid #dfd4c0;
-      border-radius: 8px;
-      padding: 12px 12px 16px;
-      width: min(92vw, 640px);
-      max-height: 90vh;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
-      transform: translateY(10px) scale(0.985);
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      width: min(92vw, 620px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
     }
 
-    .photo-lightbox.open .lightbox-frame {
-      transform: translateY(0) scale(1);
-    }
-
-    .lightbox-close {
-      top: 18px;
-      right: 18px;
-      background: rgba(15, 22, 28, 0.62);
+    .lightbox-close-outer {
+      position: fixed;
+      top: max(16px, env(safe-area-inset-top));
+      right: max(16px, env(safe-area-inset-right));
+      z-index: 45;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(15, 22, 28, 0.72);
       border-color: rgba(255, 255, 255, 0.28);
       color: var(--ivory);
       backdrop-filter: blur(6px);
     }
 
-    .lightbox-close:hover {
-      background: rgba(15, 22, 28, 0.84);
+    .lightbox-close-outer:hover {
+      background: rgba(15, 22, 28, 0.92);
       color: #fff;
+    }
+
+    .lightbox-stage {
+      width: 100%;
+      perspective: 1400px;
+    }
+
+    .lightbox-flipper {
+      position: relative;
+      width: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .lightbox-flipper.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .lightbox-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: #fffdf8;
+      border: 1px solid #dfd4c0;
+      border-radius: 8px;
+      padding: 12px 12px 16px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+    }
+
+    .lightbox-front {
+      transform: rotateY(0deg);
+      cursor: pointer;
+    }
+
+    .lightbox-back {
+      position: absolute;
+      inset: 0;
+      transform: rotateY(180deg);
+      background: var(--ivory);
+      color: var(--ink);
+      display: flex;
+      padding: 12px;
+      overflow-y: auto;
+      cursor: pointer;
+    }
+
+    .lightbox-back-inner {
+      flex: 1;
+      border: 1px solid var(--paper-line);
+      border-radius: 6px;
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .lightbox-back-date {
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #7a2229;
+    }
+
+    .lightbox-back-date[hidden] {
+      display: none;
+    }
+
+    .lightbox-back-note {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(0.98rem, 2.4vw, 1.16rem);
+      line-height: 1.8;
+      color: var(--ink);
+      max-width: 44ch;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .lightbox-back-sign {
+      margin-top: 6px;
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      color: var(--ink-soft);
     }
 
     .lightbox-img {
       display: block;
       width: 100%;
-      max-height: calc(90vh - 76px);
+      max-height: calc(82vh - 110px);
       object-fit: contain;
       border-radius: 4px;
       background: #ebe3d5;
     }
 
     .lightbox-caption {
-      margin-top: 12px;
+      margin-top: 10px;
       text-align: center;
       font-family: var(--font-serif);
       font-style: italic;
       font-size: 0.96rem;
       color: var(--ink-soft);
+    }
+
+    .lightbox-front-date {
+      margin-top: 2px;
+      text-align: center;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      color: #8a8072;
+    }
+
+    .lightbox-front-date[hidden] {
+      display: none;
+    }
+
+    .lightbox-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .lightbox-tool-btn {
+      appearance: none;
+      border: 1px solid rgba(246, 241, 231, 0.24);
+      background: rgba(12, 20, 27, 0.84);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      backdrop-filter: blur(8px);
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .lightbox-tool-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(214, 178, 110, 0.55);
+    }
+
+    .lightbox-tool-btn[hidden],
+    .lightbox-counter[hidden] {
+      display: none;
+    }
+
+    .lightbox-counter {
+      font-size: 0.76rem;
+      color: var(--ivory-muted);
+      min-width: 40px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
     }
 
     /* Floating Christmas Music Dock */
@@ -983,7 +1645,8 @@
 
     @media (max-width: 540px) {
       .form-grid,
-      .theme-pills {
+      .theme-pills,
+      .editor-secondary-row {
         grid-template-columns: 1fr;
       }
       .stationery-inner {
@@ -992,11 +1655,20 @@
       .letter-photo-frame {
         max-width: min(100%, 248px);
       }
+      .note-body {
+        padding-left: 14px;
+      }
       .modal-editor {
         padding: 18px 16px;
       }
-      .editor-photo-row {
+      .editor-photo-row,
+      .editor-album-head {
         flex-wrap: wrap;
+      }
+      .preview-return-bar {
+        top: max(10px, env(safe-area-inset-top));
+        right: max(10px, env(safe-area-inset-right));
+        font-size: 0.7rem;
       }
     }
 
@@ -1011,13 +1683,38 @@
       .modal-backdrop,
       .modal-card,
       .lightbox-frame,
+      .lightbox-flipper,
       .hint-pill,
       .toast,
       .letter-photo-frame,
       .btn,
       .theme-dot-btn,
-      .theme-dot-swatch {
+      .theme-dot-swatch,
+      .note-envelope,
+      .editor-section > summary::after {
         transition-duration: 0.01ms !important;
+      }
+      .lightbox-flipper {
+        transform: none !important;
+        transform-style: flat;
+      }
+      .lightbox-back {
+        transform: none;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.18s ease;
+      }
+      .lightbox-front {
+        transform: none;
+        transition: opacity 0.18s ease;
+      }
+      .lightbox-flipper.is-flipped .lightbox-front {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .lightbox-flipper.is-flipped .lightbox-back {
+        opacity: 1;
+        pointer-events: auto;
       }
     }
   </style>
@@ -1071,6 +1768,11 @@
   </div>
   <audio id="custom-audio" preload="none" playsinline></audio>
 
+  <div id="preview-return-bar" class="preview-return-bar" hidden>
+    <span>Đang xem thử như Chi</span>
+    <button id="btn-preview-return" class="preview-return-btn" type="button">Quay lại chỉnh sửa</button>
+  </div>
+
   <!-- Cotton Stationery Love Letter Modal -->
   <div id="card-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="letter-to-title">
     <div class="modal-card modal-stationery">
@@ -1093,9 +1795,12 @@
         </div>
         <div class="letter-divider"></div>
         <figure id="card-photo-wrap" class="letter-photo-wrap">
-          <button id="card-photo-btn" class="letter-photo-frame" type="button" aria-label="Phóng to ảnh kỷ niệm">
+          <button id="card-photo-btn" class="letter-photo-frame" type="button" aria-label="Phóng to ảnh kỷ niệm và lật mặt sau">
+            <span id="card-photo-count" class="letter-photo-count" hidden>1/1</span>
             <img id="card-photo-img" class="letter-photo-img" src="./assets/letter-photo.jpg" alt="Ảnh kỷ niệm của Giang và Chi" loading="eager" decoding="async" />
             <span id="card-photo-caption" class="letter-photo-caption">Giang &amp; Chi</span>
+            <span id="card-photo-date" class="letter-photo-date" hidden></span>
+            <span class="letter-photo-hint">Chạm để phóng to &amp; lật mặt sau</span>
           </button>
         </figure>
         <p id="card-msg" class="letter-body"></p>
@@ -1103,6 +1808,11 @@
           Thương <span id="card-to-sign">Chi</span> nhiều,
           <strong id="card-from">Giang</strong>
         </div>
+
+        <section id="card-notes-wrap" class="letter-notes" hidden aria-label="Những mẩu giấy tái bút">
+          <h3 class="notes-heading">Tái bút — những mẩu giấy riêng</h3>
+          <div id="card-notes-list" class="notes-list"></div>
+        </section>
 
         <div class="modal-actions">
           <button id="card-play-music" class="btn btn-paper-secondary" type="button">
@@ -1124,6 +1834,37 @@
     </div>
   </div>
 
+  <!-- Gift Coupon Keepsake Modal -->
+  <div id="coupon-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="coupon-modal-title">
+    <div class="modal-card modal-stationery">
+      <div class="stationery-inner">
+        <button class="modal-close" type="button" data-close="coupon-modal" aria-label="Đóng">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+
+        <div class="coupon-meta-row">
+          <span id="coupon-code-pill" class="coupon-code-pill">Phiếu quà #1 / 4</span>
+          <span id="coupon-progress-pill" class="coupon-progress-pill">Đã mở 1/4</span>
+        </div>
+        <h2 id="coupon-modal-title" class="coupon-title"></h2>
+        <div class="letter-divider"></div>
+        <p id="coupon-modal-detail" class="coupon-detail"></p>
+
+        <div class="coupon-stamp-row">
+          <span id="coupon-status-badge" class="coupon-status-badge">Chưa dùng</span>
+          <span class="coupon-hint">Lưu riêng trên máy của <span id="coupon-owner-name">Chi</span></span>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-coupon-toggle" class="btn btn-paper-secondary" type="button">Cất vào ví</button>
+          <button id="btn-coupon-redeem" class="btn btn-crimson" type="button">Dùng phiếu này</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Discreet Sender Editor Modal -->
   <div id="editor-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editor-title">
     <div class="modal-card modal-editor">
@@ -1133,7 +1874,7 @@
         </svg>
       </button>
       <h2 id="editor-title" class="modal-heading">Chỉnh sửa riêng tư</h2>
-      <p class="modal-sub">Màn hình này ẩn khi mở bình thường. Bạn có thể cập nhật tên, ngày kỷ niệm và lời nhắn rồi tải bản riêng để gửi cho Chi.</p>
+      <p class="modal-sub">Màn hình này ẩn khi mở bình thường. Bạn có thể cập nhật tên, album kỷ niệm, phiếu quà và lời nhắn rồi tải bản riêng gửi cho Chi.</p>
 
       <div class="form-grid">
         <div class="field">
@@ -1152,8 +1893,19 @@
       </div>
 
       <div class="field">
-        <label for="input-msg">Lời nhắn Giáng sinh</label>
-        <textarea id="input-msg" maxlength="450" placeholder="Viết lời nhắn gửi Chi..."></textarea>
+        <div class="label-row">
+          <label for="input-msg">Lời nhắn Giáng sinh</label>
+          <span id="msg-char-count" class="char-count">0/800</span>
+        </div>
+        <textarea id="input-msg" maxlength="800" placeholder="Viết lời nhắn gửi Chi..."></textarea>
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <label for="input-keepsake-excerpt">Câu trích cho ảnh kỷ niệm PNG (tùy chọn)</label>
+          <span id="excerpt-char-count" class="char-count">0/240</span>
+        </div>
+        <textarea id="input-keepsake-excerpt" maxlength="240" style="min-height: 62px;" placeholder="Để trống sẽ tự chọn đoạn mở đầu gọn gàng, không cắt giữa từ."></textarea>
       </div>
 
       <div class="field">
@@ -1175,20 +1927,52 @@
       </div>
 
       <div class="field">
-        <label>Ảnh kỷ niệm trong lá thư</label>
-        <div class="editor-photo-row">
-          <img id="editor-photo-thumb" class="editor-photo-thumb" src="./assets/letter-photo.jpg" alt="Xem trước ảnh kỷ niệm" />
-          <div class="editor-photo-info">
-            <p id="editor-photo-status" class="editor-photo-status">Đang dùng ảnh mặc định</p>
-            <div class="editor-photo-btns">
-              <button id="btn-photo-choose" class="btn btn-compact" type="button">Chọn ảnh khác</button>
-              <button id="btn-photo-reset" class="btn btn-compact" type="button">Ảnh mặc định</button>
-              <button id="btn-photo-clear" class="btn btn-compact" type="button">Ẩn ảnh</button>
-            </div>
+        <div class="label-row">
+          <label>Album ảnh kỷ niệm (mặt sau lật đọc)</label>
+          <span id="editor-album-size" class="editor-size-badge">Ảnh mặc định</span>
+        </div>
+        <div class="editor-album-wrap">
+          <p id="editor-photo-status" class="editor-photo-status" style="margin-bottom:0;">Đang dùng ảnh mặc định</p>
+          <div id="editor-album-list" class="editor-album-list"></div>
+          <div class="editor-photo-btns">
+            <button id="btn-photo-choose" class="btn btn-compact" type="button">Thêm ảnh</button>
+            <button id="btn-photo-reset" class="btn btn-compact" type="button">Ảnh mặc định</button>
+            <button id="btn-photo-clear" class="btn btn-compact" type="button">Ẩn hết ảnh</button>
           </div>
-          <input id="input-photo" type="file" accept="image/*" hidden />
+          <input id="input-photo" type="file" accept="image/*" multiple hidden />
         </div>
       </div>
+
+      <details id="details-coupons" class="editor-section">
+        <summary>4 phiếu quà nhỏ &amp; lời nhắn ẩn</summary>
+        <div class="editor-section-body">
+          <p class="editor-subnote">Chạm 4 hộp quà phụ quanh gốc cây sẽ mở phiếu quà. Chạm tán thông hiện lời thì thầm; chạm ngôi sao hiện điều ước.</p>
+          <div id="editor-coupons-list"></div>
+          <div class="editor-subcard" style="margin-top: 10px;">
+            <div class="editor-subcard-head">
+              <span class="editor-subcard-title">5 lời thì thầm trên tán thông</span>
+            </div>
+            <div id="editor-whispers-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+          </div>
+          <div class="editor-mini-field" style="margin-top: 8px;">
+            <label for="input-star-wish">Câu ước khi chạm ngôi sao đỉnh cây</label>
+            <input id="input-star-wish" type="text" maxlength="180" />
+          </div>
+        </div>
+      </details>
+
+      <details id="details-notes" class="editor-section">
+        <summary>Lời nhắn kín / Tái bút (Mở khi...)</summary>
+        <div class="editor-section-body">
+          <p class="editor-subnote">Lưu ý: khóa theo ngày phía trình duyệt chỉ mang tính nghi thức cảm xúc (chống mở sớm vô tình), không phải mã hóa bảo mật.</p>
+          <label class="editor-check-row">
+            <input id="toggle-preview-locked" type="checkbox" />
+            <span>Xem trước cả mẩu giấy đang khóa ngày trong lá thư</span>
+          </label>
+          <div id="editor-notes-list"></div>
+          <button id="btn-note-add" class="btn btn-compact" type="button" style="margin-top:8px;">+ Thêm mẩu tái bút</button>
+        </div>
+      </details>
 
       <div class="field">
         <label>Nhạc nền Giáng sinh</label>
@@ -1206,6 +1990,10 @@
       </div>
 
       <div class="editor-actions">
+        <div id="export-checklist" class="export-checklist" aria-live="polite">
+          <div class="export-checklist-title">Kiểm tra trước khi gửi Chi</div>
+          <ul id="export-checklist-items"></ul>
+        </div>
         <button id="btn-download-html" class="btn btn-crimson" type="button">
           <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
@@ -1219,6 +2007,12 @@
           </svg>
           <span>Sao chép link riêng tư</span>
         </button>
+        <div class="editor-secondary-row">
+          <button id="btn-preview-chi" class="btn" type="button">Xem thử như Chi</button>
+          <button id="btn-export-json" class="btn" type="button">Xuất nháp .json</button>
+          <button id="btn-import-json" class="btn" type="button">Nhập nháp .json</button>
+        </div>
+        <input id="input-import-json" type="file" accept=".json,application/json" hidden />
         <p class="editor-note">
           Mở lại bảng này bằng cách nhấp đúp vào tiêu đề hoặc nhấn Ctrl + Shift + E.
         </p>
@@ -1226,16 +2020,41 @@
     </div>
   </div>
 
-  <!-- Photo Lightbox Modal -->
-  <div id="photo-lightbox" class="modal-backdrop photo-lightbox" role="dialog" aria-modal="true" aria-label="Ảnh kỷ niệm phóng to">
-    <div class="lightbox-frame">
-      <button class="modal-close lightbox-close" type="button" data-close="photo-lightbox" aria-label="Đóng ảnh">
-        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-          <path d="M18 6 6 18M6 6l12 12" />
-        </svg>
-      </button>
-      <img id="lightbox-img" class="lightbox-img" src="./assets/letter-photo.jpg" alt="Ảnh kỷ niệm của Giang và Chi" />
-      <p id="lightbox-caption" class="lightbox-caption">Giang &amp; Chi</p>
+  <!-- Photo Lightbox Modal (Album + 3D Polaroid Flip) -->
+  <div id="photo-lightbox" class="modal-backdrop photo-lightbox" role="dialog" aria-modal="true" aria-label="Album ảnh kỷ niệm phóng to">
+    <button class="modal-close lightbox-close-outer" type="button" data-close="photo-lightbox" aria-label="Đóng ảnh">
+      <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <path d="M18 6 6 18M6 6l12 12" />
+      </svg>
+    </button>
+    <div class="lightbox-shell">
+      <div id="lightbox-stage" class="lightbox-stage">
+        <div id="lightbox-flipper" class="lightbox-flipper">
+          <div id="lightbox-front" class="lightbox-face lightbox-front" title="Chạm để lật mặt sau">
+            <img id="lightbox-img" class="lightbox-img" src="./assets/letter-photo.jpg" alt="Ảnh kỷ niệm của Giang và Chi" />
+            <p id="lightbox-caption" class="lightbox-caption">Giang &amp; Chi</p>
+            <p id="lightbox-front-date" class="lightbox-front-date" hidden></p>
+          </div>
+          <div id="lightbox-back" class="lightbox-face lightbox-back" title="Chạm để xem lại mặt trước">
+            <div class="lightbox-back-inner">
+              <div class="wax-seal" style="margin:0 0 4px;" aria-hidden="true">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 20.5s-7-4.35-9.2-8.2C1.2 9.5 2.7 6 6.2 5.4c2-.35 3.95.6 5.8 2.4 1.85-1.8 3.8-2.75 5.8-2.4 3.5.6 5 4.1 3.4 6.9-2.2 3.85-9.2 8.2-9.2 8.2z" />
+                </svg>
+              </div>
+              <p id="lightbox-back-date" class="lightbox-back-date" hidden></p>
+              <p id="lightbox-back-note" class="lightbox-back-note"></p>
+              <p id="lightbox-back-sign" class="lightbox-back-sign"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="lightbox-toolbar">
+        <button id="btn-lightbox-prev" class="lightbox-tool-btn" type="button" aria-label="Ảnh trước" hidden>‹ Trước</button>
+        <span id="lightbox-counter" class="lightbox-counter" hidden>1 / 1</span>
+        <button id="btn-lightbox-flip" class="lightbox-tool-btn" type="button">Lật mặt sau</button>
+        <button id="btn-lightbox-next" class="lightbox-tool-btn" type="button" aria-label="Ảnh tiếp theo" hidden>Sau ›</button>
+      </div>
     </div>
   </div>
 
@@ -1330,7 +2149,12 @@
         }
       };
 
-      const LOVE_WHISPERS = [
+      const DEFAULT_PHOTO = './assets/letter-photo.jpg';
+      const DEFAULT_MSG = 'Chi à,\n\nGiáng sinh năm nay Giang không chuẩn bị gì cầu kỳ, chỉ làm góc nhỏ có cây thông, bản nhạc êm và vài dòng nhắn gửi riêng cho Chi.\n\nCảm ơn Chi vì suốt thời gian qua đã luôn dịu dàng, lắng nghe và làm những ngày bình thường của Giang trở nên đáng nhớ hơn rất nhiều. Chúc Chi một mùa đông thật ấm, luôn khỏe mạnh và bình an — mong là thật nhiều mùa Giáng sinh nữa, mình vẫn ở cạnh nhau nhé.';
+      const DEFAULT_PHOTO_BACKNOTE = 'Có những tấm ảnh không cần chụp cầu kỳ, chỉ cần nhìn lại là nhớ hôm ấy vui và bình yên đến mức nào. Cảm ơn Chi vì đã có mặt trong khung hình này — và trong cả những ngày bình thường của Giang.';
+      const DEFAULT_STAR_WISH = 'Ước rằng mọi mùa Giáng sinh sau này, mình vẫn ở cạnh nhau.';
+
+      const DEFAULT_WHISPERS = [
         'Giáng sinh này chỉ cần có Chi ở bên là đủ ấm rồi.',
         'Mùa đông năm nay bỗng dịu dàng hơn hẳn vì có Chi.',
         'Cảm ơn Chi vì đã luôn kiên nhẫn và lắng nghe Giang.',
@@ -1338,11 +2162,44 @@
         'Mong thật nhiều mùa Noel nữa, mình vẫn đi cùng nhau.'
       ];
 
-      const LOVE_COUPONS = [
-        'Quà nhỏ #1: Một cái ôm thật lâu bất cứ khi nào Chi thấy mệt.',
-        'Quà nhỏ #2: Một buổi tối đi dạo Giáng sinh, ăn món Chi thích nhất.',
-        'Quà nhỏ #3: Một điều ước nhỏ bất kỳ — Giang sẽ thực hiện cho Chi.',
-        'Quà nhỏ #4: Mọi ngày cuối tuần rảnh rỗi của Giang đều ưu tiên Chi.'
+      const DEFAULT_COUPONS = [
+        {
+          title: 'Một cái ôm thật lâu',
+          detail: 'Dùng bất cứ lúc nào Chi thấy mệt, lạnh hoặc chẳng vì lý do gì cả. Không tính giờ, không hỏi nhiều — chỉ ôm thôi.'
+        },
+        {
+          title: 'Một buổi tối đi dạo Giáng sinh',
+          detail: 'Chi chọn đường đi và món Chi thích nhất. Giang lo phần đi cùng, chụp ảnh (kiên nhẫn chụp lại cho tới khi Chi ưng) và giữ ấm tay cho Chi.'
+        },
+        {
+          title: 'Một điều ước nhỏ tùy Chi chọn',
+          detail: 'Một món đồ Chi đang để ý, một chỗ Chi muốn ghé, hay một việc Giang còn nợ — cứ gửi phiếu này cho Giang là được.'
+        },
+        {
+          title: 'Cuối tuần này ưu tiên Chi',
+          detail: 'Mọi lịch rảnh cuối tuần của Giang dành cho Chi trước: đi ăn, xem phim Chi chọn, hoặc đơn giản là ngồi cạnh nhau không làm gì cả.'
+        }
+      ];
+
+      const DEFAULT_NOTES = [
+        {
+          id: 'tired',
+          label: 'Mở khi Chi thấy mệt hoặc tủi thân',
+          unlockDate: '',
+          text: 'Nếu hôm nay có điều gì làm Chi mệt quá thì đừng cố tỏ ra ổn nhé. Chi cứ thở chậm lại, uống chút nước ấm, rồi nhắn cho Giang một tiếng thôi — Giang không hứa giải quyết hết mọi chuyện ngay, nhưng Giang luôn ở đây nghe Chi kể.'
+        },
+        {
+          id: 'argument',
+          label: 'Mở khi hai đứa lỡ giận nhau',
+          unlockDate: '',
+          text: 'Nếu lúc này hai đứa đang im lặng với nhau thì cho Giang xin lỗi trước một chút nhé. Giang có thể đôi khi vụng về hoặc nói chưa khéo, nhưng chưa bao giờ muốn làm Chi buồn cả. Đọc xong dòng này, mình bớt giận một xíu rồi nói chuyện lại nha.'
+        },
+        {
+          id: 'next-christmas',
+          label: 'Hẹn Noel 2027',
+          unlockDate: '2027-12-24',
+          text: 'Chào Chi của một năm sau. Không biết mùa đông 2027 này trời có lạnh hơn không, hai đứa đã đi thêm được những nơi nào — chỉ mong là dù bận rộn tới đâu, Chi vẫn khỏe mạnh, vẫn cười nhiều, và khi mở lại góc nhỏ này mình vẫn đang ngồi cạnh nhau nhé.'
+        }
       ];
 
       function normalizeTheme(name) {
@@ -1352,43 +2209,222 @@
         return 'classic';
       }
 
+      function isValidDateStr(str) {
+        if (typeof str !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(str)) return false;
+        const parts = str.split('-').map(Number);
+        const y = parts[0];
+        const m = parts[1];
+        const day = parts[2];
+        const d = new Date(y, m - 1, day);
+        return !Number.isNaN(d.getTime()) && d.getFullYear() === y && d.getMonth() === m - 1 && d.getDate() === day;
+      }
+
+      function getTodayLocalStr() {
+        const now = new Date();
+        const y = String(now.getFullYear());
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + d;
+      }
+
+      function getDaysUntilLocalDate(dateStr) {
+        if (!isValidDateStr(dateStr)) return 0;
+        const parts = dateStr.split('-').map(Number);
+        const targetMidnight = new Date(parts[0], parts[1] - 1, parts[2]);
+        const now = new Date();
+        const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        return Math.round((targetMidnight.getTime() - todayMidnight.getTime()) / 86400000);
+      }
+
+      function formatDateVN(dateStr) {
+        if (!isValidDateStr(dateStr)) return '';
+        const parts = dateStr.split('-');
+        return parts[2] + '/' + parts[1] + '/' + parts[0];
+      }
+
       function computeDaysTogether(sinceStr) {
-        if (!sinceStr || !/^\d{4}-\d{2}-\d{2}$/.test(sinceStr)) return null;
-        const parsed = new Date(sinceStr + 'T00:00:00');
-        if (Number.isNaN(parsed.getTime())) return null;
-        const diff = Math.floor((Date.now() - parsed.getTime()) / 86400000) + 1;
+        if (!isValidDateStr(sinceStr)) return null;
+        const diff = -getDaysUntilLocalDate(sinceStr) + 1;
         return diff >= 1 ? diff : 1;
       }
 
-      const DEFAULT_PHOTO = './assets/letter-photo.jpg';
+      function sanitizePhotoSrc(raw) {
+        if (typeof raw !== 'string') return '';
+        const trimmed = raw.trim();
+        if (!trimmed) return '';
+        if (/^data:image\/(jpeg|jpg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(trimmed)) {
+          return trimmed;
+        }
+        if (/^https?:\/\//i.test(trimmed)) {
+          return trimmed;
+        }
+        if (trimmed.startsWith('./') && !/(^|\/)\.\.(\/|$)/.test(trimmed) && !/[\s"'<>]/.test(trimmed)) {
+          return trimmed;
+        }
+        return '';
+      }
+
+      function cloneDefaultPhotos() {
+        return [{
+          src: DEFAULT_PHOTO,
+          caption: '',
+          date: '',
+          backNote: DEFAULT_PHOTO_BACKNOTE
+        }];
+      }
+
+      function cloneDefaultCoupons() {
+        return DEFAULT_COUPONS.map((c) => ({ title: c.title, detail: c.detail }));
+      }
+
+      function cloneDefaultNotes() {
+        return DEFAULT_NOTES.map((n) => ({ id: n.id, label: n.label, unlockDate: n.unlockDate, text: n.text }));
+      }
+
+      function sanitizePhotos(rawPhotos, fallbackPhoto) {
+        if (Array.isArray(rawPhotos)) {
+          const out = [];
+          for (let i = 0; i < rawPhotos.length && i < 12; i++) {
+            const item = rawPhotos[i];
+            if (!item || typeof item !== 'object') continue;
+            const src = sanitizePhotoSrc(item.src);
+            if (!src) continue;
+            out.push({
+              src,
+              caption: typeof item.caption === 'string' ? item.caption.trim().slice(0, 80) : '',
+              date: isValidDateStr(typeof item.date === 'string' ? item.date.trim() : '') ? item.date.trim() : '',
+              backNote: typeof item.backNote === 'string' ? item.backNote.trim().slice(0, 320) : ''
+            });
+          }
+          return out;
+        }
+        if (typeof fallbackPhoto === 'string') {
+          const trimmed = fallbackPhoto.trim();
+          if (!trimmed) return [];
+          const clean = sanitizePhotoSrc(trimmed);
+          if (!clean) return cloneDefaultPhotos();
+          return [{
+            src: clean,
+            caption: '',
+            date: '',
+            backNote: DEFAULT_PHOTO_BACKNOTE
+          }];
+        }
+        return cloneDefaultPhotos();
+      }
+
+      function sanitizeCoupons(rawCoupons) {
+        const defaults = cloneDefaultCoupons();
+        if (!Array.isArray(rawCoupons)) return defaults;
+        const out = [];
+        for (let i = 0; i < 4; i++) {
+          const item = rawCoupons[i];
+          if (typeof item === 'string' && item.trim()) {
+            out.push({ title: 'Quà nhỏ #' + (i + 1), detail: item.trim().slice(0, 260) });
+          } else if (item && typeof item === 'object') {
+            const title = typeof item.title === 'string' && item.title.trim() ? item.title.trim().slice(0, 80) : defaults[i].title;
+            const detail = typeof item.detail === 'string' && item.detail.trim() ? item.detail.trim().slice(0, 260) : defaults[i].detail;
+            out.push({ title, detail });
+          } else {
+            out.push(defaults[i]);
+          }
+        }
+        return out;
+      }
+
+      function sanitizeWhispers(rawWhispers) {
+        if (!Array.isArray(rawWhispers)) return DEFAULT_WHISPERS.slice();
+        const cleaned = [];
+        for (let i = 0; i < rawWhispers.length && i < 8; i++) {
+          if (typeof rawWhispers[i] === 'string' && rawWhispers[i].trim()) {
+            cleaned.push(rawWhispers[i].trim().slice(0, 180));
+          }
+        }
+        return cleaned.length > 0 ? cleaned : DEFAULT_WHISPERS.slice();
+      }
+
+      function sanitizeNoteId(rawId, idx) {
+        const base = typeof rawId === 'string' ? rawId.trim().toLowerCase().replace(/[^a-z0-9_-]/g, '') : '';
+        return (base || ('note-' + idx)).slice(0, 32);
+      }
+
+      function sanitizeNotes(rawNotes) {
+        if (!Array.isArray(rawNotes)) return cloneDefaultNotes();
+        const usedIds = new Set();
+        const out = [];
+        for (let i = 0; i < rawNotes.length && i < 8; i++) {
+          const item = rawNotes[i];
+          if (!item || typeof item !== 'object') continue;
+          const label = typeof item.label === 'string' ? item.label.trim().slice(0, 90) : '';
+          const text = typeof item.text === 'string' ? item.text.trim().slice(0, 600) : '';
+          if (!label && !text) continue;
+          let id = sanitizeNoteId(item.id, i + 1);
+          while (usedIds.has(id)) id = id + '-' + (i + 1);
+          usedIds.add(id);
+          const rawDate = typeof item.unlockDate === 'string' ? item.unlockDate.trim() : '';
+          out.push({
+            id,
+            label: label || ('Mẩu giấy #' + (i + 1)),
+            unlockDate: isValidDateStr(rawDate) ? rawDate : '',
+            text
+          });
+        }
+        return out;
+      }
+
+      function slugPart(str) {
+        const normalized = String(str || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/đ/g, 'd')
+          .replace(/Đ/g, 'd')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '')
+          .slice(0, 24);
+        return normalized || 'x';
+      }
+
+      function safeJsonForScriptTag(obj) {
+        return JSON.stringify(obj)
+          .replace(/</g, '\\u003c')
+          .replace(/\u2028/g, '\\u2028')
+          .replace(/\u2029/g, '\\u2029');
+      }
+
+      function buildConfigPayload(rawObj) {
+        const obj = rawObj && typeof rawObj === 'object' ? rawObj : {};
+        const photos = sanitizePhotos(obj.photos, typeof obj.photo === 'string' ? obj.photo : undefined);
+        const sinceRaw = typeof obj.since === 'string' ? obj.since.trim() : '';
+        return {
+          to: typeof obj.to === 'string' && obj.to.trim() ? obj.to.trim().slice(0, 60) : 'Chi',
+          from: typeof obj.from === 'string' && obj.from.trim() ? obj.from.trim().slice(0, 60) : 'Giang',
+          since: isValidDateStr(sinceRaw) ? sinceRaw : '',
+          msg: typeof obj.msg === 'string' && obj.msg.trim() ? obj.msg.trim().slice(0, 800) : DEFAULT_MSG,
+          theme: normalizeTheme(typeof obj.theme === 'string' ? obj.theme : 'classic'),
+          photo: photos[0] ? photos[0].src : '',
+          photos,
+          notes: sanitizeNotes(obj.notes),
+          coupons: sanitizeCoupons(obj.coupons),
+          whispers: sanitizeWhispers(obj.whispers),
+          starWish: typeof obj.starWish === 'string' && obj.starWish.trim() ? obj.starWish.trim().slice(0, 180) : DEFAULT_STAR_WISH,
+          keepsakeExcerpt: typeof obj.keepsakeExcerpt === 'string' ? obj.keepsakeExcerpt.trim().slice(0, 240) : ''
+        };
+      }
 
       function loadInitialConfig() {
-        const fallback = {
-          to: 'Chi',
-          from: 'Giang',
-          since: '',
-          msg: 'Chi à,\n\nGiáng sinh năm nay Giang không chuẩn bị gì cầu kỳ, chỉ làm góc nhỏ có cây thông, bản nhạc êm và vài dòng nhắn gửi riêng cho Chi.\n\nCảm ơn Chi vì suốt thời gian qua đã luôn dịu dàng, lắng nghe và làm những ngày bình thường của Giang trở nên đáng nhớ hơn rất nhiều. Chúc Chi một mùa đông thật ấm, luôn khỏe mạnh và bình an — mong là thật nhiều mùa Giáng sinh nữa, mình vẫn ở cạnh nhau nhé.',
-          theme: 'classic',
-          photo: DEFAULT_PHOTO
-        };
+        let parsed = {};
         try {
           const el = document.getElementById('card-config');
           if (el && el.textContent.trim()) {
-            const parsed = JSON.parse(el.textContent);
-            if (parsed && typeof parsed === 'object') {
-              if (typeof parsed.to === 'string' && parsed.to.trim()) fallback.to = parsed.to.trim();
-              if (typeof parsed.from === 'string' && parsed.from.trim()) fallback.from = parsed.from.trim();
-              if (typeof parsed.since === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(parsed.since.trim())) {
-                fallback.since = parsed.since.trim();
-              }
-              if (typeof parsed.msg === 'string' && parsed.msg.trim()) fallback.msg = parsed.msg.trim();
-              if (typeof parsed.theme === 'string') fallback.theme = normalizeTheme(parsed.theme);
-              if (typeof parsed.photo === 'string') fallback.photo = parsed.photo.trim();
-            }
+            const candidate = JSON.parse(el.textContent);
+            if (candidate && typeof candidate === 'object') parsed = candidate;
           }
         } catch (err) {
           // Ignore malformed JSON and use defaults
         }
+
+        const config = buildConfigPayload(parsed);
 
         const params = new URLSearchParams(window.location.search);
         const qTo = params.get('to');
@@ -1397,14 +2433,14 @@
         const qMsg = params.get('msg');
         const qTheme = params.get('theme');
 
-        if (qTo && qTo.trim()) fallback.to = qTo.trim().slice(0, 60);
-        if (qFrom && qFrom.trim()) fallback.from = qFrom.trim().slice(0, 60);
-        if (qSince && /^\d{4}-\d{2}-\d{2}$/.test(qSince.trim())) fallback.since = qSince.trim();
-        if (qMsg && qMsg.trim()) fallback.msg = qMsg.trim().slice(0, 500);
-        if (qTheme) fallback.theme = normalizeTheme(qTheme);
+        if (qTo && qTo.trim()) config.to = qTo.trim().slice(0, 60);
+        if (qFrom && qFrom.trim()) config.from = qFrom.trim().slice(0, 60);
+        if (qSince && isValidDateStr(qSince.trim())) config.since = qSince.trim();
+        if (qMsg && qMsg.trim()) config.msg = qMsg.trim().slice(0, 800);
+        if (qTheme) config.theme = normalizeTheme(qTheme);
 
         return {
-          config: fallback,
+          config,
           openEditorOnBoot: params.get('edit') === '1'
         };
       }
@@ -1412,6 +2448,95 @@
       const booted = loadInitialConfig();
       const state = booted.config;
       const themeKeys = Object.keys(THEMES);
+
+      // Shared localStorage namespace with in-memory fallback
+      const memoryProgressMap = {};
+
+      function getStorageKey() {
+        return 'giang-sinh-chi::v1::' + slugPart(state.to || 'Chi') + '|' + slugPart(state.from || 'Giang') + '|' + (state.since || 'no-date');
+      }
+
+      function readStoredProgress() {
+        const key = getStorageKey();
+        try {
+          const raw = window.localStorage.getItem(key);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              if (!parsed.coupons || typeof parsed.coupons !== 'object') parsed.coupons = {};
+              memoryProgressMap[key] = parsed;
+              return parsed;
+            }
+          }
+        } catch (err) {
+          // Private mode or restricted WebView fallback
+        }
+        if (!memoryProgressMap[key]) {
+          memoryProgressMap[key] = { version: 1, coupons: {} };
+        }
+        return memoryProgressMap[key];
+      }
+
+      function writeStoredProgress(data) {
+        const key = getStorageKey();
+        memoryProgressMap[key] = data;
+        try {
+          window.localStorage.setItem(key, JSON.stringify(data));
+        } catch (err) {
+          // Ignore quota/security errors and keep in-memory copy
+        }
+      }
+
+      function getCouponProgress(idx) {
+        const data = readStoredProgress();
+        const entry = data.coupons && data.coupons[String(idx)];
+        return {
+          opened: Boolean(entry && entry.opened),
+          redeemed: Boolean(entry && entry.redeemed),
+          redeemedAt: entry && typeof entry.redeemedAt === 'string' && isValidDateStr(entry.redeemedAt) ? entry.redeemedAt : ''
+        };
+      }
+
+      function getCouponCounts() {
+        let opened = 0;
+        let redeemed = 0;
+        for (let i = 0; i < 4; i++) {
+          const p = getCouponProgress(i);
+          if (p.opened) opened += 1;
+          if (p.redeemed) redeemed += 1;
+        }
+        return { opened, redeemed };
+      }
+
+      function updateCouponProgress(idx, patch) {
+        const data = readStoredProgress();
+        if (!data.coupons || typeof data.coupons !== 'object') data.coupons = {};
+        const prev = getCouponProgress(idx);
+        data.coupons[String(idx)] = {
+          opened: typeof patch.opened === 'boolean' ? patch.opened : prev.opened,
+          redeemed: typeof patch.redeemed === 'boolean' ? patch.redeemed : prev.redeemed,
+          redeemedAt: typeof patch.redeemedAt === 'string' ? patch.redeemedAt : prev.redeemedAt
+        };
+        writeStoredProgress(data);
+        if (typeof requestSingleFrame === 'function') requestSingleFrame();
+      }
+
+      function estimatePhotosBytes(photos) {
+        let bytes = 0;
+        for (let i = 0; i < photos.length; i++) {
+          const src = photos[i].src || '';
+          if (src.startsWith('data:')) {
+            bytes += Math.round((src.length * 3) / 4);
+          }
+        }
+        return bytes;
+      }
+
+      function formatBytesLabel(bytes) {
+        if (bytes <= 0) return '';
+        if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+        return Math.max(1, Math.round(bytes / 1024)) + ' KB';
+      }
 
       // DOM References
       const topHeader = document.getElementById('top-header');
@@ -1424,25 +2549,71 @@
       const cardDaysBadge = document.getElementById('card-days-badge');
       const cardMsgEl = document.getElementById('card-msg');
       const cardFromEl = document.getElementById('card-from');
+      const cardNotesWrap = document.getElementById('card-notes-wrap');
+      const cardNotesList = document.getElementById('card-notes-list');
 
       const cardPhotoWrap = document.getElementById('card-photo-wrap');
       const cardPhotoBtn = document.getElementById('card-photo-btn');
       const cardPhotoImg = document.getElementById('card-photo-img');
+      const cardPhotoCount = document.getElementById('card-photo-count');
       const cardPhotoCaption = document.getElementById('card-photo-caption');
+      const cardPhotoDate = document.getElementById('card-photo-date');
+
       const photoLightbox = document.getElementById('photo-lightbox');
+      const lightboxStage = document.getElementById('lightbox-stage');
+      const lightboxFlipper = document.getElementById('lightbox-flipper');
+      const lightboxFront = document.getElementById('lightbox-front');
+      const lightboxBack = document.getElementById('lightbox-back');
       const lightboxImg = document.getElementById('lightbox-img');
       const lightboxCaption = document.getElementById('lightbox-caption');
+      const lightboxFrontDate = document.getElementById('lightbox-front-date');
+      const lightboxBackDate = document.getElementById('lightbox-back-date');
+      const lightboxBackNote = document.getElementById('lightbox-back-note');
+      const lightboxBackSign = document.getElementById('lightbox-back-sign');
+      const btnLightboxPrev = document.getElementById('btn-lightbox-prev');
+      const btnLightboxNext = document.getElementById('btn-lightbox-next');
+      const btnLightboxFlip = document.getElementById('btn-lightbox-flip');
+      const lightboxCounter = document.getElementById('lightbox-counter');
+
+      const couponModal = document.getElementById('coupon-modal');
+      const couponCodePill = document.getElementById('coupon-code-pill');
+      const couponProgressPill = document.getElementById('coupon-progress-pill');
+      const couponModalTitle = document.getElementById('coupon-modal-title');
+      const couponModalDetail = document.getElementById('coupon-modal-detail');
+      const couponStatusBadge = document.getElementById('coupon-status-badge');
+      const couponOwnerName = document.getElementById('coupon-owner-name');
+      const btnCouponToggle = document.getElementById('btn-coupon-toggle');
+      const btnCouponRedeem = document.getElementById('btn-coupon-redeem');
 
       const inputTo = document.getElementById('input-to');
       const inputFrom = document.getElementById('input-from');
       const inputSince = document.getElementById('input-since');
       const inputMsg = document.getElementById('input-msg');
+      const msgCharCount = document.getElementById('msg-char-count');
+      const inputKeepsakeExcerpt = document.getElementById('input-keepsake-excerpt');
+      const excerptCharCount = document.getElementById('excerpt-char-count');
       const inputPhoto = document.getElementById('input-photo');
-      const editorPhotoThumb = document.getElementById('editor-photo-thumb');
+      const editorAlbumSize = document.getElementById('editor-album-size');
+      const editorAlbumList = document.getElementById('editor-album-list');
       const editorPhotoStatus = document.getElementById('editor-photo-status');
       const btnPhotoChoose = document.getElementById('btn-photo-choose');
       const btnPhotoReset = document.getElementById('btn-photo-reset');
       const btnPhotoClear = document.getElementById('btn-photo-clear');
+
+      const editorCouponsList = document.getElementById('editor-coupons-list');
+      const editorWhispersList = document.getElementById('editor-whispers-list');
+      const inputStarWish = document.getElementById('input-star-wish');
+      const togglePreviewLocked = document.getElementById('toggle-preview-locked');
+      const editorNotesList = document.getElementById('editor-notes-list');
+      const btnNoteAdd = document.getElementById('btn-note-add');
+
+      const exportChecklistItems = document.getElementById('export-checklist-items');
+      const btnPreviewChi = document.getElementById('btn-preview-chi');
+      const btnExportJson = document.getElementById('btn-export-json');
+      const btnImportJson = document.getElementById('btn-import-json');
+      const inputImportJson = document.getElementById('input-import-json');
+      const previewReturnBar = document.getElementById('preview-return-bar');
+      const btnPreviewReturn = document.getElementById('btn-preview-return');
 
       const hintPill = document.getElementById('hint-pill');
       const toastEl = document.getElementById('toast');
@@ -1469,24 +2640,25 @@
       let whisperIdx = 0;
       let toastTimer = null;
       let photoLoadFailed = false;
+      let currentPhotoIdx = 0;
+      let activeCouponIdx = 0;
+      let lightboxFlipped = false;
+      let previewLockedNotes = false;
+      let previewMode = false;
+      const openNoteIds = new Set();
 
       cardPhotoImg.addEventListener('error', () => {
         photoLoadFailed = true;
         cardPhotoWrap.hidden = true;
-        if (editorPhotoThumb) editorPhotoThumb.hidden = true;
-        if (editorPhotoStatus && state.photo) editorPhotoStatus.textContent = 'Không tải được ảnh';
+        if (editorPhotoStatus && state.photos.length > 0) {
+          editorPhotoStatus.textContent = 'Không tải được ảnh bìa';
+        }
       });
       cardPhotoImg.addEventListener('load', () => {
         photoLoadFailed = false;
-        if (state.photo) {
+        if (state.photos.length > 0) {
           cardPhotoWrap.hidden = false;
-          if (editorPhotoThumb) {
-            editorPhotoThumb.hidden = false;
-            if (editorPhotoThumb.dataset.srcKey !== state.photo) {
-              editorPhotoThumb.dataset.srcKey = state.photo;
-              editorPhotoThumb.src = state.photo;
-            }
-          }
+          updatePhotoStatusText();
         }
       });
 
@@ -1507,12 +2679,303 @@
         }, duration);
       }
 
+      function getDisplayCaption(photoItem) {
+        const displayTo = state.to || 'Chi';
+        const displayFrom = state.from || 'Giang';
+        return (photoItem && photoItem.caption) ? photoItem.caption : (displayFrom + ' & ' + displayTo);
+      }
+
+      function updatePhotoStatusText() {
+        const count = state.photos.length;
+        const bytes = estimatePhotosBytes(state.photos);
+        if (editorAlbumSize) {
+          if (count === 0) {
+            editorAlbumSize.textContent = '0 ảnh';
+            editorAlbumSize.classList.remove('warn');
+          } else if (bytes > 0) {
+            editorAlbumSize.textContent = count + ' ảnh · ~' + formatBytesLabel(bytes);
+            editorAlbumSize.classList.toggle('warn', bytes > 1500 * 1024);
+          } else {
+            editorAlbumSize.textContent = count + ' ảnh mặc định';
+            editorAlbumSize.classList.remove('warn');
+          }
+        }
+        if (editorPhotoStatus) {
+          if (count === 0) {
+            editorPhotoStatus.textContent = 'Đang ẩn ảnh trong lá thư';
+          } else if (photoLoadFailed) {
+            editorPhotoStatus.textContent = 'Không tải được ảnh bìa';
+          } else if (count === 1 && state.photos[0].src === DEFAULT_PHOTO) {
+            editorPhotoStatus.textContent = 'Đang dùng ảnh mặc định';
+          } else {
+            editorPhotoStatus.textContent = bytes > 1500 * 1024
+              ? 'Album hơi nặng (~' + formatBytesLabel(bytes) + ') — nên giữ khoảng 3–5 ảnh.'
+              : 'Album gồm ' + count + ' ảnh (nhấn vào ảnh trong thư để xem & lật mặt sau).';
+          }
+        }
+      }
+
+      function setLightboxFlip(flipped) {
+        lightboxFlipped = Boolean(flipped);
+        if (lightboxFlipper) lightboxFlipper.classList.toggle('is-flipped', lightboxFlipped);
+        if (btnLightboxFlip) {
+          btnLightboxFlip.textContent = lightboxFlipped ? 'Xem mặt trước' : 'Lật mặt sau';
+        }
+      }
+
+      function syncPhotoUI() {
+        const displayTo = state.to || 'Chi';
+        const displayFrom = state.from || 'Giang';
+        const photos = state.photos;
+        state.photo = photos[0] ? photos[0].src : '';
+
+        if (photos.length === 0) {
+          currentPhotoIdx = 0;
+          cardPhotoWrap.hidden = true;
+          cardPhotoCount.hidden = true;
+          cardPhotoDate.hidden = true;
+          updatePhotoStatusText();
+          return;
+        }
+
+        if (currentPhotoIdx >= photos.length) currentPhotoIdx = 0;
+        if (currentPhotoIdx < 0) currentPhotoIdx = photos.length - 1;
+
+        const cover = photos[0];
+        const coverCaption = getDisplayCaption(cover);
+        cardPhotoCaption.textContent = coverCaption;
+        cardPhotoImg.alt = 'Ảnh kỷ niệm của ' + displayFrom + ' và ' + displayTo;
+        if (cardPhotoImg.dataset.srcKey !== cover.src) {
+          photoLoadFailed = false;
+          cardPhotoImg.dataset.srcKey = cover.src;
+          cardPhotoImg.src = cover.src;
+        }
+        cardPhotoWrap.hidden = photoLoadFailed;
+        if (photos.length > 1) {
+          cardPhotoCount.hidden = false;
+          cardPhotoCount.textContent = '1/' + photos.length;
+        } else {
+          cardPhotoCount.hidden = true;
+        }
+        if (cover.date) {
+          cardPhotoDate.hidden = false;
+          cardPhotoDate.textContent = formatDateVN(cover.date);
+        } else {
+          cardPhotoDate.hidden = true;
+          cardPhotoDate.textContent = '';
+        }
+
+        const active = photos[currentPhotoIdx];
+        const activeCaption = getDisplayCaption(active);
+        const activeDateVN = active.date ? formatDateVN(active.date) : '';
+        lightboxCaption.textContent = activeCaption;
+        lightboxImg.alt = activeCaption + ' — ' + displayFrom + ' và ' + displayTo;
+        if (lightboxImg.dataset.srcKey !== active.src) {
+          lightboxImg.dataset.srcKey = active.src;
+          lightboxImg.src = active.src;
+        }
+        if (activeDateVN) {
+          lightboxFrontDate.hidden = false;
+          lightboxFrontDate.textContent = activeDateVN;
+          lightboxBackDate.hidden = false;
+          lightboxBackDate.textContent = activeDateVN;
+        } else {
+          lightboxFrontDate.hidden = true;
+          lightboxFrontDate.textContent = '';
+          lightboxBackDate.hidden = true;
+          lightboxBackDate.textContent = '';
+        }
+        lightboxBackNote.textContent = active.backNote || DEFAULT_PHOTO_BACKNOTE;
+        lightboxBackSign.textContent = '— ' + displayFrom + ' & ' + displayTo;
+
+        const hasMultiple = photos.length > 1;
+        btnLightboxPrev.hidden = !hasMultiple;
+        btnLightboxNext.hidden = !hasMultiple;
+        lightboxCounter.hidden = !hasMultiple;
+        lightboxCounter.textContent = (currentPhotoIdx + 1) + ' / ' + photos.length;
+
+        updatePhotoStatusText();
+      }
+
+      function createSmallSvgIcon(kind) {
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('class', 'icon-svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('aria-hidden', 'true');
+        const path = document.createElementNS(ns, 'path');
+        if (kind === 'lock') {
+          svg.setAttribute('fill', 'none');
+          svg.setAttribute('stroke', 'currentColor');
+          svg.setAttribute('stroke-width', '2');
+          svg.setAttribute('stroke-linecap', 'round');
+          svg.setAttribute('stroke-linejoin', 'round');
+          const rect = document.createElementNS(ns, 'rect');
+          rect.setAttribute('x', '5');
+          rect.setAttribute('y', '11');
+          rect.setAttribute('width', '14');
+          rect.setAttribute('height', '9');
+          rect.setAttribute('rx', '2');
+          path.setAttribute('d', 'M8 11V8a4 4 0 0 1 8 0v3');
+          svg.appendChild(rect);
+          svg.appendChild(path);
+        } else {
+          svg.setAttribute('fill', 'currentColor');
+          path.setAttribute('d', 'M12 20.5s-7-4.35-9.2-8.2C1.2 9.5 2.7 6 6.2 5.4c2-.35 3.95.6 5.8 2.4 1.85-1.8 3.8-2.75 5.8-2.4 3.5.6 5 4.1 3.4 6.9-2.2 3.85-9.2 8.2-9.2 8.2z');
+          svg.appendChild(path);
+        }
+        return svg;
+      }
+
+      function renderCardNotes() {
+        if (!cardNotesWrap || !cardNotesList) return;
+        const notes = state.notes || [];
+        cardNotesList.textContent = '';
+        if (notes.length === 0) {
+          cardNotesWrap.hidden = true;
+          return;
+        }
+        cardNotesWrap.hidden = false;
+
+        notes.forEach((note) => {
+          const daysLeft = note.unlockDate ? getDaysUntilLocalDate(note.unlockDate) : 0;
+          const isLocked = daysLeft > 0 && !previewLockedNotes;
+          const isOpen = !isLocked && openNoteIds.has(note.id);
+
+          const wrap = document.createElement('div');
+          wrap.className = 'note-envelope' + (isLocked ? ' is-locked' : '') + (isOpen ? ' is-open' : '');
+
+          const trigger = document.createElement('button');
+          trigger.type = 'button';
+          trigger.className = 'note-trigger';
+          trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+
+          const dot = document.createElement('span');
+          dot.className = 'note-seal-dot';
+          dot.appendChild(createSmallSvgIcon(isLocked ? 'lock' : 'heart'));
+
+          const labelEl = document.createElement('span');
+          labelEl.className = 'note-label';
+          labelEl.textContent = note.label;
+
+          const statusEl = document.createElement('span');
+          statusEl.className = 'note-status';
+          if (isLocked) {
+            statusEl.textContent = 'Còn ' + daysLeft + ' ngày';
+          } else if (daysLeft > 0 && previewLockedNotes) {
+            statusEl.textContent = 'Xem trước';
+          } else {
+            statusEl.textContent = isOpen ? 'Thu lại' : 'Mở đọc';
+          }
+
+          trigger.appendChild(dot);
+          trigger.appendChild(labelEl);
+          trigger.appendChild(statusEl);
+          wrap.appendChild(trigger);
+
+          if (!isLocked) {
+            const body = document.createElement('div');
+            body.className = 'note-body';
+            body.hidden = !isOpen;
+            body.textContent = note.text || 'Chưa có nội dung.';
+            wrap.appendChild(body);
+          }
+
+          trigger.addEventListener('click', () => {
+            if (isLocked) {
+              showToast('Còn ' + daysLeft + ' ngày nữa (đến ' + formatDateVN(note.unlockDate) + ') mới bóc niêm phong nhé.', 3400);
+              return;
+            }
+            if (openNoteIds.has(note.id)) {
+              openNoteIds.delete(note.id);
+            } else {
+              openNoteIds.add(note.id);
+            }
+            renderCardNotes();
+          });
+
+          cardNotesList.appendChild(wrap);
+        });
+      }
+
+      function renderCouponModal() {
+        const idx = Math.max(0, Math.min(3, activeCouponIdx));
+        const coupon = state.coupons[idx] || DEFAULT_COUPONS[idx];
+        const progress = getCouponProgress(idx);
+        const counts = getCouponCounts();
+        const displayTo = state.to || 'Chi';
+
+        couponCodePill.textContent = 'Phiếu quà #' + (idx + 1) + ' / 4';
+        couponProgressPill.textContent = 'Đã mở ' + counts.opened + '/4 · Đã dùng ' + counts.redeemed + '/4';
+        couponModalTitle.textContent = coupon.title;
+        couponModalDetail.textContent = coupon.detail;
+        couponOwnerName.textContent = displayTo;
+
+        if (progress.redeemed) {
+          couponStatusBadge.classList.add('redeemed');
+          couponStatusBadge.textContent = progress.redeemedAt
+            ? 'Đã dùng ngày ' + formatDateVN(progress.redeemedAt)
+            : 'Đã dùng';
+          btnCouponToggle.textContent = 'Đánh dấu chưa dùng';
+          btnCouponRedeem.textContent = 'Sao chép lại tin nhắn';
+        } else {
+          couponStatusBadge.classList.remove('redeemed');
+          couponStatusBadge.textContent = 'Chưa dùng';
+          btnCouponToggle.textContent = 'Cất vào ví';
+          btnCouponRedeem.textContent = 'Dùng phiếu này';
+        }
+      }
+
+      function openCouponModal(idx) {
+        activeCouponIdx = Math.max(0, Math.min(3, idx));
+        updateCouponProgress(activeCouponIdx, { opened: true });
+        renderCouponModal();
+        openModal(couponModal);
+      }
+
+      function updateExportChecklist() {
+        if (!exportChecklistItems) return;
+        exportChecklistItems.textContent = '';
+        const items = [];
+        const photoBytes = estimatePhotosBytes(state.photos);
+
+        if (state.photos.length === 0) {
+          items.push({ text: 'Đang ẩn hết ảnh trong lá thư (bản xuất .html và PNG sẽ chỉ có chữ).', warn: false });
+        } else {
+          const hasCustomPhoto = state.photos.some((p) => p.src.startsWith('data:'));
+          if (hasCustomPhoto) {
+            items.push({ text: 'Link riêng tư KHÔNG mang theo ảnh tùy chỉnh — hãy gửi file .html để giữ trọn album.', warn: true });
+          } else {
+            items.push({ text: 'File .html tự nhúng ảnh mặc định thành dữ liệu riêng (base64); link chỉ mang chữ & màu.', warn: false });
+          }
+          if (photoBytes > 1500 * 1024) {
+            items.push({ text: 'Album ảnh đang khoảng ' + formatBytesLabel(photoBytes) + ' — cân nhắc bớt ảnh để file gửi qua chat nhẹ hơn.', warn: true });
+          }
+        }
+
+        if (customAudioUrl) {
+          items.push({ text: 'Nhạc/ghi âm tải lên từ máy KHÔNG được nhúng vào file .html hoặc link (chỉ nghe thử cục bộ).', warn: true });
+        } else {
+          items.push({ text: 'Nếu gửi file .html rời (không kèm thư mục assets/music/), trang sẽ tự phát hộp nhạc synth dự phòng.', warn: false });
+        }
+
+        if (window.location.protocol === 'file:') {
+          items.push({ text: 'Bạn đang mở file cục bộ (file://): nên gửi file .html thay vì sao chép link.', warn: true });
+        }
+
+        items.forEach((it) => {
+          const li = document.createElement('li');
+          li.textContent = it.text;
+          if (it.warn) li.className = 'warn';
+          exportChecklistItems.appendChild(li);
+        });
+      }
+
       function syncConfigUI() {
         const displayTo = state.to || 'Chi';
         const displayFrom = state.from || 'Giang';
-        const displayMsg = state.msg || 'Chúc Chi một mùa Giáng sinh thật ấm áp bên Giang.';
+        const displayMsg = state.msg || DEFAULT_MSG;
         const days = computeDaysTogether(state.since);
-        const photoCaption = displayFrom + ' & ' + displayTo;
 
         document.title = 'Giáng sinh dành cho ' + displayTo;
         topTitleEl.textContent = 'Giáng sinh dành cho ' + displayTo;
@@ -1521,40 +2984,11 @@
         cardToSignEl.textContent = displayTo;
         cardFromEl.textContent = displayFrom;
         cardMsgEl.textContent = displayMsg;
-        cardPhotoCaption.textContent = photoCaption;
-        lightboxCaption.textContent = photoCaption;
-        cardPhotoImg.alt = 'Ảnh kỷ niệm của ' + displayFrom + ' và ' + displayTo;
-        lightboxImg.alt = cardPhotoImg.alt;
 
-        if (state.photo) {
-          if (cardPhotoImg.dataset.srcKey !== state.photo) {
-            photoLoadFailed = false;
-            cardPhotoImg.dataset.srcKey = state.photo;
-            cardPhotoImg.src = state.photo;
-            lightboxImg.dataset.srcKey = state.photo;
-            lightboxImg.src = state.photo;
-          }
-          cardPhotoWrap.hidden = photoLoadFailed;
-          if (editorPhotoThumb) {
-            if (editorPhotoThumb.dataset.srcKey !== state.photo) {
-              editorPhotoThumb.dataset.srcKey = state.photo;
-              editorPhotoThumb.src = state.photo;
-            }
-            editorPhotoThumb.hidden = photoLoadFailed;
-          }
-          if (editorPhotoStatus) {
-            if (photoLoadFailed) {
-              editorPhotoStatus.textContent = 'Không tải được ảnh';
-            } else if (state.photo === DEFAULT_PHOTO) {
-              editorPhotoStatus.textContent = 'Đang dùng ảnh mặc định';
-            } else {
-              editorPhotoStatus.textContent = 'Đang dùng ảnh tùy chỉnh';
-            }
-          }
-        } else {
-          cardPhotoWrap.hidden = true;
-          if (editorPhotoThumb) editorPhotoThumb.hidden = true;
-          if (editorPhotoStatus) editorPhotoStatus.textContent = 'Đang ẩn ảnh trong lá thư';
+        syncPhotoUI();
+        renderCardNotes();
+        if (couponModal.classList.contains('open')) {
+          renderCouponModal();
         }
 
         if (days !== null) {
@@ -1570,6 +3004,18 @@
         if (document.activeElement !== inputFrom) inputFrom.value = state.from;
         if (document.activeElement !== inputSince) inputSince.value = state.since;
         if (document.activeElement !== inputMsg) inputMsg.value = state.msg;
+        if (document.activeElement !== inputKeepsakeExcerpt) inputKeepsakeExcerpt.value = state.keepsakeExcerpt;
+        if (document.activeElement !== inputStarWish) inputStarWish.value = state.starWish;
+        if (msgCharCount) {
+          const curMsgLen = document.activeElement === inputMsg ? inputMsg.value.length : state.msg.length;
+          msgCharCount.textContent = curMsgLen + '/800';
+        }
+        if (excerptCharCount) {
+          const curExcLen = document.activeElement === inputKeepsakeExcerpt ? inputKeepsakeExcerpt.value.length : state.keepsakeExcerpt.length;
+          excerptCharCount.textContent = curExcLen + '/240';
+        }
+        if (togglePreviewLocked) togglePreviewLocked.checked = previewLockedNotes;
+        if (previewReturnBar) previewReturnBar.hidden = !previewMode;
 
         const activeTheme = THEMES[state.theme] || THEMES.classic;
         document.documentElement.style.setProperty('--bg-night', activeTheme.bgNight);
@@ -1582,6 +3028,8 @@
           btn.classList.toggle('active', isActive);
           btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
         });
+
+        updateExportChecklist();
       }
 
       // =========================================================================
@@ -3361,6 +4809,22 @@
           c.ellipse(gx - rw * 0.68, topBoxY - rw * 0.22, rw * 0.68, rw * 0.38, -0.35, 0, Math.PI * 2);
           c.ellipse(gx + rw * 0.68, topBoxY - rw * 0.22, rw * 0.68, rw * 0.38, 0.35, 0, Math.PI * 2);
           c.stroke();
+
+          if (!opts.staticExport && g.role === 'coupon') {
+            const cp = getCouponProgress(g.couponIdx);
+            if (cp.opened || cp.redeemed) {
+              const dotX = leftBoxX + gw - 3;
+              const dotY = topBoxY + 3;
+              const dotR = Math.max(3.6, Math.min(5.2, gw * 0.095));
+              c.fillStyle = cp.redeemed ? '#f5dc99' : '#f6f1e7';
+              c.strokeStyle = cp.redeemed ? '#942931' : 'rgba(20, 28, 34, 0.72)';
+              c.lineWidth = 1.4;
+              c.beginPath();
+              c.arc(dotX, dotY, dotR, 0, Math.PI * 2);
+              c.fill();
+              c.stroke();
+            }
+          }
           c.restore();
         }
 
@@ -3545,7 +5009,7 @@
         if (hit.type === 'star') {
           starPulseBoost = 1;
           spawnSparkles(hit.x, hit.y, 32, burstPalette, true);
-          showToast('Ước rằng mọi mùa Giáng sinh sau này, mình vẫn ở cạnh nhau.', 3200);
+          showToast(state.starWish || DEFAULT_STAR_WISH, 3200);
         } else if (hit.type === 'gift') {
           const gift = gifts[hit.index];
           gift.bounce = 1;
@@ -3554,7 +5018,7 @@
             openModal(cardModal);
           } else {
             spawnSparkles(hit.x, hit.y, 26, [...burstPalette, '#c96b72'], true);
-            showToast(LOVE_COUPONS[gift.couponIdx % LOVE_COUPONS.length], 3600);
+            openCouponModal(gift.couponIdx);
           }
         } else if (hit.type === 'tree') {
           ornaments.push({
@@ -3568,8 +5032,11 @@
           });
           if (ornaments.length > 72) ornaments.shift();
           spawnSparkles(hit.x, hit.y, 16, [...burstPalette, '#c96b72'], true);
-          showToast(LOVE_WHISPERS[whisperIdx % LOVE_WHISPERS.length], 2800);
-          whisperIdx += 1;
+          const wList = Array.isArray(state.whispers) && state.whispers.length > 0 ? state.whispers : DEFAULT_WHISPERS;
+          if (wList.length > 0) {
+            showToast(wList[whisperIdx % wList.length], 2800);
+            whisperIdx += 1;
+          }
         } else {
           spawnSparkles(hit.x, hit.y, 12, burstPalette);
         }
@@ -3578,8 +5045,335 @@
       // =========================================================================
       // 4. Modals, Keepsake PNG Export & Discreet Private Editor
       // =========================================================================
+      function renderEditorAlbumList() {
+        if (!editorAlbumList) return;
+        editorAlbumList.textContent = '';
+        if (state.photos.length === 0) {
+          const empty = document.createElement('p');
+          empty.className = 'editor-album-empty';
+          empty.textContent = 'Chưa có ảnh nào (ảnh đang ẩn khỏi lá thư).';
+          editorAlbumList.appendChild(empty);
+          updatePhotoStatusText();
+          return;
+        }
+
+        state.photos.forEach((photo, idx) => {
+          const card = document.createElement('div');
+          card.className = 'editor-subcard';
+
+          const head = document.createElement('div');
+          head.className = 'editor-album-head';
+
+          const thumb = document.createElement('img');
+          thumb.className = 'editor-photo-thumb';
+          thumb.src = photo.src;
+          thumb.alt = 'Ảnh ' + (idx + 1);
+
+          const titleWrap = document.createElement('div');
+          titleWrap.style.minWidth = '0';
+          const badge = document.createElement('span');
+          badge.className = 'editor-subcard-title';
+          badge.textContent = idx === 0 ? 'Ảnh #1 (bìa thư)' : 'Ảnh #' + (idx + 1);
+          titleWrap.appendChild(badge);
+
+          const acts = document.createElement('div');
+          acts.className = 'editor-album-actions';
+
+          const btnUp = document.createElement('button');
+          btnUp.type = 'button';
+          btnUp.className = 'btn btn-compact';
+          btnUp.textContent = '↑';
+          btnUp.setAttribute('aria-label', 'Chuyển ảnh lên');
+          btnUp.disabled = idx === 0;
+          btnUp.addEventListener('click', () => {
+            if (idx === 0) return;
+            const tmp = state.photos[idx - 1];
+            state.photos[idx - 1] = state.photos[idx];
+            state.photos[idx] = tmp;
+            currentPhotoIdx = 0;
+            syncPhotoUI();
+            renderEditorAlbumList();
+            updateExportChecklist();
+          });
+
+          const btnDown = document.createElement('button');
+          btnDown.type = 'button';
+          btnDown.className = 'btn btn-compact';
+          btnDown.textContent = '↓';
+          btnDown.setAttribute('aria-label', 'Chuyển ảnh xuống');
+          btnDown.disabled = idx === state.photos.length - 1;
+          btnDown.addEventListener('click', () => {
+            if (idx >= state.photos.length - 1) return;
+            const tmp = state.photos[idx + 1];
+            state.photos[idx + 1] = state.photos[idx];
+            state.photos[idx] = tmp;
+            currentPhotoIdx = 0;
+            syncPhotoUI();
+            renderEditorAlbumList();
+            updateExportChecklist();
+          });
+
+          const btnDel = document.createElement('button');
+          btnDel.type = 'button';
+          btnDel.className = 'btn btn-compact btn-danger-ghost';
+          btnDel.textContent = 'Xóa';
+          btnDel.addEventListener('click', () => {
+            state.photos.splice(idx, 1);
+            if (currentPhotoIdx >= state.photos.length) currentPhotoIdx = 0;
+            if (state.photos.length === 0) closeModal(photoLightbox);
+            syncPhotoUI();
+            renderEditorAlbumList();
+            updateExportChecklist();
+          });
+
+          acts.appendChild(btnUp);
+          acts.appendChild(btnDown);
+          acts.appendChild(btnDel);
+
+          head.appendChild(thumb);
+          head.appendChild(titleWrap);
+          head.appendChild(acts);
+          card.appendChild(head);
+
+          const grid = document.createElement('div');
+          grid.className = 'form-grid';
+
+          const capField = document.createElement('div');
+          capField.className = 'editor-mini-field';
+          const capLabel = document.createElement('label');
+          capLabel.textContent = 'Chú thích ngắn (mặt trước)';
+          const capInput = document.createElement('input');
+          capInput.type = 'text';
+          capInput.maxLength = 80;
+          capInput.placeholder = (state.from || 'Giang') + ' & ' + (state.to || 'Chi');
+          capInput.value = photo.caption;
+          capInput.addEventListener('input', () => {
+            photo.caption = capInput.value.slice(0, 80);
+            syncPhotoUI();
+          });
+          capField.appendChild(capLabel);
+          capField.appendChild(capInput);
+
+          const dateField = document.createElement('div');
+          dateField.className = 'editor-mini-field';
+          const dateLabel = document.createElement('label');
+          dateLabel.textContent = 'Ngày chụp (tùy chọn)';
+          const dateInput = document.createElement('input');
+          dateInput.type = 'date';
+          dateInput.value = photo.date;
+          dateInput.addEventListener('change', () => {
+            photo.date = isValidDateStr(dateInput.value) ? dateInput.value : '';
+            syncPhotoUI();
+          });
+          dateField.appendChild(dateLabel);
+          dateField.appendChild(dateInput);
+
+          grid.appendChild(capField);
+          grid.appendChild(dateField);
+          card.appendChild(grid);
+
+          const noteField = document.createElement('div');
+          noteField.className = 'editor-mini-field';
+          const noteLabel = document.createElement('label');
+          noteLabel.textContent = 'Lời viết mặt sau tấm Polaroid';
+          const noteArea = document.createElement('textarea');
+          noteArea.maxLength = 320;
+          noteArea.placeholder = 'Chuyện nhỏ đằng sau tấm ảnh này...';
+          noteArea.value = photo.backNote;
+          noteArea.addEventListener('input', () => {
+            photo.backNote = noteArea.value.slice(0, 320);
+            syncPhotoUI();
+          });
+          noteField.appendChild(noteLabel);
+          noteField.appendChild(noteArea);
+          card.appendChild(noteField);
+
+          editorAlbumList.appendChild(card);
+        });
+        updatePhotoStatusText();
+      }
+
+      function renderEditorCouponsAndWhispers() {
+        if (editorCouponsList) {
+          editorCouponsList.textContent = '';
+          state.coupons.forEach((coupon, idx) => {
+            const card = document.createElement('div');
+            card.className = 'editor-subcard';
+
+            const head = document.createElement('div');
+            head.className = 'editor-subcard-head';
+            const title = document.createElement('span');
+            title.className = 'editor-subcard-title';
+            title.textContent = 'Hộp quà #' + (idx + 1);
+            head.appendChild(title);
+            card.appendChild(head);
+
+            const tField = document.createElement('div');
+            tField.className = 'editor-mini-field';
+            const tLabel = document.createElement('label');
+            tLabel.textContent = 'Tên phiếu quà';
+            const tInput = document.createElement('input');
+            tInput.type = 'text';
+            tInput.maxLength = 80;
+            tInput.value = coupon.title;
+            tInput.addEventListener('input', () => {
+              coupon.title = tInput.value.trim().slice(0, 80) || DEFAULT_COUPONS[idx].title;
+              if (couponModal.classList.contains('open') && activeCouponIdx === idx) renderCouponModal();
+            });
+            tField.appendChild(tLabel);
+            tField.appendChild(tInput);
+
+            const dField = document.createElement('div');
+            dField.className = 'editor-mini-field';
+            const dLabel = document.createElement('label');
+            dLabel.textContent = 'Chi tiết lời hứa';
+            const dInput = document.createElement('textarea');
+            dInput.maxLength = 260;
+            dInput.value = coupon.detail;
+            dInput.addEventListener('input', () => {
+              coupon.detail = dInput.value.trim().slice(0, 260) || DEFAULT_COUPONS[idx].detail;
+              if (couponModal.classList.contains('open') && activeCouponIdx === idx) renderCouponModal();
+            });
+            dField.appendChild(dLabel);
+            dField.appendChild(dInput);
+
+            card.appendChild(tField);
+            card.appendChild(dField);
+            editorCouponsList.appendChild(card);
+          });
+        }
+
+        if (editorWhispersList) {
+          editorWhispersList.textContent = '';
+          const whisperCount = Math.max(5, state.whispers.length);
+          while (state.whispers.length < 5) {
+            state.whispers.push(DEFAULT_WHISPERS[state.whispers.length] || DEFAULT_WHISPERS[0]);
+          }
+          for (let i = 0; i < whisperCount; i++) {
+            const wInput = document.createElement('input');
+            wInput.type = 'text';
+            wInput.maxLength = 180;
+            wInput.placeholder = 'Lời thì thầm #' + (i + 1);
+            wInput.value = state.whispers[i] || '';
+            wInput.style.fontSize = '0.8rem';
+            wInput.style.padding = '6px 9px';
+            wInput.addEventListener('input', () => {
+              state.whispers[i] = wInput.value.trim().slice(0, 180) || DEFAULT_WHISPERS[i % DEFAULT_WHISPERS.length];
+            });
+            editorWhispersList.appendChild(wInput);
+          }
+        }
+      }
+
+      function renderEditorNotesList() {
+        if (!editorNotesList) return;
+        editorNotesList.textContent = '';
+        if (state.notes.length === 0) {
+          const empty = document.createElement('p');
+          empty.className = 'editor-album-empty';
+          empty.textContent = 'Chưa có mẩu giấy tái bút nào.';
+          editorNotesList.appendChild(empty);
+          return;
+        }
+
+        state.notes.forEach((note, idx) => {
+          const card = document.createElement('div');
+          card.className = 'editor-subcard';
+
+          const head = document.createElement('div');
+          head.className = 'editor-subcard-head';
+          const title = document.createElement('span');
+          title.className = 'editor-subcard-title';
+          title.textContent = 'Tái bút #' + (idx + 1);
+
+          const btnDel = document.createElement('button');
+          btnDel.type = 'button';
+          btnDel.className = 'btn btn-compact btn-danger-ghost';
+          btnDel.textContent = 'Xóa';
+          btnDel.addEventListener('click', () => {
+            openNoteIds.delete(note.id);
+            state.notes.splice(idx, 1);
+            renderEditorNotesList();
+            renderCardNotes();
+          });
+
+          head.appendChild(title);
+          head.appendChild(btnDel);
+          card.appendChild(head);
+
+          const grid = document.createElement('div');
+          grid.className = 'form-grid';
+
+          const lField = document.createElement('div');
+          lField.className = 'editor-mini-field';
+          const lLabel = document.createElement('label');
+          lLabel.textContent = 'Tiêu đề phong bì';
+          const lInput = document.createElement('input');
+          lInput.type = 'text';
+          lInput.maxLength = 90;
+          lInput.value = note.label;
+          lInput.addEventListener('input', () => {
+            note.label = lInput.value.slice(0, 90) || ('Mẩu giấy #' + (idx + 1));
+            renderCardNotes();
+          });
+          lField.appendChild(lLabel);
+          lField.appendChild(lInput);
+
+          const dField = document.createElement('div');
+          dField.className = 'editor-mini-field';
+          const dLabel = document.createElement('label');
+          dLabel.textContent = 'Khóa đến ngày (tùy chọn)';
+          const dInput = document.createElement('input');
+          dInput.type = 'date';
+          dInput.value = note.unlockDate;
+          dInput.addEventListener('change', () => {
+            note.unlockDate = isValidDateStr(dInput.value) ? dInput.value : '';
+            if (note.unlockDate && getDaysUntilLocalDate(note.unlockDate) > 0) {
+              openNoteIds.delete(note.id);
+            }
+            renderCardNotes();
+          });
+          dField.appendChild(dLabel);
+          dField.appendChild(dInput);
+
+          grid.appendChild(lField);
+          grid.appendChild(dField);
+          card.appendChild(grid);
+
+          const tField = document.createElement('div');
+          tField.className = 'editor-mini-field';
+          const tLabel = document.createElement('label');
+          tLabel.textContent = 'Nội dung bên trong';
+          const tArea = document.createElement('textarea');
+          tArea.maxLength = 600;
+          tArea.value = note.text;
+          tArea.addEventListener('input', () => {
+            note.text = tArea.value.slice(0, 600);
+            renderCardNotes();
+          });
+          tField.appendChild(tLabel);
+          tField.appendChild(tArea);
+          card.appendChild(tField);
+
+          editorNotesList.appendChild(card);
+        });
+      }
+
+      function renderEditorDynamicLists() {
+        renderEditorAlbumList();
+        renderEditorCouponsAndWhispers();
+        renderEditorNotesList();
+      }
+
       function openModal(modal) {
         dismissHint();
+        if (modal === editorModal) {
+          previewMode = false;
+          renderEditorDynamicLists();
+        }
+        if (modal === photoLightbox) {
+          setLightboxFlip(false);
+        }
         syncConfigUI();
         modal.classList.add('open');
         syncAnimationLoop();
@@ -3587,6 +5381,9 @@
 
       function closeModal(modal) {
         modal.classList.remove('open');
+        if (modal === photoLightbox) {
+          setLightboxFlip(false);
+        }
         requestSingleFrame();
         syncAnimationLoop();
       }
@@ -3598,24 +5395,107 @@
         });
       });
 
-      [cardModal, editorModal, photoLightbox].forEach((backdrop) => {
+      [cardModal, couponModal, editorModal, photoLightbox].forEach((backdrop) => {
         backdrop.addEventListener('click', (e) => {
           if (e.target === backdrop) closeModal(backdrop);
         });
       });
 
       cardPhotoBtn.addEventListener('click', () => {
-        if (!state.photo || cardPhotoWrap.hidden) return;
+        if (state.photos.length === 0 || cardPhotoWrap.hidden) return;
+        currentPhotoIdx = 0;
+        syncPhotoUI();
         openModal(photoLightbox);
       });
 
+      function stepLightboxPhoto(delta) {
+        if (state.photos.length <= 1) return;
+        setLightboxFlip(false);
+        currentPhotoIdx = (currentPhotoIdx + delta + state.photos.length) % state.photos.length;
+        syncPhotoUI();
+      }
+
+      lightboxFront.addEventListener('click', () => setLightboxFlip(true));
+      lightboxBack.addEventListener('click', () => setLightboxFlip(false));
+      btnLightboxFlip.addEventListener('click', () => setLightboxFlip(!lightboxFlipped));
+      btnLightboxPrev.addEventListener('click', () => stepLightboxPhoto(-1));
+      btnLightboxNext.addEventListener('click', () => stepLightboxPhoto(1));
+
+      let swipeStartX = 0;
+      let swipeStartY = 0;
+      let swipeActive = false;
+      lightboxStage.addEventListener('touchstart', (e) => {
+        if (state.photos.length <= 1 || !e.touches || e.touches.length !== 1) return;
+        swipeStartX = e.touches[0].clientX;
+        swipeStartY = e.touches[0].clientY;
+        swipeActive = true;
+      }, { passive: true });
+      lightboxStage.addEventListener('touchend', (e) => {
+        if (!swipeActive || !e.changedTouches || e.changedTouches.length !== 1) return;
+        swipeActive = false;
+        const dx = e.changedTouches[0].clientX - swipeStartX;
+        const dy = e.changedTouches[0].clientY - swipeStartY;
+        if (Math.abs(dx) > 48 && Math.abs(dy) < 64) {
+          stepLightboxPhoto(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+
+      btnCouponRedeem.addEventListener('click', async () => {
+        const idx = Math.max(0, Math.min(3, activeCouponIdx));
+        const coupon = state.coupons[idx] || DEFAULT_COUPONS[idx];
+        const prev = getCouponProgress(idx);
+        const dateStr = prev.redeemed && prev.redeemedAt ? prev.redeemedAt : getTodayLocalStr();
+        updateCouponProgress(idx, { opened: true, redeemed: true, redeemedAt: dateStr });
+        renderCouponModal();
+
+        const displayFrom = state.from || 'Giang';
+        const displayTo = state.to || 'Chi';
+        const msgText = displayFrom + ' ơi, ' + displayTo + ' muốn dùng Phiếu quà #' + (idx + 1) + ': "' + coupon.title + '" nhé!';
+        try {
+          await copyTextSafe(msgText);
+          showToast('Đã đánh dấu đã dùng & sao chép tin nhắn gửi ' + displayFrom + '.', 3200);
+        } catch (err) {
+          showToast('Đã đánh dấu đã dùng phiếu quà #' + (idx + 1) + '.', 2800);
+        }
+      });
+
+      btnCouponToggle.addEventListener('click', () => {
+        const idx = Math.max(0, Math.min(3, activeCouponIdx));
+        const prev = getCouponProgress(idx);
+        if (prev.redeemed) {
+          updateCouponProgress(idx, { opened: true, redeemed: false, redeemedAt: '' });
+          renderCouponModal();
+          showToast('Đã chuyển phiếu #' + (idx + 1) + ' về trạng thái chưa dùng.', 2400);
+        } else {
+          closeModal(couponModal);
+          showToast('Đã cất phiếu #' + (idx + 1) + ' vào ví của ' + (state.to || 'Chi') + '.', 2200);
+        }
+      });
+
       document.addEventListener('keydown', (e) => {
+        if (photoLightbox.classList.contains('open')) {
+          if (e.key === 'ArrowLeft') {
+            stepLightboxPhoto(-1);
+            return;
+          }
+          if (e.key === 'ArrowRight') {
+            stepLightboxPhoto(1);
+            return;
+          }
+        }
         if (e.key === 'Escape') {
           if (photoLightbox.classList.contains('open')) {
             closeModal(photoLightbox);
             return;
           }
-          closeModal(cardModal);
+          if (couponModal.classList.contains('open')) {
+            closeModal(couponModal);
+            return;
+          }
+          if (cardModal.classList.contains('open')) {
+            closeModal(cardModal);
+            return;
+          }
           closeModal(editorModal);
         }
         if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'e') {
@@ -3639,6 +5519,7 @@
 
       btnAudioReset.addEventListener('click', () => {
         clearCustomAudio();
+        updateExportChecklist();
         showToast('Đã quay về 4 bản nhạc Giáng sinh mặc định.', 2600);
       });
 
@@ -3647,6 +5528,7 @@
         inputAudio.value = '';
         if (!file) return;
         loadCustomAudioFile(file);
+        updateExportChecklist();
       });
 
       inputTo.addEventListener('input', () => {
@@ -3658,12 +5540,37 @@
         syncConfigUI();
       });
       inputSince.addEventListener('change', () => {
-        state.since = inputSince.value || '';
+        state.since = isValidDateStr(inputSince.value) ? inputSince.value : '';
         syncConfigUI();
       });
       inputMsg.addEventListener('input', () => {
-        state.msg = inputMsg.value.trim() || 'Chúc Chi một mùa Giáng sinh thật ấm áp bên Giang.';
+        state.msg = inputMsg.value.trim() || DEFAULT_MSG;
         syncConfigUI();
+      });
+      inputKeepsakeExcerpt.addEventListener('input', () => {
+        state.keepsakeExcerpt = inputKeepsakeExcerpt.value.trim().slice(0, 240);
+        syncConfigUI();
+      });
+      inputStarWish.addEventListener('input', () => {
+        state.starWish = inputStarWish.value.trim().slice(0, 180) || DEFAULT_STAR_WISH;
+      });
+      togglePreviewLocked.addEventListener('change', () => {
+        previewLockedNotes = Boolean(togglePreviewLocked.checked);
+        renderCardNotes();
+      });
+      btnNoteAdd.addEventListener('click', () => {
+        if (state.notes.length >= 8) {
+          showToast('Tối đa 8 mẩu giấy tái bút để lá thư luôn gọn gàng.', 2600);
+          return;
+        }
+        state.notes.push({
+          id: 'note-' + Date.now().toString(36),
+          label: 'Mở khi...',
+          unlockDate: '',
+          text: ''
+        });
+        renderEditorNotesList();
+        renderCardNotes();
       });
 
       btnPhotoChoose.addEventListener('click', () => {
@@ -3671,57 +5578,105 @@
       });
 
       btnPhotoReset.addEventListener('click', () => {
-        state.photo = DEFAULT_PHOTO;
+        state.photos = cloneDefaultPhotos();
+        currentPhotoIdx = 0;
         photoLoadFailed = false;
-        syncConfigUI();
+        syncPhotoUI();
+        renderEditorAlbumList();
+        updateExportChecklist();
         showToast('Đã khôi phục ảnh mặc định.', 2400);
       });
 
       btnPhotoClear.addEventListener('click', () => {
-        state.photo = '';
+        state.photos = [];
+        currentPhotoIdx = 0;
         photoLoadFailed = false;
         closeModal(photoLightbox);
-        syncConfigUI();
-        showToast('Đã ẩn ảnh khỏi lá thư.', 2400);
+        syncPhotoUI();
+        renderEditorAlbumList();
+        updateExportChecklist();
+        showToast('Đã ẩn toàn bộ ảnh khỏi lá thư.', 2400);
       });
 
-      inputPhoto.addEventListener('change', () => {
-        const file = inputPhoto.files && inputPhoto.files[0];
+      function compressImageFileToDataUrl(file, maxDim, quality) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              let targetW = img.naturalWidth;
+              let targetH = img.naturalHeight;
+              if (targetW > maxDim || targetH > maxDim) {
+                const scale = maxDim / Math.max(targetW, targetH);
+                targetW = Math.max(1, Math.round(targetW * scale));
+                targetH = Math.max(1, Math.round(targetH * scale));
+              }
+              const c = document.createElement('canvas');
+              c.width = targetW;
+              c.height = targetH;
+              const cx = c.getContext('2d');
+              cx.fillStyle = '#fffdf8';
+              cx.fillRect(0, 0, targetW, targetH);
+              cx.drawImage(img, 0, 0, targetW, targetH);
+              resolve(c.toDataURL('image/jpeg', quality));
+            };
+            img.onerror = () => reject(new Error('decode'));
+            img.src = String(reader.result || '');
+          };
+          reader.onerror = () => reject(new Error('read'));
+          reader.readAsDataURL(file);
+        });
+      }
+
+      inputPhoto.addEventListener('change', async () => {
+        const files = inputPhoto.files ? Array.from(inputPhoto.files) : [];
         inputPhoto.value = '';
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          const img = new Image();
-          img.onload = () => {
-            const maxDim = 960;
-            let targetW = img.naturalWidth;
-            let targetH = img.naturalHeight;
-            if (targetW > maxDim || targetH > maxDim) {
-              const scale = maxDim / Math.max(targetW, targetH);
-              targetW = Math.max(1, Math.round(targetW * scale));
-              targetH = Math.max(1, Math.round(targetH * scale));
+        if (!files.length) return;
+        const slotsLeft = Math.max(0, 12 - state.photos.length);
+        if (slotsLeft === 0) {
+          showToast('Album đã đạt tối đa 12 ảnh.', 2600);
+          return;
+        }
+        const toProcess = files.slice(0, slotsLeft);
+        const replacingSingleDefault = state.photos.length === 1 && state.photos[0].src === DEFAULT_PHOTO;
+        let added = 0;
+        const quality = (state.photos.length + toProcess.length) >= 4 ? 0.78 : 0.84;
+
+        for (let i = 0; i < toProcess.length; i++) {
+          try {
+            const dataUrl = await compressImageFileToDataUrl(toProcess[i], 960, quality);
+            if (replacingSingleDefault && i === 0) {
+              state.photos[0] = {
+                src: dataUrl,
+                caption: state.photos[0].caption || '',
+                date: state.photos[0].date || '',
+                backNote: state.photos[0].backNote || ''
+              };
+            } else {
+              state.photos.push({
+                src: dataUrl,
+                caption: '',
+                date: '',
+                backNote: ''
+              });
             }
-            const c = document.createElement('canvas');
-            c.width = targetW;
-            c.height = targetH;
-            const cx = c.getContext('2d');
-            cx.fillStyle = '#fffdf8';
-            cx.fillRect(0, 0, targetW, targetH);
-            cx.drawImage(img, 0, 0, targetW, targetH);
-            state.photo = c.toDataURL('image/jpeg', 0.88);
-            photoLoadFailed = false;
-            syncConfigUI();
-            showToast('Đã cập nhật ảnh trong lá thư.', 2400);
-          };
-          img.onerror = () => {
-            showToast('Không thể đọc file ảnh đã chọn.', 2800);
-          };
-          img.src = String(reader.result || '');
-        };
-        reader.onerror = () => {
-          showToast('Không thể đọc file ảnh đã chọn.', 2800);
-        };
-        reader.readAsDataURL(file);
+            added += 1;
+          } catch (err) {
+            showToast('Không thể đọc file ảnh: ' + (toProcess[i].name || ''), 2800);
+          }
+        }
+        if (added > 0) {
+          photoLoadFailed = false;
+          syncPhotoUI();
+          renderEditorAlbumList();
+          updateExportChecklist();
+          const bytes = estimatePhotosBytes(state.photos);
+          if (bytes > 1500 * 1024) {
+            showToast('Đã thêm ' + added + ' ảnh. Lưu ý album ~' + formatBytesLabel(bytes) + ', nên giữ gọn để gửi nhanh.', 3600);
+          } else {
+            showToast('Đã cập nhật ' + added + ' ảnh vào album.', 2400);
+          }
+        }
       });
 
       function setTheme(nextTheme, opts = {}) {
@@ -3748,6 +5703,102 @@
         });
       });
 
+      btnPreviewChi.addEventListener('click', () => {
+        previewMode = true;
+        previewReturnBar.hidden = false;
+        closeModal(editorModal);
+        showToast('Đang xem thử góc nhìn của ' + (state.to || 'Chi') + '.', 2400);
+      });
+
+      btnPreviewReturn.addEventListener('click', () => {
+        previewMode = false;
+        previewReturnBar.hidden = true;
+        openModal(editorModal);
+      });
+
+      function exportConfigJsonObject(photosList) {
+        const photos = Array.isArray(photosList) ? photosList : state.photos;
+        return {
+          to: state.to || 'Chi',
+          from: state.from || 'Giang',
+          since: state.since || '',
+          msg: state.msg || '',
+          theme: state.theme || 'classic',
+          photo: photos[0] ? photos[0].src : '',
+          photos: photos.map((p) => ({
+            src: p.src,
+            caption: p.caption || '',
+            date: p.date || '',
+            backNote: p.backNote || ''
+          })),
+          notes: state.notes.map((n) => ({
+            id: n.id,
+            label: n.label,
+            unlockDate: n.unlockDate || '',
+            text: n.text || ''
+          })),
+          coupons: state.coupons.map((c) => ({
+            title: c.title,
+            detail: c.detail
+          })),
+          whispers: state.whispers.map((w) => w),
+          starWish: state.starWish || DEFAULT_STAR_WISH,
+          keepsakeExcerpt: state.keepsakeExcerpt || ''
+        };
+      }
+
+      btnExportJson.addEventListener('click', () => {
+        const jsonStr = JSON.stringify(exportConfigJsonObject(), null, 2);
+        const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'nhap-giang-sinh-cho-chi.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Đã xuất bản nháp .json.', 2600);
+      });
+
+      btnImportJson.addEventListener('click', () => {
+        inputImportJson.click();
+      });
+
+      inputImportJson.addEventListener('change', () => {
+        const file = inputImportJson.files && inputImportJson.files[0];
+        inputImportJson.value = '';
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || ''));
+            if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+              throw new Error('invalid');
+            }
+            const next = buildConfigPayload(parsed);
+            Object.assign(state, next);
+            currentPhotoIdx = 0;
+            photoLoadFailed = false;
+            openNoteIds.clear();
+            setTheme(next.theme, { silent: true });
+            renderEditorDynamicLists();
+            const bytes = estimatePhotosBytes(state.photos);
+            if (bytes > 1500 * 1024) {
+              showToast('Đã nhập bản nháp (album ~' + formatBytesLabel(bytes) + ', khá nặng).', 3400);
+            } else {
+              showToast('Đã nhập bản nháp .json thành công.', 2600);
+            }
+          } catch (err) {
+            showToast('File nháp .json không hợp lệ.', 3000);
+          }
+        };
+        reader.onerror = () => {
+          showToast('Không đọc được file nháp .json.', 2800);
+        };
+        reader.readAsText(file, 'utf-8');
+      });
+
       function buildPrivateUrl() {
         const url = new URL(window.location.href);
         url.searchParams.delete('edit');
@@ -3755,7 +5806,7 @@
         url.searchParams.set('from', state.from || 'Giang');
         if (state.since) url.searchParams.set('since', state.since);
         else url.searchParams.delete('since');
-        url.searchParams.set('msg', state.msg || '');
+        url.searchParams.set('msg', (state.msg || '').slice(0, 800));
         url.searchParams.set('theme', state.theme || 'classic');
         return url.toString();
       }
@@ -3781,7 +5832,9 @@
         try {
           await copyTextSafe(url);
           if (window.location.protocol === 'file:') {
-            showToast('Đã sao chép link. Khi gửi qua mạng, hãy dùng nút "Tải file (.html)" hoặc tải trang lên web.', 3800);
+            showToast('Đã sao chép link. Khi gửi qua mạng, hãy dùng nút "Tải file (.html)".', 3800);
+          } else if (state.photos.some((p) => p.src.startsWith('data:'))) {
+            showToast('Đã sao chép link (chỉ mang chữ & màu — dùng .html để giữ ảnh).', 3800);
           } else {
             showToast('Đã sao chép link riêng tư.', 3000);
           }
@@ -3790,100 +5843,185 @@
         }
       });
 
-      function resolvePhotoForExport() {
-        if (!state.photo) return '';
-        if (state.photo.startsWith('data:')) return state.photo;
-        if (cardPhotoImg.complete && cardPhotoImg.naturalWidth > 0 && !cardPhotoWrap.hidden) {
-          try {
-            const c = document.createElement('canvas');
-            c.width = cardPhotoImg.naturalWidth;
-            c.height = cardPhotoImg.naturalHeight;
-            c.getContext('2d').drawImage(cardPhotoImg, 0, 0);
-            return c.toDataURL('image/jpeg', 0.9);
-          } catch (err) {
-            return state.photo;
-          }
-        }
-        return state.photo;
+      function imageElToJpegDataUrl(imgEl, quality = 0.86) {
+        const c = document.createElement('canvas');
+        c.width = imgEl.naturalWidth;
+        c.height = imgEl.naturalHeight;
+        const cx = c.getContext('2d');
+        cx.fillStyle = '#fffdf8';
+        cx.fillRect(0, 0, c.width, c.height);
+        cx.drawImage(imgEl, 0, 0);
+        return c.toDataURL('image/jpeg', quality);
       }
 
-      btnDownloadHtml.addEventListener('click', () => {
-        const photoExport = resolvePhotoForExport();
-        const clone = document.documentElement.cloneNode(true);
-        const cfgEl = clone.querySelector('#card-config');
-        if (cfgEl) {
-          const payload = {
-            to: state.to || 'Chi',
-            from: state.from || 'Giang',
-            since: state.since || '',
-            msg: state.msg || '',
-            theme: state.theme || 'classic',
-            photo: photoExport
+      function resolveSinglePhotoForExport(src) {
+        return new Promise((resolve) => {
+          const clean = sanitizePhotoSrc(src);
+          if (!clean) {
+            resolve('');
+            return;
+          }
+          if (clean.startsWith('data:')) {
+            resolve(clean);
+            return;
+          }
+          if (cardPhotoImg.dataset.srcKey === clean && cardPhotoImg.complete && cardPhotoImg.naturalWidth > 0 && !cardPhotoWrap.hidden) {
+            try {
+              resolve(imageElToJpegDataUrl(cardPhotoImg, 0.86));
+              return;
+            } catch (err) {
+              resolve(clean);
+              return;
+            }
+          }
+          const img = new Image();
+          img.onload = () => {
+            try {
+              resolve(imageElToJpegDataUrl(img, 0.86));
+            } catch (err) {
+              resolve(clean);
+            }
           };
-          cfgEl.textContent = JSON.stringify(payload).replace(/</g, '\\u003c');
-        }
-        const clonedPhotoWrap = clone.querySelector('#card-photo-wrap');
-        const clonedPhotoImg = clone.querySelector('#card-photo-img');
-        const clonedLightboxImg = clone.querySelector('#lightbox-img');
-        if (photoExport) {
-          if (clonedPhotoWrap) clonedPhotoWrap.hidden = false;
-          if (clonedPhotoImg) {
-            clonedPhotoImg.setAttribute('src', photoExport);
-            clonedPhotoImg.removeAttribute('data-src-key');
-          }
-          if (clonedLightboxImg) {
-            clonedLightboxImg.setAttribute('src', photoExport);
-            clonedLightboxImg.removeAttribute('data-src-key');
-          }
-        } else {
-          if (clonedPhotoWrap) clonedPhotoWrap.hidden = true;
-          if (clonedPhotoImg) clonedPhotoImg.removeAttribute('data-src-key');
-          if (clonedLightboxImg) clonedLightboxImg.removeAttribute('data-src-key');
-        }
-        clone.querySelectorAll('.modal-backdrop.open').forEach((m) => m.classList.remove('open'));
-        const clonedToast = clone.querySelector('#toast');
-        if (clonedToast) {
-          clonedToast.classList.remove('show');
-          clonedToast.textContent = '';
-        }
-        const clonedHint = clone.querySelector('#hint-pill');
-        if (clonedHint) clonedHint.classList.remove('hidden');
-        const clonedDock = clone.querySelector('#music-dock');
-        if (clonedDock) clonedDock.classList.remove('playing');
-        const clonedDockToggle = clone.querySelector('#dock-music-toggle');
-        if (clonedDockToggle) clonedDockToggle.setAttribute('aria-pressed', 'false');
-        const clonedDockTitle = clone.querySelector('#dock-music-title');
-        if (clonedDockTitle) clonedDockTitle.textContent = 'Nhạc Giáng sinh';
-        const clonedDockNext = clone.querySelector('#dock-music-next');
-        if (clonedDockNext) clonedDockNext.hidden = false;
-        const clonedCardMusicLabel = clone.querySelector('#card-music-label');
-        if (clonedCardMusicLabel) clonedCardMusicLabel.textContent = 'Nghe nhạc';
-        const clonedCustomAudio = clone.querySelector('#custom-audio');
-        if (clonedCustomAudio) clonedCustomAudio.removeAttribute('src');
-        const clonedAudioStatus = clone.querySelector('#editor-audio-status');
-        if (clonedAudioStatus) clonedAudioStatus.textContent = '4 bản nhạc Giáng sinh thu âm thật (MP3)';
-        const exportTheme = normalizeTheme(state.theme);
-        clone.querySelectorAll('#theme-switcher .theme-dot-btn').forEach((btn) => {
-          const isActive = btn.dataset.theme === exportTheme;
-          btn.classList.toggle('active', isActive);
-          btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+          img.onerror = () => resolve(clean);
+          img.src = clean;
         });
-        clone.querySelectorAll('#theme-pills .theme-pill').forEach((pill) => {
-          pill.classList.toggle('selected', pill.dataset.theme === exportTheme);
-        });
-        clone.querySelectorAll('input, textarea').forEach((el) => el.removeAttribute('value'));
+      }
 
-        const htmlString = '<!DOCTYPE html>\n' + clone.outerHTML;
-        const blob = new Blob([htmlString], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'giang-sinh-danh-rieng-cho-chi.html';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast('Đã tải file giang-sinh-danh-rieng-cho-chi.html.', 3200);
+      btnDownloadHtml.addEventListener('click', async () => {
+        btnDownloadHtml.disabled = true;
+        try {
+          const exportedPhotos = [];
+          for (let i = 0; i < state.photos.length; i++) {
+            const p = state.photos[i];
+            const resolvedSrc = await resolveSinglePhotoForExport(p.src);
+            if (!resolvedSrc) continue;
+            exportedPhotos.push({
+              src: resolvedSrc,
+              caption: p.caption || '',
+              date: p.date || '',
+              backNote: p.backNote || ''
+            });
+          }
+
+          const payload = exportConfigJsonObject(exportedPhotos);
+          const coverSrc = exportedPhotos[0] ? exportedPhotos[0].src : '';
+
+          const clone = document.documentElement.cloneNode(true);
+          const cfgEl = clone.querySelector('#card-config');
+          if (cfgEl) {
+            cfgEl.textContent = safeJsonForScriptTag(payload);
+          }
+
+          const clonedPhotoWrap = clone.querySelector('#card-photo-wrap');
+          const clonedPhotoImg = clone.querySelector('#card-photo-img');
+          const clonedLightboxImg = clone.querySelector('#lightbox-img');
+          const clonedPhotoCount = clone.querySelector('#card-photo-count');
+          const clonedPhotoDate = clone.querySelector('#card-photo-date');
+          if (coverSrc) {
+            if (clonedPhotoWrap) clonedPhotoWrap.hidden = false;
+            if (clonedPhotoImg) {
+              clonedPhotoImg.setAttribute('src', coverSrc);
+              clonedPhotoImg.removeAttribute('data-src-key');
+            }
+            if (clonedLightboxImg) {
+              clonedLightboxImg.setAttribute('src', coverSrc);
+              clonedLightboxImg.removeAttribute('data-src-key');
+            }
+            if (clonedPhotoCount) {
+              clonedPhotoCount.hidden = exportedPhotos.length <= 1;
+              clonedPhotoCount.textContent = '1/' + exportedPhotos.length;
+            }
+            if (clonedPhotoDate) {
+              if (exportedPhotos[0].date) {
+                clonedPhotoDate.hidden = false;
+                clonedPhotoDate.textContent = formatDateVN(exportedPhotos[0].date);
+              } else {
+                clonedPhotoDate.hidden = true;
+                clonedPhotoDate.textContent = '';
+              }
+            }
+          } else {
+            if (clonedPhotoWrap) clonedPhotoWrap.hidden = true;
+            if (clonedPhotoImg) {
+              clonedPhotoImg.removeAttribute('src');
+              clonedPhotoImg.removeAttribute('data-src-key');
+            }
+            if (clonedLightboxImg) {
+              clonedLightboxImg.removeAttribute('src');
+              clonedLightboxImg.removeAttribute('data-src-key');
+            }
+            if (clonedPhotoCount) clonedPhotoCount.hidden = true;
+            if (clonedPhotoDate) clonedPhotoDate.hidden = true;
+          }
+
+          clone.querySelectorAll('.modal-backdrop.open').forEach((m) => m.classList.remove('open'));
+          clone.querySelectorAll('details[open]').forEach((d) => d.removeAttribute('open'));
+          const clonedFlipper = clone.querySelector('#lightbox-flipper');
+          if (clonedFlipper) clonedFlipper.classList.remove('is-flipped');
+          const clonedFlipBtn = clone.querySelector('#btn-lightbox-flip');
+          if (clonedFlipBtn) clonedFlipBtn.textContent = 'Lật mặt sau';
+          const clonedPreviewBar = clone.querySelector('#preview-return-bar');
+          if (clonedPreviewBar) clonedPreviewBar.hidden = true;
+          const clonedPreviewCheck = clone.querySelector('#toggle-preview-locked');
+          if (clonedPreviewCheck) clonedPreviewCheck.removeAttribute('checked');
+
+          const clonedToast = clone.querySelector('#toast');
+          if (clonedToast) {
+            clonedToast.classList.remove('show');
+            clonedToast.textContent = '';
+          }
+          const clonedHint = clone.querySelector('#hint-pill');
+          if (clonedHint) clonedHint.classList.remove('hidden');
+          const clonedDock = clone.querySelector('#music-dock');
+          if (clonedDock) clonedDock.classList.remove('playing');
+          const clonedDockToggle = clone.querySelector('#dock-music-toggle');
+          if (clonedDockToggle) clonedDockToggle.setAttribute('aria-pressed', 'false');
+          const clonedDockTitle = clone.querySelector('#dock-music-title');
+          if (clonedDockTitle) clonedDockTitle.textContent = 'Nhạc Giáng sinh';
+          const clonedDockNext = clone.querySelector('#dock-music-next');
+          if (clonedDockNext) clonedDockNext.hidden = false;
+          const clonedCardMusicLabel = clone.querySelector('#card-music-label');
+          if (clonedCardMusicLabel) clonedCardMusicLabel.textContent = 'Nghe nhạc';
+          const clonedCustomAudio = clone.querySelector('#custom-audio');
+          if (clonedCustomAudio) clonedCustomAudio.removeAttribute('src');
+          const clonedAudioStatus = clone.querySelector('#editor-audio-status');
+          if (clonedAudioStatus) clonedAudioStatus.textContent = '4 bản nhạc Giáng sinh thu âm thật (MP3)';
+          const clonedDownloadBtn = clone.querySelector('#btn-download-html');
+          if (clonedDownloadBtn) clonedDownloadBtn.removeAttribute('disabled');
+
+          ['#editor-album-list', '#editor-coupons-list', '#editor-whispers-list', '#editor-notes-list', '#card-notes-list'].forEach((sel) => {
+            const node = clone.querySelector(sel);
+            if (node) node.textContent = '';
+          });
+
+          const exportTheme = normalizeTheme(state.theme);
+          clone.querySelectorAll('#theme-switcher .theme-dot-btn').forEach((btn) => {
+            const isActive = btn.dataset.theme === exportTheme;
+            btn.classList.toggle('active', isActive);
+            btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+          });
+          clone.querySelectorAll('#theme-pills .theme-pill').forEach((pill) => {
+            pill.classList.toggle('selected', pill.dataset.theme === exportTheme);
+          });
+          clone.querySelectorAll('input, textarea').forEach((el) => {
+            el.removeAttribute('value');
+            if (el.tagName === 'TEXTAREA') el.textContent = '';
+          });
+
+          const htmlString = '<!DOCTYPE html>\n' + clone.outerHTML;
+          const blob = new Blob([htmlString], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'giang-sinh-danh-rieng-cho-chi.html';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('Đã tải file giang-sinh-danh-rieng-cho-chi.html.', 3200);
+        } finally {
+          btnDownloadHtml.disabled = false;
+        }
       });
 
       // Keepsake Stationery Postcard PNG Export
@@ -3909,19 +6047,48 @@
         return lines;
       }
 
-      function renderAndDownloadKeepsake() {
+      function fitLinesWithoutMidwordCut(c, text, maxWidth, maxLines) {
+        const allLines = wrapCanvasText(c, text, maxWidth);
+        if (allLines.length <= maxLines) return allLines;
+        const sliced = allLines.slice(0, maxLines);
+        let last = sliced[maxLines - 1].trim();
+        last = last.replace(/[.,;:!?–—-]+$/, '').trim();
+        while (last.length > 0 && c.measureText(last + '…').width > maxWidth) {
+          const sp = last.lastIndexOf(' ');
+          if (sp > 0) last = last.slice(0, sp).trim();
+          else break;
+        }
+        sliced[maxLines - 1] = last + '…';
+        return sliced;
+      }
+
+      async function renderAndDownloadKeepsake() {
+        if (document.fonts && document.fonts.ready) {
+          try {
+            await Promise.race([
+              document.fonts.ready,
+              new Promise((resolve) => setTimeout(resolve, 800))
+            ]);
+          } catch (err) {}
+        }
+
         const cardW = 1200;
         const cardH = 1600;
         const off = document.createElement('canvas');
         off.width = cardW;
         off.height = cardH;
         const oc = off.getContext('2d');
+        const coverPhoto = state.photos[0] || null;
         const canUsePhoto = Boolean(
-          state.photo &&
+          coverPhoto &&
           cardPhotoImg.complete &&
           cardPhotoImg.naturalWidth > 0 &&
           !cardPhotoWrap.hidden
         );
+
+        const bodyText = state.keepsakeExcerpt && state.keepsakeExcerpt.trim()
+          ? state.keepsakeExcerpt.trim()
+          : (state.msg || DEFAULT_MSG);
 
         function drawKeepsake(includePhoto) {
           oc.clearRect(0, 0, cardW, cardH);
@@ -3965,7 +6132,7 @@
           const displayTo = state.to || 'Chi';
           const displayFrom = state.from || 'Giang';
 
-          if (includePhoto) {
+          if (includePhoto && coverPhoto) {
             // Left tilted Polaroid card
             const polW = 284;
             const polH = 268;
@@ -3988,7 +6155,7 @@
             oc.stroke();
 
             const imgW = 264;
-            const imgH = 208;
+            const imgH = 198;
             const imgX = -imgW / 2;
             const imgY = -polH / 2 + 10;
             const natW = cardPhotoImg.naturalWidth;
@@ -4010,10 +6177,19 @@
             oc.drawImage(cardPhotoImg, sx, sy, sw, sh, imgX, imgY, imgW, imgH);
             oc.restore();
 
+            const coverCap = getDisplayCaption(coverPhoto);
+            const coverDateVN = coverPhoto.date ? formatDateVN(coverPhoto.date) : '';
             oc.textAlign = 'center';
             oc.fillStyle = '#6b6357';
-            oc.font = 'italic 500 18px "Playfair Display", Georgia, serif';
-            oc.fillText(displayFrom + ' & ' + displayTo, 0, polH / 2 - 20);
+            oc.font = 'italic 500 17px "Playfair Display", Georgia, serif';
+            if (coverDateVN) {
+              oc.fillText(coverCap, 0, polH / 2 - 30);
+              oc.fillStyle = '#8b8072';
+              oc.font = '500 12px "Be Vietnam Pro", Arial, sans-serif';
+              oc.fillText(coverDateVN, 0, polH / 2 - 12);
+            } else {
+              oc.fillText(coverCap, 0, polH / 2 - 22);
+            }
             oc.restore();
 
             // Right column letter copy
@@ -4036,12 +6212,12 @@
             oc.textAlign = 'left';
             oc.fillStyle = '#1e2320';
             oc.font = '400 22px "Playfair Display", Georgia, serif';
-            const lines22 = wrapCanvasText(oc, state.msg, textMaxW);
+            const lines22 = wrapCanvasText(oc, bodyText, textMaxW);
             let lines = lines22;
             let lineHeight = 31;
             if (lines22.length > 6) {
               oc.font = '400 19px "Playfair Display", Georgia, serif';
-              lines = wrapCanvasText(oc, state.msg, textMaxW).slice(0, 7);
+              lines = fitLinesWithoutMidwordCut(oc, bodyText, textMaxW, 7);
               lineHeight = 27;
             }
             const startY = panelY + 112;
@@ -4069,7 +6245,7 @@
             oc.textAlign = 'left';
             oc.fillStyle = '#1e2320';
             oc.font = '400 25px "Playfair Display", Georgia, serif';
-            const lines = wrapCanvasText(oc, state.msg, panelW - 96).slice(0, 5);
+            const lines = fitLinesWithoutMidwordCut(oc, bodyText, panelW - 96, 5);
             const startY = panelY + 124;
             lines.forEach((line, idx) => {
               oc.fillText(line, panelX + 48, startY + idx * 38);
@@ -4101,7 +6277,9 @@
         showToast('Đã lưu ảnh kỷ niệm.', 2600);
       }
 
-      cardSaveKeepsake.addEventListener('click', renderAndDownloadKeepsake);
+      cardSaveKeepsake.addEventListener('click', () => {
+        renderAndDownloadKeepsake();
+      });
 
       // =========================================================================
       // 5. Boot
