@@ -1383,11 +1383,11 @@
         // Cohesive matte holiday gift wraps
         gifts.length = 0;
         const giftSpecs = [
-          { dx: -0.96, dy: 0.05, w: 0.23, h: 0.17, box: '#8c242c', ribbon: '#e8dcc8', role: 'coupon', couponIdx: 0 },
-          { dx: -0.52, dy: 0.12, w: 0.20, h: 0.15, box: '#1f4d3a', ribbon: '#d6b26e', role: 'coupon', couponIdx: 1 },
-          { dx: 0.50,  dy: 0.11, w: 0.21, h: 0.16, box: '#a67438', ribbon: '#f6f1e7', role: 'coupon', couponIdx: 2 },
-          { dx: 0.92,  dy: 0.04, w: 0.24, h: 0.18, box: '#283b4d', ribbon: '#d6b26e', role: 'coupon', couponIdx: 3 },
-          { dx: 0.02,  dy: 0.17, w: 0.22, h: 0.16, box: '#942931', ribbon: '#d6b26e', role: 'letter', couponIdx: -1 }
+          { dx: -1.00, dy: 0.05, w: 0.22, h: 0.16, box: '#8c242c', ribbon: '#e8dcc8', role: 'coupon', couponIdx: 0 },
+          { dx: -0.58, dy: 0.11, w: 0.19, h: 0.145, box: '#1f4d3a', ribbon: '#d6b26e', role: 'coupon', couponIdx: 1 },
+          { dx: 0.58,  dy: 0.10, w: 0.20, h: 0.15, box: '#a67438', ribbon: '#f6f1e7', role: 'coupon', couponIdx: 2 },
+          { dx: 0.98,  dy: 0.04, w: 0.23, h: 0.17, box: '#283b4d', ribbon: '#d6b26e', role: 'coupon', couponIdx: 3 },
+          { dx: 0.00,  dy: 0.16, w: 0.34, h: 0.255, box: '#942931', ribbon: '#d6b26e', role: 'letter', couponIdx: -1 }
         ];
         giftSpecs.forEach((g, idx) => {
           gifts.push({ ...g, bounce: 0, idx });
@@ -1769,13 +1769,368 @@
         c.fill();
         c.restore();
 
-        // 13. Matte Holiday Gift Boxes
+        // 13. Matte Holiday Gift Boxes (Hero Centerpiece for the Love Letter)
         for (let i = 0; i < gifts.length; i++) {
           const g = gifts[i];
           const gx = centerX + g.dx * halfBase;
           const gy = baseY + trunkH * 0.65 + g.dy * halfBase * 0.65;
           const gw = g.w * halfBase;
           const gh = g.h * halfBase;
+
+          if (g.role === 'letter') {
+            const breath = opts.staticExport ? 0.5 : (0.5 + 0.5 * Math.sin(timeSec * 2.3));
+            const floatY = opts.staticExport ? 0 : Math.sin(timeSec * 2.3) * 1.6;
+            const isHovered = !opts.staticExport && hoveredGiftIdx === i;
+            const hoverLift = (isHovered ? -5 : 0) - Math.sin(g.bounce * Math.PI) * 10 - floatY;
+            const topBoxY = gy - gh * 0.5 + hoverLift;
+            const leftBoxX = gx - gw * 0.5;
+            const boxRadius = Math.max(4, gw * 0.07);
+            const lidH = gh * 0.29;
+            const lidOverhang = Math.max(2.5, gw * 0.055);
+            const rw = Math.max(6, gw * 0.17);
+
+            c.save();
+
+            // Warm golden radial aura behind centerpiece
+            const auraR = gw * (1.28 + 0.12 * breath + (isHovered ? 0.16 : 0));
+            const aura = c.createRadialGradient(gx, topBoxY + gh * 0.45, gw * 0.12, gx, topBoxY + gh * 0.45, auraR);
+            aura.addColorStop(0, `rgba(246, 214, 140, ${0.34 + 0.08 * breath + (isHovered ? 0.08 : 0)})`);
+            aura.addColorStop(0.5, `rgba(214, 178, 110, ${0.12 + 0.04 * breath})`);
+            aura.addColorStop(1, 'transparent');
+            c.fillStyle = aura;
+            c.beginPath();
+            c.arc(gx, topBoxY + gh * 0.45, auraR, 0, Math.PI * 2);
+            c.fill();
+
+            // Warm golden floor reflection + crisp dark contact shadow
+            const floorGlow = c.createRadialGradient(gx, gy + gh * 0.49, gw * 0.08, gx, gy + gh * 0.49, gw * 0.88);
+            floorGlow.addColorStop(0, `rgba(235, 198, 120, ${0.22 + 0.06 * breath})`);
+            floorGlow.addColorStop(1, 'transparent');
+            c.fillStyle = floorGlow;
+            c.beginPath();
+            c.ellipse(gx, gy + gh * 0.49, gw * 0.88, gh * 0.28, 0, 0, Math.PI * 2);
+            c.fill();
+
+            c.fillStyle = 'rgba(0, 0, 0, 0.42)';
+            c.beginPath();
+            c.ellipse(gx, gy + gh * 0.49, gw * 0.56, gh * 0.14, 0, 0, Math.PI * 2);
+            c.fill();
+
+            // Velvet box body
+            const bodyY = topBoxY + lidH * 0.72;
+            const bodyH = gh - lidH * 0.72;
+            c.save();
+            c.beginPath();
+            c.roundRect(leftBoxX, bodyY, gw, bodyH, boxRadius);
+            c.clip();
+
+            const velvetGrad = c.createLinearGradient(leftBoxX, bodyY, leftBoxX + gw, bodyY + bodyH);
+            velvetGrad.addColorStop(0, '#b42f3c');
+            velvetGrad.addColorStop(0.5, '#8d1f29');
+            velvetGrad.addColorStop(1, '#591018');
+            c.fillStyle = velvetGrad;
+            c.fillRect(leftBoxX, bodyY, gw, bodyH);
+
+            // Subtle gliding diagonal satin shimmer sheen (live only)
+            if (!opts.staticExport) {
+              const cycle = (timeSec % 4.2) / 4.2;
+              if (cycle < 0.42) {
+                const p = cycle / 0.42;
+                const sheenX = leftBoxX - gw * 0.45 + p * gw * 1.9;
+                const sheenGrad = c.createLinearGradient(sheenX - gw * 0.18, bodyY, sheenX + gw * 0.18, bodyY + bodyH);
+                sheenGrad.addColorStop(0, 'rgba(255, 245, 224, 0)');
+                sheenGrad.addColorStop(0.5, 'rgba(255, 245, 224, 0.16)');
+                sheenGrad.addColorStop(1, 'rgba(255, 245, 224, 0)');
+                c.fillStyle = sheenGrad;
+                c.fillRect(leftBoxX, bodyY, gw, bodyH);
+              }
+            }
+
+            // Soft shadow cast by overhanging lid onto upper body
+            c.fillStyle = 'rgba(0, 0, 0, 0.30)';
+            c.fillRect(leftBoxX, topBoxY + lidH - 1, gw, Math.max(3, gh * 0.09));
+            c.restore();
+
+            // Antique-gold hairline outline on body
+            c.strokeStyle = 'rgba(232, 200, 128, 0.65)';
+            c.lineWidth = 1.2;
+            c.beginPath();
+            c.roundRect(leftBoxX + 0.6, bodyY, gw - 1.2, bodyH - 0.6, boxRadius);
+            c.stroke();
+
+            // Metallic gold horizontal & vertical ribbons across body
+            const ribVertGrad = c.createLinearGradient(gx - rw * 0.5, topBoxY, gx + rw * 0.5, topBoxY);
+            ribVertGrad.addColorStop(0, '#a67527');
+            ribVertGrad.addColorStop(0.32, '#f5dc99');
+            ribVertGrad.addColorStop(0.62, '#d6b26e');
+            ribVertGrad.addColorStop(1, '#9c6c22');
+
+            const ribH = rw * 0.78;
+            const ribY = topBoxY + lidH + (gh - lidH) * 0.45 - ribH * 0.5;
+            const ribHorizGrad = c.createLinearGradient(leftBoxX, ribY, leftBoxX, ribY + ribH);
+            ribHorizGrad.addColorStop(0, '#a67527');
+            ribHorizGrad.addColorStop(0.35, '#f5dc99');
+            ribHorizGrad.addColorStop(0.68, '#d6b26e');
+            ribHorizGrad.addColorStop(1, '#9c6c22');
+
+            c.save();
+            c.shadowColor = 'rgba(0, 0, 0, 0.22)';
+            c.shadowBlur = 3;
+            c.shadowOffsetY = 1;
+            c.fillStyle = ribHorizGrad;
+            c.fillRect(leftBoxX + 0.5, ribY, gw - 1, ribH);
+            c.fillStyle = ribVertGrad;
+            c.fillRect(gx - rw * 0.5, bodyY, rw, bodyH - 0.5);
+            c.restore();
+
+            // Sculpted overhanging lid
+            const lidX = leftBoxX - lidOverhang;
+            const lidW = gw + lidOverhang * 2;
+            const lidRadius = Math.max(3, gw * 0.055);
+            const lidGrad = c.createLinearGradient(lidX, topBoxY, lidX, topBoxY + lidH);
+            lidGrad.addColorStop(0, '#c43846');
+            lidGrad.addColorStop(1, '#96232e');
+            c.save();
+            c.shadowColor = 'rgba(0, 0, 0, 0.28)';
+            c.shadowBlur = 4;
+            c.shadowOffsetY = 2;
+            c.fillStyle = lidGrad;
+            c.beginPath();
+            c.roundRect(lidX, topBoxY, lidW, lidH, lidRadius);
+            c.fill();
+            c.restore();
+
+            // Top rim specular highlight + antique-gold lid trim
+            c.fillStyle = 'rgba(255, 244, 225, 0.24)';
+            c.beginPath();
+            c.roundRect(lidX + 1.5, topBoxY + 1, lidW - 3, Math.max(2, lidH * 0.26), lidRadius * 0.7);
+            c.fill();
+
+            c.fillStyle = ribVertGrad;
+            c.fillRect(gx - rw * 0.5, topBoxY, rw, lidH);
+
+            c.strokeStyle = 'rgba(232, 200, 128, 0.65)';
+            c.lineWidth = 1.2;
+            c.beginPath();
+            c.roundRect(lidX + 0.5, topBoxY + 0.5, lidW - 1, lidH - 1, lidRadius);
+            c.stroke();
+
+            // Flowing ribbon tails draping over the lid front
+            c.save();
+            c.fillStyle = ribVertGrad;
+            c.shadowColor = 'rgba(0, 0, 0, 0.22)';
+            c.shadowBlur = 3;
+            c.beginPath();
+            c.moveTo(gx - rw * 0.12, topBoxY + 1);
+            c.quadraticCurveTo(gx - rw * 0.95, topBoxY + lidH * 0.55, gx - rw * 1.15, topBoxY + lidH * 1.18);
+            c.lineTo(gx - rw * 0.70, topBoxY + lidH * 1.05);
+            c.quadraticCurveTo(gx - rw * 0.55, topBoxY + lidH * 0.62, gx - rw * 0.02, topBoxY + 3);
+            c.closePath();
+            c.fill();
+
+            c.beginPath();
+            c.moveTo(gx + rw * 0.12, topBoxY + 1);
+            c.quadraticCurveTo(gx + rw * 0.95, topBoxY + lidH * 0.55, gx + rw * 1.15, topBoxY + lidH * 1.18);
+            c.lineTo(gx + rw * 0.70, topBoxY + lidH * 1.05);
+            c.quadraticCurveTo(gx + rw * 0.55, topBoxY + lidH * 0.62, gx + rw * 0.02, topBoxY + 3);
+            c.closePath();
+            c.fill();
+            c.restore();
+
+            // Sculpted 4-loop silk bow atop the lid
+            const bowW = gw * 0.28;
+            const bowH = gh * 0.29;
+            const bowY = topBoxY + 1.5;
+
+            const loopGradL = c.createLinearGradient(gx - bowW, bowY - bowH, gx, bowY);
+            loopGradL.addColorStop(0, '#f5dc99');
+            loopGradL.addColorStop(0.55, '#d6b26e');
+            loopGradL.addColorStop(1, '#9c6c22');
+
+            const loopGradR = c.createLinearGradient(gx + bowW, bowY - bowH, gx, bowY);
+            loopGradR.addColorStop(0, '#f5dc99');
+            loopGradR.addColorStop(0.55, '#d6b26e');
+            loopGradR.addColorStop(1, '#9c6c22');
+
+            c.save();
+            c.shadowColor = 'rgba(0, 0, 0, 0.26)';
+            c.shadowBlur = 4;
+            c.shadowOffsetY = 1.5;
+
+            // Left outer loop
+            c.fillStyle = loopGradL;
+            c.beginPath();
+            c.moveTo(gx, bowY);
+            c.bezierCurveTo(gx - bowW * 0.65, bowY - bowH * 1.25, gx - bowW * 1.22, bowY - bowH * 0.75, gx - bowW * 0.92, bowY - bowH * 0.08);
+            c.bezierCurveTo(gx - bowW * 0.65, bowY + bowH * 0.2, gx - bowW * 0.2, bowY + bowH * 0.05, gx, bowY);
+            c.closePath();
+            c.fill();
+
+            // Right outer loop
+            c.fillStyle = loopGradR;
+            c.beginPath();
+            c.moveTo(gx, bowY);
+            c.bezierCurveTo(gx + bowW * 0.65, bowY - bowH * 1.25, gx + bowW * 1.22, bowY - bowH * 0.75, gx + bowW * 0.92, bowY - bowH * 0.08);
+            c.bezierCurveTo(gx + bowW * 0.65, bowY + bowH * 0.2, gx + bowW * 0.2, bowY + bowH * 0.05, gx, bowY);
+            c.closePath();
+            c.fill();
+
+            // Inner translucent highlight loops
+            c.shadowColor = 'transparent';
+            c.fillStyle = 'rgba(255, 241, 199, 0.55)';
+            c.beginPath();
+            c.moveTo(gx - 1, bowY - 1);
+            c.bezierCurveTo(gx - bowW * 0.42, bowY - bowH * 0.92, gx - bowW * 0.76, bowY - bowH * 0.58, gx - bowW * 0.56, bowY - bowH * 0.16);
+            c.bezierCurveTo(gx - bowW * 0.36, bowY - bowH * 0.02, gx - bowW * 0.14, bowY - 1, gx - 1, bowY - 1);
+            c.closePath();
+            c.fill();
+
+            c.beginPath();
+            c.moveTo(gx + 1, bowY - 1);
+            c.bezierCurveTo(gx + bowW * 0.42, bowY - bowH * 0.92, gx + bowW * 0.76, bowY - bowH * 0.58, gx + bowW * 0.56, bowY - bowH * 0.16);
+            c.bezierCurveTo(gx + bowW * 0.36, bowY - bowH * 0.02, gx + bowW * 0.14, bowY - 1, gx + 1, bowY - 1);
+            c.closePath();
+            c.fill();
+
+            // Rounded satin center knot
+            const knotW = rw * 0.88;
+            const knotH = rw * 0.66;
+            c.fillStyle = '#e7c67e';
+            c.strokeStyle = '#9c6c22';
+            c.lineWidth = 0.9;
+            c.beginPath();
+            c.roundRect(gx - knotW * 0.5, bowY - knotH * 0.55, knotW, knotH, Math.max(2, knotH * 0.35));
+            c.fill();
+            c.stroke();
+            c.restore();
+
+            // Tiny ivory keepsake gift tag hanging off right side of bow knot
+            const tagAnchorX = gx + knotW * 0.45;
+            const tagAnchorY = bowY + knotH * 0.05;
+            const tagW = Math.max(12, gw * 0.24);
+            const tagH = Math.max(15, gh * 0.36);
+            c.save();
+            c.strokeStyle = '#e6c57a';
+            c.lineWidth = 1;
+            c.beginPath();
+            c.moveTo(tagAnchorX, tagAnchorY);
+            c.lineTo(tagAnchorX + gw * 0.20, tagAnchorY + gh * 0.09);
+            c.stroke();
+
+            c.translate(tagAnchorX + gw * 0.20, tagAnchorY + gh * 0.09);
+            c.rotate(18 * Math.PI / 180);
+            c.shadowColor = 'rgba(0, 0, 0, 0.28)';
+            c.shadowBlur = 3;
+            c.shadowOffsetY = 1;
+            c.fillStyle = '#f6f1e7';
+            c.strokeStyle = '#c8b491';
+            c.lineWidth = 1;
+            const ch = tagW * 0.26;
+            c.beginPath();
+            c.moveTo(-tagW * 0.5 + ch, 0);
+            c.lineTo(tagW * 0.5 - ch, 0);
+            c.lineTo(tagW * 0.5, ch);
+            c.lineTo(tagW * 0.5, tagH);
+            c.lineTo(-tagW * 0.5, tagH);
+            c.lineTo(-tagW * 0.5, ch);
+            c.closePath();
+            c.fill();
+            c.shadowColor = 'transparent';
+            c.stroke();
+
+            // Grommet hole & tiny crimson heart mark
+            c.fillStyle = '#d6b26e';
+            c.beginPath();
+            c.arc(0, ch * 0.72, Math.max(1.2, tagW * 0.08), 0, Math.PI * 2);
+            c.fill();
+            c.fillStyle = '#942931';
+            drawHeartPath(c, 0, tagH * 0.62, Math.max(2.6, tagW * 0.22));
+            c.fill();
+            c.restore();
+
+            // Gold-rimmed wax-seal heart medallion at front ribbon intersection
+            const medY = topBoxY + lidH + (gh - lidH) * 0.45;
+            const medR = Math.max(7, gw * 0.165);
+            c.save();
+            c.shadowColor = 'rgba(0, 0, 0, 0.34)';
+            c.shadowBlur = 4;
+            c.shadowOffsetY = 1.5;
+            const medGrad = c.createRadialGradient(gx - medR * 0.25, medY - medR * 0.25, medR * 0.1, gx, medY, medR);
+            medGrad.addColorStop(0, '#fff0c2');
+            medGrad.addColorStop(0.55, '#d6b26e');
+            medGrad.addColorStop(1, '#8c611e');
+            c.fillStyle = medGrad;
+            c.beginPath();
+            c.arc(gx, medY, medR, 0, Math.PI * 2);
+            c.fill();
+            c.restore();
+
+            c.fillStyle = '#8f1f29';
+            c.beginPath();
+            c.arc(gx, medY, medR * 0.78, 0, Math.PI * 2);
+            c.fill();
+
+            c.fillStyle = '#f6f1e7';
+            drawHeartPath(c, gx, medY + medR * 0.04, medR * 0.48);
+            c.fill();
+
+            // Ambient 4-point gold twinkles around the hero gift
+            const twinkleSpecs = opts.staticExport
+              ? [
+                  { ox: -0.64, oy: -0.52, r: 0.075, a: 0.88 },
+                  { ox: 0.66,  oy: -0.44, r: 0.068, a: 0.82 },
+                  { ox: -0.72, oy: 0.12,  r: 0.056, a: 0.74 },
+                  { ox: 0.74,  oy: 0.22,  r: 0.060, a: 0.78 }
+                ]
+              : [
+                  { ox: -0.68, oy: -0.56, r: 0.082, phase: 0.00 },
+                  { ox: 0.68,  oy: -0.48, r: 0.074, phase: 1.15 },
+                  { ox: -0.76, oy: 0.08,  r: 0.058, phase: 2.30 },
+                  { ox: 0.76,  oy: 0.18,  r: 0.064, phase: 3.45 },
+                  { ox: -0.22, oy: -0.82, r: 0.055, phase: 4.60 },
+                  { ox: 0.42,  oy: -0.76, r: 0.052, phase: 5.75 }
+                ];
+
+            for (let k = 0; k < twinkleSpecs.length; k++) {
+              const tw = twinkleSpecs[k];
+              const driftY = opts.staticExport ? 0 : Math.sin(timeSec * 1.4 + tw.phase) * 3.0;
+              const twAlpha = opts.staticExport
+                ? tw.a
+                : (0.2 + 0.8 * Math.pow(0.5 + 0.5 * Math.sin(timeSec * 2.1 + tw.phase), 1.6));
+              const tx = gx + tw.ox * gw;
+              const ty = topBoxY + gh * 0.45 + tw.oy * gh + driftY;
+              const tr = Math.max(2.6, tw.r * gw) * (opts.staticExport ? 1 : (0.75 + 0.3 * twAlpha));
+              c.save();
+              c.globalAlpha = twAlpha;
+              c.fillStyle = '#fff3cf';
+              c.shadowColor = 'rgba(246, 214, 140, 0.85)';
+              c.shadowBlur = 6;
+              drawStarShape(c, tx, ty, tr, tr * 0.28, 4);
+              c.fill();
+              c.restore();
+            }
+
+            // Subtle invitation label beneath the center gift (live view only)
+            if (!opts.staticExport) {
+              const labelY = gy + gh * 0.5 + Math.max(16, gh * 0.36);
+              const labelSize = Math.max(11, Math.min(13.5, gw * 0.195));
+              const labelAlpha = isHovered ? 1.0 : (0.72 + 0.26 * breath);
+              c.save();
+              c.globalAlpha = labelAlpha;
+              c.textAlign = 'center';
+              c.textBaseline = 'middle';
+              c.font = `italic 500 ${labelSize}px "Playfair Display", Georgia, serif`;
+              c.shadowColor = 'rgba(6, 12, 17, 0.92)';
+              c.shadowBlur = 8;
+              c.fillStyle = isHovered ? '#fff4d6' : '#e6c882';
+              c.fillText('✦ Mở thư gửi ' + (state.to || 'Chi') + ' ✦', gx, labelY);
+              c.restore();
+            }
+
+            c.restore();
+            continue;
+          }
+
           const hoverLift = (hoveredGiftIdx === i ? -4 : 0) - Math.sin(g.bounce * Math.PI) * 8;
 
           c.save();
@@ -1808,12 +2163,6 @@
           c.ellipse(gx - rw * 0.68, topBoxY - rw * 0.22, rw * 0.68, rw * 0.38, -0.35, 0, Math.PI * 2);
           c.ellipse(gx + rw * 0.68, topBoxY - rw * 0.22, rw * 0.68, rw * 0.38, 0.35, 0, Math.PI * 2);
           c.stroke();
-
-          if (g.role === 'letter') {
-            c.fillStyle = '#f6f1e7';
-            drawHeartPath(c, gx, topBoxY + gh * 0.55, Math.max(3.8, rw * 0.5));
-            c.fill();
-          }
           c.restore();
         }
 
@@ -1866,7 +2215,11 @@
           const gy = baseY + trunkH * 0.65 + g.dy * halfBase * 0.65;
           const gw = g.w * halfBase;
           const gh = g.h * halfBase;
-          if (px >= gx - gw * 0.6 && px <= gx + gw * 0.6 && py >= gy - gh * 0.65 && py <= gy + gh * 0.55) {
+          if (g.role === 'letter') {
+            if (px >= gx - gw * 0.68 && px <= gx + gw * 0.68 && py >= gy - gh * 0.85 && py <= gy + gh * 0.92) {
+              return { type: 'gift', index: i, x: gx, y: gy };
+            }
+          } else if (px >= gx - gw * 0.6 && px <= gx + gw * 0.6 && py >= gy - gh * 0.65 && py <= gy + gh * 0.55) {
             return { type: 'gift', index: i, x: gx, y: gy };
           }
         }
@@ -1944,10 +2297,11 @@
         } else if (hit.type === 'gift') {
           const gift = gifts[hit.index];
           gift.bounce = 1;
-          spawnSparkles(hit.x, hit.y, 26, ['#f6f1e7', '#d6b26e', '#c96b72'], true);
           if (gift.role === 'letter') {
+            spawnSparkles(hit.x, hit.y, 42, ['#fff7e2', '#f5dc99', '#d6b26e', '#c96b72'], true);
             openModal(cardModal);
           } else {
+            spawnSparkles(hit.x, hit.y, 26, ['#f6f1e7', '#d6b26e', '#c96b72'], true);
             showToast(LOVE_COUPONS[gift.couponIdx % LOVE_COUPONS.length], 3600);
           }
         } else if (hit.type === 'tree') {
